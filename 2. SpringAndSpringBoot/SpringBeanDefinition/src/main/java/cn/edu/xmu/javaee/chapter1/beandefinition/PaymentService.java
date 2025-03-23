@@ -1,16 +1,16 @@
 package cn.edu.xmu.javaee.chapter1.beandefinition;
 
 public class PaymentService {
-    private AliPayAdaptor adaptor;
+    private AliPayAdaptor aliPayAdaptor;
 
-    public PaymentService(AliPayAdaptor adaptor) {
-        this.adaptor = adaptor;
+    public PaymentService(AliPayAdaptor aliPayAdaptor) {
+        this.aliPayAdaptor = aliPayAdaptor;
     }
 
     @Override
     public String toString() {
         return "PaymentService{" +
-                "adaptor=" + adaptor +
+                "adaptor=" + aliPayAdaptor +
                 '}';
     }
 }
