@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.chapter1.beandefinition;
+package cn.edu.xmu.javaee.chapter1.dependencyinjection;
 
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
