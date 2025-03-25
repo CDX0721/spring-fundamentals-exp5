@@ -1,5 +1,6 @@
 package cn.edu.xmu.javaee.chapter1.beanlifecycle.bean;
 
+import cn.edu.xmu.javaee.chapter1.beanlifecycle.config.ApplicationConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
@@ -24,54 +25,54 @@ public class PaymentService implements BeanNameAware, BeanFactoryAware,
 
     private final PayAdaptor alipayAdaptor;
 
-    public PaymentService(PayAdaptor alipayAdaptor, MessageSource messageSource)
+    private final ApplicationConfig config;
+
+    public PaymentService(PayAdaptor alipayAdaptor, ApplicationConfig config, MessageSource messageSource)
     {
         this.messageSource = messageSource;
         this.alipayAdaptor = alipayAdaptor;
-        log.info(messageSource.getMessage("constructor", new Object[] {"PaymentService"}, "property constructor not exist", Locale.ENGLISH));
+        this.config = config;
+        log.info(messageSource.getMessage("constructor", new Object[] {"PaymentService"}, "property constructor not exist", config.getLocale()));
     }
 
     @Override
     public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-        log.info("AliPayAdaptor.setBeanFactory invoke");
+        log.info(messageSource.getMessage("setBeanFactory",new Object[] {"PaymentService"}, "property setBeanFactory not exist", config.getLocale()));
     }
 
     @Override
     public void setBeanName(String name) {
-        log.info("Boss.setBeanName invoke");
+        log.info(messageSource.getMessage("setBeanName",new Object[] {"PaymentService"}, "property setBeanName not exist", config.getLocale()));
     }
 
     @Override
     public void destroy() throws Exception {
-        log.info("AliPayAdaptor.destory invoke");
+        log.info(messageSource.getMessage("destroy",new Object[] {"PaymentService"}, "property destroy not exist", config.getLocale()));
     }
 
     @Override
     public void afterPropertiesSet() throws Exception {
-        log.info("AliPayAdaptor.afterPropertiesSet invoke");
+        log.info(messageSource.getMessage("afterPropertiesSet",new Object[] {"PaymentService"}, "property afterPropertiesSet not exist", config.getLocale()));
     }
 
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        log.info("AliPayAdaptor.setApplicationContext invoke");
-    }
-
-    public String getBossName() {
-        return bossName;
-    }
-
-    @Value("${AliPayAdaptor.bossName}")
-    public void setBossName(String bossName) {
-        this.bossName = bossName;
-        log.info("Boss.setBossName invoke: Boss name="+bossName);
+        log.info(messageSource.getMessage("setApplicationContext",new Object[] {"PaymentService"}, "property setApplicationContext not exist", config.getLocale()));
     }
 
     public void myPostConstruct() {
-        log.info("Boss.myPostConstruct invoke");
+        log.info(messageSource.getMessage("myPostConstruct",new Object[] {"PaymentService"}, "property myPostConstruct not exist", config.getLocale()));
     }
 
     public void myPreDestory() {
-        log.info("Boss.myPreDestory invoke");
+        log.info(messageSource.getMessage("myPreDestory",new Object[] {"PaymentService"}, "property myPreDestory not exist", config.getLocale()));
+    }
+
+    @Override
+    public String toString() {
+        return "PaymentService{" +
+                "adaptor=" + alipayAdaptor +
+                '}';
     }
 }
 

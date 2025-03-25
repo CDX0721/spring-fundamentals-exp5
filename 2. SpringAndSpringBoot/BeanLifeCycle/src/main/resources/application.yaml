@@ -4,13 +4,16 @@ management:
       exposure:
         include: "*"
 server:
-  port: 8082
+  port: 8080
 
 spring:
   application:
     name: BeanLifeCycle
   messages:
     basename: "messages, config.i18n.messages"
-    common-messages: "classpath:messages.properties"
+    common-messages: "classpath:messages_en.properties"
     fallback-to-system-locale: false
     encoding: UTF-8
+
+beanlifecycle:
+  locale: zh_CN

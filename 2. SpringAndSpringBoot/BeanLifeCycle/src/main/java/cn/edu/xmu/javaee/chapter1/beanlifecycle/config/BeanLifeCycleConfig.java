@@ -8,11 +8,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
 
 @Configuration
-public class AppConfig {
+public class BeanLifeCycleConfig {
 
     @Bean(initMethod = "myPostConstruct", destroyMethod = "myPreDestory")
-    public PaymentService paymentService(PayAdaptor aliPayAdaptor) {
-        return new PaymentService(aliPayAdaptor, messageSource());
+    public PaymentService paymentService(PayAdaptor aliPayAdaptor, ApplicationConfig config) {
+        return new PaymentService(aliPayAdaptor,config, messageSource());
     }
 
     @Bean
