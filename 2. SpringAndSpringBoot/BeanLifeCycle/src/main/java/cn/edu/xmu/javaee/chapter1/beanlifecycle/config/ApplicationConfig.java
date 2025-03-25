@@ -17,8 +17,7 @@ public class ApplicationConfig implements InitializingBean {
 
     @Override
     public void afterPropertiesSet() throws Exception {
-        String[] localeCountry = this.locale.split("_",2);
-        this.localeObj = new Locale(localeCountry[0], localeCountry[1]);
+        this.localeObj = new Locale(this.locale);
     }
 
     public Locale getLocale(){

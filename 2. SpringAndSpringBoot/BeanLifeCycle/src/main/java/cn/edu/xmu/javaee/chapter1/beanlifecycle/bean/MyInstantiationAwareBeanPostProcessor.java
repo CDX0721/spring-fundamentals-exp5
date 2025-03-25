@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class MyInstantiationAwareBeanPostProcessor implements InstantiationAwareBeanPostProcessor {
 
-    private Logger log = LoggerFactory.getLogger(MyInstantiationAwareBeanPostProcessor.class);
+    private final Logger log = LoggerFactory.getLogger(MyInstantiationAwareBeanPostProcessor.class);
     private final MessageSource messageSource;
 
     private final ApplicationConfig config;

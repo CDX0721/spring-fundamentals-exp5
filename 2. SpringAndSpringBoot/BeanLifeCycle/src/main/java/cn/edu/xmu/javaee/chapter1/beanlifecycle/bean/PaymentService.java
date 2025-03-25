@@ -19,7 +19,7 @@ import java.util.Locale;
 public class PaymentService implements BeanNameAware, BeanFactoryAware,
         ApplicationContextAware, InitializingBean, DisposableBean {
 
-    private Logger log = LoggerFactory.getLogger(PaymentService.class);
+    private final Logger log = LoggerFactory.getLogger(PaymentService.class);
 
     private final MessageSource messageSource;
 

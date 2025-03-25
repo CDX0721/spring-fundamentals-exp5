@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class MyBeanPostProcessor implements BeanPostProcessor {
 
-    private Logger log = LoggerFactory.getLogger(MyBeanPostProcessor.class);
+    private final Logger log = LoggerFactory.getLogger(MyBeanPostProcessor.class);
 
     private final MessageSource messageSource;
 
