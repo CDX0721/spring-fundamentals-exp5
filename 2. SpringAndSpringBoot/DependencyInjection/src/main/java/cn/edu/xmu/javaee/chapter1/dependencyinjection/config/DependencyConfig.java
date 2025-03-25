@@ -1,5 +1,7 @@
-package cn.edu.xmu.javaee.chapter1.dependencyinjection;
+package cn.edu.xmu.javaee.chapter1.dependencyinjection.config;
 
+import cn.edu.xmu.javaee.chapter1.dependencyinjection.bean.AliPayAdaptor;
+import cn.edu.xmu.javaee.chapter1.dependencyinjection.bean.PaymentService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

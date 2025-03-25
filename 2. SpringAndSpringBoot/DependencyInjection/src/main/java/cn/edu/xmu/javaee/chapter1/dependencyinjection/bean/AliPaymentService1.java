@@ -1,10 +1,10 @@
-package cn.edu.xmu.javaee.chapter1.dependencyinjection;
+package cn.edu.xmu.javaee.chapter1.dependencyinjection.bean;
 
 import org.springframework.stereotype.Component;
 
 @Component
 public class AliPaymentService1 {
-    private AliPayAdaptor payAdaptor;
+    private final AliPayAdaptor payAdaptor;
 
     public AliPaymentService1(AliPayAdaptor payAdaptor) {
         this.payAdaptor = payAdaptor;

@@ -1,11 +1,11 @@
-package cn.edu.xmu.javaee.chapter1.dependencyinjection;
+package cn.edu.xmu.javaee.chapter1.dependencyinjection.bean;
 
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
 public class PaymentService {
-    private PayAdaptor payAdaptor;
+    private final PayAdaptor payAdaptor;
 
     public PaymentService(@Qualifier("wePayAdaptor") PayAdaptor payAdaptor) {
         this.payAdaptor = payAdaptor;

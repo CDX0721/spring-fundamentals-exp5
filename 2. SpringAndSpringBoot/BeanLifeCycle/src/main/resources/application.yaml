@@ -1,0 +1,16 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+server:
+  port: 8082
+
+spring:
+  application:
+    name: BeanLifeCycle
+  messages:
+    basename: "messages, config.i18n.messages"
+    common-messages: "classpath:messages.properties"
+    fallback-to-system-locale: false
+    encoding: UTF-8
