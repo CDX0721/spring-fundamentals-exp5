@@ -6,6 +6,11 @@ management:
 spring:
   application:
     name: RestFulServer
+  messages:
+    basename: "i18n/messages"
+    fallback-to-system-locale: false
+    encoding: UTF-8
+
 
 server:
   port: 8080

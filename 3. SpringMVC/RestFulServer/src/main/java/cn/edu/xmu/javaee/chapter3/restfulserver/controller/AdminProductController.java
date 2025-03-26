@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Lookup;
 import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -30,11 +31,10 @@ import java.util.Objects;
 @RequestMapping(value = "/shops/{shopId}", produces = "application/json;charset=UTF-8")
 @Slf4j
 @RequiredArgsConstructor
-public class AdminProductController {
+public abstract class AdminProductController {
 
     private final ProductService productService;
     private final MessageSource messageSource;
-    private final RequestVariables requestVariables;
 
     /**
      * 商铺管理员申请增加新的Product
@@ -44,10 +44,10 @@ public class AdminProductController {
     @PostMapping("/draftproducts")
     @ResponseStatus(HttpStatus.CREATED)
     public ReturnObject createDraft(@PathVariable Long shopId,
-                                    @RequestBody ProductDraftVo vo, HttpServletRequest request){
+                                    @RequestBody ProductDraftVo vo, HttpServletRequest request) {
         Locale locale = request.getLocale();
         log.debug("createDraft: vo = {}, locale = {}",vo, locale);
-        requestVariables.setLocale(locale);
+        this.getRequestVariables().setLocale(locale);
         ProductDraft newDraft = ProductDraft.builder().name(vo.getName()).originalPrice(vo.getOriginalPrice()).originPlace(vo.getOriginPlace()).categoryId(vo.getCategoryId()).build();
         newDraft.setShopId(shopId);
         ProductDraft draft = this.productService.createDraft(newDraft);
@@ -65,7 +65,7 @@ public class AdminProductController {
     public ReturnObject getProducts(@PathVariable Long shopId, @PathVariable Long id, HttpServletResponse response, HttpServletRequest request){
         Locale locale = request.getLocale();
         log.debug("getProducts: shopId = {}, id = {}, locale = {}",shopId, id,locale);
-        requestVariables.setLocale(locale);
+        this.getRequestVariables().setLocale(locale);
         ProductDraft draft;
         try {
             draft = this.productService.getDraft(shopId, id);
@@ -93,7 +93,7 @@ public class AdminProductController {
     @DeleteMapping("/draftproducts/{id}")
     public ReturnObject delProducts(@PathVariable Long shopId, @PathVariable Long id, HttpServletResponse response, HttpServletRequest request){
         Locale locale = request.getLocale();
-        requestVariables.setLocale(locale);
+        this.getRequestVariables().setLocale(locale);
         try {
             this.productService.delDraft(shopId, id);
         }catch (BusinessException e){
@@ -118,7 +118,7 @@ public class AdminProductController {
     @PutMapping("/draftproducts/{id}")
     public ReturnObject modifyDraft(@PathVariable Long shopId, @PathVariable Long id,@RequestBody ProductDraftVo vo, HttpServletResponse response, HttpServletRequest request){
         Locale locale = request.getLocale();
-        requestVariables.setLocale(locale);
+        this.getRequestVariables().setLocale(locale);
         ProductDraft updateDraft = ProductDraft.builder().name(vo.getName()).originalPrice(vo.getOriginalPrice()).originPlace(vo.getOriginPlace()).categoryId(vo.getCategoryId()).build();
         updateDraft.setId(id);
         try {
@@ -151,5 +151,8 @@ public class AdminProductController {
         }
         return message;
     }
+
+    @Lookup
+    protected abstract RequestVariables getRequestVariables();
 
 }
