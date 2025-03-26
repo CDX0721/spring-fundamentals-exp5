@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.restfuldemo.controller.vo;
+package cn.edu.xmu.javaee.restfulservervalid.controller.vo;
 
 import cn.edu.xmu.javaee.core.validation.NewGroup;
 import com.fasterxml.jackson.annotation.JsonInclude;

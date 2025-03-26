@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.restfuldemo.controller.dto;
+package cn.edu.xmu.javaee.restfulservervalid.controller.dto;
 
 
 
@@ -9,11 +9,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.io.Serializable;
-
 /**
- * @author wuzhicheng
- * @create 2022-12-13 19:16
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @NoArgsConstructor

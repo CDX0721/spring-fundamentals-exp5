@@ -1,11 +1,8 @@
 //School of Informatics Xiamen University, GPL-3.0 license
 
-package cn.edu.xmu.javaee.restfuldemo.dao.bo;
+package cn.edu.xmu.javaee.restfulservervalid.dao.bo;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
 

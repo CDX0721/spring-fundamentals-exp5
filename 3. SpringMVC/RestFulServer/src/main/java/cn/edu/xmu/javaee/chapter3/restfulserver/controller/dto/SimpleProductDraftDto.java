@@ -12,8 +12,6 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 
 /**
- * @author wuzhicheng
- * @create 2022-12-13 19:16
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @NoArgsConstructor
