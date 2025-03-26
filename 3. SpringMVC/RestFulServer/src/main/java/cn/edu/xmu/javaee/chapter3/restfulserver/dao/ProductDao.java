@@ -17,7 +17,7 @@ public class ProductDao {
 
     public ProductDraft findById(Long shopId, Long id) throws BusinessException{
         if (1L != id) {
-            throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, String.format(ReturnNo.RESOURCE_ID_NOTEXIST.getMessage(),"产品申请", id));
+            throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, "产品申请", id));
         } else{
             if (2L != shopId){
                 throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, String.format(ReturnNo.RESOURCE_ID_OUTSCOPE.getMessage(),"产品申请", id, shopId));
