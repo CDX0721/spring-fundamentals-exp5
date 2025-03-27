@@ -9,7 +9,8 @@ import org.springframework.context.annotation.Configuration;
 public class DependencyConfig {
 
     @Bean
-    public PaymentService paymentService2(AliPayAdaptor payAdaptor){
+    public PaymentService paymentService3(AliPayAdaptor payAdaptor){
+
         return new PaymentService(payAdaptor);
     }
 }

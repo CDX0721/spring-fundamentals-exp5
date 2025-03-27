@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class DependencvInjectionApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(DependencvInjectionApplication.class, args);
 	}
 
