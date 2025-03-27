@@ -11,7 +11,7 @@
     <groupId>cn.edu.xmu.javaee</groupId>
     <artifactId>RestFulServer</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>restfuldemo</name>
+    <name>RestFulServer</name>
     <description>Demo project for RESTful Controller</description>
 
     <properties>
