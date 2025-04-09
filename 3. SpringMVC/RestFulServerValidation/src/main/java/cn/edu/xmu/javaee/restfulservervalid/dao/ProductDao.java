@@ -17,9 +17,11 @@ import java.util.Locale;
 @Repository
 @Slf4j
 @RequiredArgsConstructor
-public abstract class ProductDao {
+public class ProductDao {
 
     private final MessageSource messageSource;
+
+    private final RequestVariables requestVariables;
 
     public ProductDraft insert(ProductDraft draft){
         draft.setId(1L);
@@ -27,7 +29,7 @@ public abstract class ProductDao {
     }
 
     public ProductDraft findById(Long shopId, Long id) throws BusinessException{
-        Locale locale = this.getRequestVariables().getLocale();
+        Locale locale = this.requestVariables.getLocale();
         if (1L != id) {
             String[] objects = new String[] {messageSource.getMessage("productapplication", null, locale), id.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
@@ -49,6 +51,5 @@ public abstract class ProductDao {
         return;
     }
 
-    @Lookup
-    protected abstract RequestVariables getRequestVariables();
+
 }
