@@ -16,7 +16,7 @@ public class BeanLifeCycleConfig {
         return new PaymentService(aliPayAdaptor,config, messageSource);
     }
 
-    @Bean
+    //@Bean
     public ReloadableResourceBundleMessageSource messageSource() {
         ReloadableResourceBundleMessageSource messageSource = new ReloadableResourceBundleMessageSource();
         messageSource.setBasename("classpath:i18n/messages");

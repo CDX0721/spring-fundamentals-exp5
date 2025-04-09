@@ -9,10 +9,10 @@ server:
 spring:
   application:
     name: BeanLifeCycle
-#  messages:
-#    basename: "i18n/messages"
-#    fallback-to-system-locale: false
-#    encoding: UTF-8
+  messages:
+    basename: "i18n/messages"
+    fallback-to-system-locale: false
+    encoding: UTF-8
 
 beanlifecycle:
-  locale: en
+  locale: cn

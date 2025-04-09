@@ -7,6 +7,7 @@ public class AliPaymentService2 {
     private final PayAdaptor aliPayAdaptor;
 
     public AliPaymentService2(PayAdaptor aliPayAdaptor) {
+
         this.aliPayAdaptor = aliPayAdaptor;
     }
 
