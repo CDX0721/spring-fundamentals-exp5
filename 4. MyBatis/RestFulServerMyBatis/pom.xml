@@ -173,7 +173,6 @@
                     <includes>
                         <include>**/*Test.java</include>
                     </includes>
-                    <skip>true</skip>
                 </configuration>
             </plugin>
         </plugins>
