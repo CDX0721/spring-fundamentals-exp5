@@ -16,9 +16,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Data
 @Builder
-public class SimpleProductDraftDto{
+public class ProductDto {
     Long id;
     String name;
     Long originalPrice;
     String originPlace;
+    private Long weight;
+    private String barcode;
+    private String unit;
+    private String sku;
 }

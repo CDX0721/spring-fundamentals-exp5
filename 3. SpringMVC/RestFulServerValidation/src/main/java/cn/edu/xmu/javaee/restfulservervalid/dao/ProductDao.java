@@ -4,11 +4,10 @@ package cn.edu.xmu.javaee.restfulservervalid.dao;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.restfulservervalid.dao.bo.ProductDraft;
+import cn.edu.xmu.javaee.restfulservervalid.dao.bo.Product;
 import cn.edu.xmu.javaee.restfulservervalid.util.RequestVariables;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Lookup;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Repository;
 
@@ -23,12 +22,12 @@ public class ProductDao {
 
     private final RequestVariables requestVariables;
 
-    public ProductDraft insert(ProductDraft draft){
+    public Product insert(Product draft){
         draft.setId(1L);
         return draft;
     }
 
-    public ProductDraft findById(Long shopId, Long id) throws BusinessException{
+    public Product findById(Long shopId, Long id) throws BusinessException{
         Locale locale = this.requestVariables.getLocale();
         if (1L != id) {
             String[] objects = new String[] {messageSource.getMessage("productapplication", null, locale), id.toString()};
@@ -38,7 +37,7 @@ public class ProductDao {
                 String[] objects = new String[] {messageSource.getMessage("productapplication", null, locale), id.toString(), shopId.toString()};
                 throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
             }else {
-                return ProductDraft.builder().id(1L).name("测试1").originalPrice(100L).originPlace("厦门").categoryId(2L).shopId(2L).productId(100L).build();
+                return Product.builder().id(1L).name("测试1").originalPrice(100L).originPlace("厦门").weight(2L).shopId(2L).productId(100L).build();
             }
         }
     }
@@ -47,7 +46,7 @@ public class ProductDao {
         return;
     }
 
-    public void updateById(ProductDraft draft){
+    public void updateById(Product draft){
         return;
     }
 

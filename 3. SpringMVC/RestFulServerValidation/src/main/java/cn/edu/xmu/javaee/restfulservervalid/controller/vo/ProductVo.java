@@ -14,14 +14,18 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ProductDraftVo {
-    @NotNull(message = "名称不能为空", groups = NewGroup.class)
+public class ProductVo {
+    private String skuSn;
+
+    @NotNull(message = "{ProductDraftVo.name.notnull}", groups = NewGroup.class)
     private String name;
 
-    @Min(value = 0, message = "原价不能小于0", groups = NewGroup.class)
+    @Min(value = 0, message = "{ProductDraftVo.originalPrice.min}", groups = NewGroup.class)
     private Long originalPrice;
 
-    private Long categoryId;
+    private Long weight;
+
+    private String barcode;
 
     private String unit;
 

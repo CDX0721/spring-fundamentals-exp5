@@ -8,16 +8,15 @@ import cn.edu.xmu.javaee.core.model.ReturnObject;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.core.validation.NewGroup;
 import cn.edu.xmu.javaee.core.validation.UpdateGroup;
-import cn.edu.xmu.javaee.restfulservervalid.controller.dto.SimpleProductDraftDto;
-import cn.edu.xmu.javaee.restfulservervalid.controller.vo.ProductDraftVo;
-import cn.edu.xmu.javaee.restfulservervalid.dao.bo.ProductDraft;
+import cn.edu.xmu.javaee.restfulservervalid.controller.dto.ProductDto;
+import cn.edu.xmu.javaee.restfulservervalid.controller.vo.ProductVo;
+import cn.edu.xmu.javaee.restfulservervalid.dao.bo.Product;
 import cn.edu.xmu.javaee.restfulservervalid.service.ProductService;
 import cn.edu.xmu.javaee.restfulservervalid.util.RequestVariables;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Lookup;
 import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -49,14 +48,14 @@ public class AdminProductController {
     @PostMapping("/draftproducts")
     @ResponseStatus(HttpStatus.CREATED)
     public ReturnObject createDraft(@PathVariable Long shopId,
-                                    @RequestBody @Validated(value = NewGroup.class) ProductDraftVo vo, HttpServletRequest request) {
+                                    @RequestBody @Validated(value = NewGroup.class) ProductVo vo, HttpServletRequest request) {
         Locale locale = request.getLocale();
         log.debug("createDraft: vo = {}, locale = {}",vo, locale);
         this.requestVariables.setLocale(locale);
-        ProductDraft newDraft = ProductDraft.builder().name(vo.getName()).originalPrice(vo.getOriginalPrice()).originPlace(vo.getOriginPlace()).categoryId(vo.getCategoryId()).build();
+        Product newDraft = Product.builder().name(vo.getName()).originalPrice(vo.getOriginalPrice()).originPlace(vo.getOriginPlace()).weight(vo.getWeight()).unit(vo.getUnit()).originPlace(vo.getOriginPlace()).barcode(vo.getBarcode()).build();
         newDraft.setShopId(shopId);
-        ProductDraft draft = this.productService.createDraft(newDraft);
-        SimpleProductDraftDto draftDto = SimpleProductDraftDto.builder().id(draft.getId()).name(draft.getName()).originalPrice(draft.getOriginalPrice()).originPlace(draft.getOriginPlace()).build();
+        Product draft = this.productService.createDraft(newDraft);
+        ProductDto draftDto = ProductDto.builder().id(draft.getId()).name(draft.getName()).originalPrice(draft.getOriginalPrice()).originPlace(draft.getOriginPlace()).unit(draft.getUnit()).weight(draft.getWeight()).build();
         return new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), draftDto);
     }
 
@@ -71,7 +70,7 @@ public class AdminProductController {
         Locale locale = request.getLocale();
         log.debug("getProducts: shopId = {}, id = {}, locale = {}",shopId, id,locale);
         this.requestVariables.setLocale(locale);
-        ProductDraft draft;
+        Product draft;
         try {
             draft = this.productService.getDraft(shopId, id);
         }catch (BusinessException e){
@@ -84,7 +83,7 @@ public class AdminProductController {
             return new ReturnObject(e.getErrno(), message);
         }
 
-        SimpleProductDraftDto draftDto = SimpleProductDraftDto.builder().id(draft.getId()).name(draft.getName()).originalPrice(draft.getOriginalPrice()).originPlace(draft.getOriginPlace()).build();
+        ProductDto draftDto = ProductDto.builder().id(draft.getId()).name(draft.getName()).originalPrice(draft.getOriginalPrice()).originPlace(draft.getOriginPlace()).build();
         return new ReturnObject(ReturnNo.OK, messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), draftDto);
     }
 
@@ -121,10 +120,10 @@ public class AdminProductController {
      * @return
      */
     @PutMapping("/draftproducts/{id}")
-    public ReturnObject modifyDraft(@PathVariable Long shopId, @PathVariable Long id, @RequestBody @Validated(value = UpdateGroup.class) ProductDraftVo vo, HttpServletResponse response, HttpServletRequest request){
+    public ReturnObject modifyDraft(@PathVariable Long shopId, @PathVariable Long id, @RequestBody @Validated(value = UpdateGroup.class) ProductVo vo, HttpServletResponse response, HttpServletRequest request){
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
-        ProductDraft updateDraft = ProductDraft.builder().name(vo.getName()).originalPrice(vo.getOriginalPrice()).originPlace(vo.getOriginPlace()).categoryId(vo.getCategoryId()).build();
+        Product updateDraft = Product.builder().name(vo.getName()).originalPrice(vo.getOriginalPrice()).originPlace(vo.getOriginPlace()).weight(vo.getWeight()).unit(vo.getUnit()).originPlace(vo.getOriginPlace()).barcode(vo.getBarcode()).build();
         updateDraft.setId(id);
         try {
             this.productService.updateDraft(shopId, updateDraft);

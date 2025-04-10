@@ -2,12 +2,9 @@ package cn.edu.xmu.javaee.restfulservervalid.service;
 
 
 import cn.edu.xmu.javaee.restfulservervalid.dao.ProductDao;
-import cn.edu.xmu.javaee.restfulservervalid.dao.bo.ProductDraft;
+import cn.edu.xmu.javaee.restfulservervalid.dao.bo.Product;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,12 +14,12 @@ public class ProductService {
 
     private final ProductDao productDao;
 
-    public ProductDraft createDraft(ProductDraft draft){
+    public Product createDraft(Product draft){
         return this.productDao.insert(draft);
     }
 
-    public ProductDraft getDraft(Long shopId, Long draftId){
-        ProductDraft draft = this.productDao.findById(shopId, draftId);
+    public Product getDraft(Long shopId, Long draftId){
+        Product draft = this.productDao.findById(shopId, draftId);
         log.debug("getDraft: draft = {}", draft);
         return draft;
     }
@@ -32,7 +29,7 @@ public class ProductService {
         this.productDao.deleteById(draftId);
     }
 
-    public void updateDraft(Long shopId, ProductDraft draft){
+    public void updateDraft(Long shopId, Product draft){
         this.productDao.findById(shopId, draft.getId());
         this.productDao.updateById(draft);
     }
