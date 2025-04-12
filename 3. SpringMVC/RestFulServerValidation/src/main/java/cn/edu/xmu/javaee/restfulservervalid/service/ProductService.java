@@ -18,7 +18,7 @@ public class ProductService {
         return this.productDao.insert(draft);
     }
 
-    public Product getDraft(Long shopId, Long draftId){
+    public Product retrieveProductByID(Long shopId, Long draftId){
         Product draft = this.productDao.findById(shopId, draftId);
         log.debug("getDraft: draft = {}", draft);
         return draft;

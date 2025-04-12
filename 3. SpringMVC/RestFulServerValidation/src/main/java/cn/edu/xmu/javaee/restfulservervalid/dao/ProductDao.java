@@ -30,11 +30,11 @@ public class ProductDao {
     public Product findById(Long shopId, Long id) throws BusinessException{
         Locale locale = this.requestVariables.getLocale();
         if (1L != id) {
-            String[] objects = new String[] {messageSource.getMessage("productapplication", null, locale), id.toString()};
+            String[] objects = new String[] {messageSource.getMessage("product", null, locale), id.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
         } else{
             if (2L != shopId){
-                String[] objects = new String[] {messageSource.getMessage("productapplication", null, locale), id.toString(), shopId.toString()};
+                String[] objects = new String[] {messageSource.getMessage("product", null, locale), id.toString(), shopId.toString()};
                 throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
             }else {
                 return Product.builder().id(1L).name("测试1").originalPrice(100L).originPlace("厦门").weight(2L).shopId(2L).productId(100L).build();

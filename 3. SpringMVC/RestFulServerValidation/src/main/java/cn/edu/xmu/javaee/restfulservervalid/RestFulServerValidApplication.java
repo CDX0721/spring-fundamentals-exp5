@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 /**
  * @author Ming Qiu
  */
-@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
+@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class}, scanBasePackages = {"cn.edu.xmu.javaee.core", "cn.edu.xmu.javaee.restfulservervalid"})
 public class RestFulServerValidApplication {
 
 	public static void main(String[] args) {

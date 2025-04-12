@@ -66,13 +66,13 @@ public class AdminProductController {
      * @return
      */
     @GetMapping("/draftproducts/{id}")
-    public ReturnObject getProducts(@PathVariable Long shopId, @PathVariable Long id, HttpServletResponse response, HttpServletRequest request){
+    public ReturnObject getProductById(@PathVariable Long shopId, @PathVariable Long id, HttpServletResponse response, HttpServletRequest request){
         Locale locale = request.getLocale();
-        log.debug("getProducts: shopId = {}, id = {}, locale = {}",shopId, id,locale);
+        log.debug("getProductById: shopId = {}, id = {}, locale = {}",shopId, id,locale);
         this.requestVariables.setLocale(locale);
         Product draft;
         try {
-            draft = this.productService.getDraft(shopId, id);
+            draft = this.productService.retrieveProductByID(shopId, id);
         }catch (BusinessException e){
             if (e.getErrno() == ReturnNo.RESOURCE_ID_NOTEXIST){
                 response.setStatus(HttpServletResponse.SC_NOT_FOUND);
