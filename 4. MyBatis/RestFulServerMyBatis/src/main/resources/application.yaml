@@ -64,3 +64,6 @@ mybatis:
     #字段名和对象属性用驼峰映射
     map-underscore-to-camel-case: true
 
+restfulservermybatis:
+  mybatis: auto
+

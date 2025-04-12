@@ -3,27 +3,19 @@ package cn.edu.xmu.javaee.restfulservermybatis.service;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.restfulservermybatis.dao.ProductDao;
 import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.User;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Slf4j
 @Service
+@RequiredArgsConstructor
 public class ProductService {
 
-    private Logger logger = LoggerFactory.getLogger(ProductService.class);
-
-
-    private ProductDao productDao;
-
-    @Autowired
-    public ProductService(ProductDao productDao) {
-        this.productDao = productDao;
-    }
+    private final ProductDao productDao;
 
     /**
      * 获取某个商品信息，仅展示相关内容
@@ -31,21 +23,28 @@ public class ProductService {
      * @param id 商品id
      * @return 商品对象
      */
-    @Transactional(rollbackFor = {BusinessException.class})
-    public Product retrieveProductByID(Long id, boolean all) throws BusinessException {
-        logger.debug("findProductById: id = {}, all = {}", id, all);
-        return productDao.retrieveProductByID(id, all);
+    @Transactional
+    public Product retrieveProductByID(Long shopId, Long id) throws BusinessException {
+        log.debug("findProductById: shopId = {}, id = {}",shopId, id);
+        return productDao.findById(shopId, id);
+    }
+
+    @Transactional
+    public Product retrieveSimpleProductByID(Long shopId, Long id) throws BusinessException {
+        log.debug("retrieveSimpleProductByID: shopId = {}, id = {}",shopId, id);
+        return productDao.findSimpleProductById(shopId, id);
     }
 
     /**
      * 用商品名称搜索商品
-     *
+     * @param shopId 商铺id
      * @param name 商品名称
+     *
      * @return 商品对象
      */
     @Transactional
-    public List<Product> retrieveProductByName(String name, boolean all) throws BusinessException{
-        return productDao.retrieveProductByName(name, all);
+    public List<Product> retrieveProductByName(Long shopId, String name) throws BusinessException{
+        return productDao.retrieveByName(shopId, name);
     }
 
     /**
@@ -54,8 +53,8 @@ public class ProductService {
      * @return 新商品
      */
     @Transactional
-    public Product createProduct(Product product, User user) throws BusinessException{
-        return productDao.createProduct(product, user);
+    public Product createProduct(Product product) throws BusinessException{
+        return productDao.createProduct(product);
     }
 
 
@@ -64,8 +63,8 @@ public class ProductService {
      * @param product 修改商品信息
      */
     @Transactional
-    public void modifyProduct(Product product, User user) throws BusinessException{
-        productDao.modiProduct(product, user);
+    public void modifyProduct(Product product) throws BusinessException{
+        productDao.modiProduct(product);
     }
 
     /** 删除商品
@@ -75,23 +74,6 @@ public class ProductService {
     @Transactional
     public void deleteProduct(Long id) throws BusinessException {
         productDao.deleteProduct(id);
-    }
-
-    @Transactional
-    public Product findProductById_manual(Long id) throws BusinessException {
-        logger.debug("findProductById_manual: id = {}", id);
-        return productDao.findProductByID_manual(id);
-    }
-
-    /**
-     * 用商品名称搜索商品
-     *
-     * @param name 商品名称
-     * @return 商品对象
-     */
-    @Transactional
-    public List<Product> findProductByName_manual(String name) throws BusinessException{
-        return productDao.findProductByName_manual(name);
     }
 
 }

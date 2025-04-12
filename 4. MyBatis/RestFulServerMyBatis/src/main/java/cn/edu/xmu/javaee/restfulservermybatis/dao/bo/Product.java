@@ -1,5 +1,6 @@
 package cn.edu.xmu.javaee.restfulservermybatis.dao.bo;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,9 +17,9 @@ import java.util.List;
  **/
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Product {
-
-    private static final Logger logger = LoggerFactory.getLogger(Product.class);
 
     /**
      * 代理对象
@@ -49,31 +50,15 @@ public class Product {
 
     private byte status;
 
-    private User creator;
+    private Long creatorId;
 
-    private User modifier;
+    private String creatorName;
+
+    private Long modifierId;
+
+    private String modifierName;
 
     private LocalDateTime gmtCreate;
 
     private LocalDateTime gmtModified;
-
-    @Builder
-
-    public Product(Long id, String skuSn, String name, Long originalPrice, Long weight, String barcode, String unit, String originPlace, Integer commissionRatio, Long freeThreshold, byte status, User creator, User modifier, LocalDateTime gmtCreate, LocalDateTime gmtModified) {
-        this.id = id;
-        this.skuSn = skuSn;
-        this.name = name;
-        this.originalPrice = originalPrice;
-        this.weight = weight;
-        this.barcode = barcode;
-        this.unit = unit;
-        this.originPlace = originPlace;
-        this.commissionRatio = commissionRatio;
-        this.freeThreshold = freeThreshold;
-        this.status = status;
-        this.creator = creator;
-        this.modifier = modifier;
-        this.gmtCreate = gmtCreate;
-        this.gmtModified = gmtModified;
-    }
 }

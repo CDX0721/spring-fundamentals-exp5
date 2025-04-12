@@ -1,11 +1,9 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.restfulservermybatis.controller.dto;
+package cn.edu.xmu.javaee.restfulservermybatis.controller.vo;
 
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.User;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -18,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 @ToString
-public class AdminProductDto {
+public class CustomerProductVo {
 
     private Long id;
 
@@ -30,22 +28,17 @@ public class AdminProductDto {
 
     private Long weight;
 
+    private Long price;
+
     private String barcode;
 
     private String unit;
 
     private String originPlace;
 
-    private List<ProductDto> otherProduct;
+    private Integer quantity;
 
-    private List<OnSaleDto> onsaleList;
+    private Integer maxQuantity;
 
-    private User creator;
-
-    private User modifier;
-
-    private LocalDateTime gmtCreate;
-
-    private LocalDateTime gmtModified;
-
+    private List<CustomerProductVo> otherProduct;
 }

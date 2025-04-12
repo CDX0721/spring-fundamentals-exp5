@@ -1,7 +1,9 @@
 package cn.edu.xmu.javaee.core.config;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
@@ -9,7 +11,15 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * @author Ming Qiu
  */
 @Configuration
-public class CorsConfig implements WebMvcConfigurer {
+@RequiredArgsConstructor
+public class SpringMVCConfig implements WebMvcConfigurer {
+
+    private final LogInterceptor logInterceptor;
+
+    /**
+     * CORS 配置
+     * @param registry
+     */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
 
@@ -24,5 +34,15 @@ public class CorsConfig implements WebMvcConfigurer {
                 .allowedMethods("GET", "POST", "DELETE", "PUT", "OPTIONS", "HEAD")
                 .maxAge(3600);
     }
+
+    /**
+     * 日志拦截器
+     * @param registry
+     */
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(logInterceptor);
+    }
+
 }
 

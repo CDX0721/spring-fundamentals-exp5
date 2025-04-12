@@ -2,19 +2,24 @@ package cn.edu.xmu.javaee.restfulservermybatis.controller;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnObject;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.dto.ProductDto;
+import cn.edu.xmu.javaee.core.util.JacksonUtil;
+import cn.edu.xmu.javaee.restfulservermybatis.controller.vo.CustomerProductVo;
 import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
 import cn.edu.xmu.javaee.restfulservermybatis.service.ProductService;
 import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.MessageSource;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 import static cn.edu.xmu.javaee.restfulservermybatis.util.Common.changeHttpStatus;
 
 /**
@@ -23,34 +28,26 @@ import static cn.edu.xmu.javaee.restfulservermybatis.util.Common.changeHttpStatu
  */
 @RestController /*Restful的Controller对象*/
 @RequestMapping(value = "/products", produces = "application/json;charset=UTF-8")
+@Slf4j
+@RequiredArgsConstructor
 public class ProductController {
 
-    private final Logger logger = LoggerFactory.getLogger(ProductController.class);
-
-
-    private ProductService productService;
-
-    @Autowired
-    public ProductController(ProductService productService) {
-        this.productService = productService;
-    }
+    private final  ProductService productService;
+    private final MessageSource messageSource;
 
     @GetMapping("{id}")
-    public ReturnObject getProductById(@PathVariable("id") Long id, @RequestParam(required = false, defaultValue = "auto") String type, HttpServletResponse response) {
-        logger.debug("getProductById: id = {} " ,id);
+    public ReturnObject getProductById(@PathVariable("id") Long id, HttpServletRequest request, HttpServletResponse response) {
+        Locale locale = request.getLocale();
+        log.debug("getProductById: id = {} " ,id);
         ReturnObject retObj = null;
         Product product = null;
         try {
-            if (null != type && "manual" == type){
-                product = productService.findProductById_manual(id);
-            } else {
-                product = productService.retrieveProductByID(id, true);
-            }
-            ProductDto productDto = CloneFactory.copy(new ProductDto(), product);
-            retObj = new ReturnObject(productDto);
+            product = productService.retrieveProductByID(PLATFORM, id);
+            CustomerProductVo customerProductVo = CloneFactory.copy(new CustomerProductVo(), product);
+            retObj = new ReturnObject(customerProductVo);
         }
         catch (BusinessException e){
-            retObj = new ReturnObject(e.getErrno(), e.getMessage());
+            retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
         }
         changeHttpStatus(retObj.getCode(), response);
         return  retObj;
@@ -59,22 +56,36 @@ public class ProductController {
 
 
     @GetMapping("")
-    public ReturnObject searchProductByName(@RequestParam String name, @RequestParam(required = false, defaultValue = "auto") String type, HttpServletResponse response) {
+    public ReturnObject searchProductByName(@RequestParam String name, HttpServletRequest request, HttpServletResponse response) {
+        Locale locale = request.getLocale();
         ReturnObject retObj = null;
         try{
             List<Product> productList = null;
-            if (null != type && "manual" == type){
-                productList = productService.findProductByName_manual(name);
-            } else {
-                productList = productService.retrieveProductByName(name, true);
-            }
-            List<ProductDto> data = productList.stream().map(o->CloneFactory.copy(new ProductDto(),o)).collect(Collectors.toList());
+            productList = productService.retrieveProductByName(PLATFORM, name);
+            List<CustomerProductVo> data = productList.stream().map(o->CloneFactory.copy(new CustomerProductVo(),o)).collect(Collectors.toList());
             retObj = new ReturnObject(data);
         }
         catch (BusinessException e){
-            retObj = new ReturnObject(e.getErrno(), e.getMessage());
+            retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
         }
         changeHttpStatus(retObj.getCode(), response);
         return  retObj;
+    }
+
+    /**
+     * 获得国际化的message
+     * @param e 错误Exception
+     * @return 国际化的信息
+     */
+    private String getI18nMessage(BusinessException e, Locale locale) {
+        String message = e.getMessage();
+        String errMsg = e.getErrno().getMessage();
+        if (Objects.isNull(message)) {
+            message = messageSource.getMessage(errMsg, null, locale);
+        }else{
+            List<String> obj = JacksonUtil.parseObjectList(message, String.class);
+            message = messageSource.getMessage(errMsg, obj.toArray(), locale);
+        }
+        return message;
     }
 }

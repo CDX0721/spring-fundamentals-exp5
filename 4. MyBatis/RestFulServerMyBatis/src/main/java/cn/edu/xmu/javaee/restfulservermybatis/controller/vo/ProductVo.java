@@ -1,25 +1,29 @@
 //School of Informatics Xiamen University, GPL-3.0 license
 package cn.edu.xmu.javaee.restfulservermybatis.controller.vo;
 
-
-import cn.edu.xmu.javaee.core.validation.NewGroup;
+import cn.edu.xmu.javaee.core.model.IdNameTypeVo;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import jakarta.validation.constraints.NotBlank;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * 商品视图对象
  * @author Ming Qiu
  **/
 @Data
-@NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@ToString
 public class ProductVo {
+
+    private Long id;
 
     private String skuSn;
 
-    @NotBlank(message = "产品名称不能为空", groups = {NewGroup.class})
     private String name;
 
     private Long originalPrice;
@@ -31,4 +35,17 @@ public class ProductVo {
     private String unit;
 
     private String originPlace;
+
+    private List<CustomerProductVo> otherProduct;
+
+    private List<OnSaleVo> onsaleList;
+
+    private IdNameTypeVo creator;
+
+    private IdNameTypeVo modifier;
+
+    private LocalDateTime gmtCreate;
+
+    private LocalDateTime gmtModified;
+
 }

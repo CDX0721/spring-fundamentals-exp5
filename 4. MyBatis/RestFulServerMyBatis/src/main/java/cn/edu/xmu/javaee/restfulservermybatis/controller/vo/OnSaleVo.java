@@ -1,6 +1,6 @@
-package cn.edu.xmu.javaee.restfulservermybatis.controller.dto;
+package cn.edu.xmu.javaee.restfulservermybatis.controller.vo;
 
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.User;
+import cn.edu.xmu.javaee.core.model.IdNameTypeVo;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @ToString
-public class OnSaleDto {
+public class OnSaleVo {
     private Long id;
 
     private Long price;
@@ -25,9 +25,9 @@ public class OnSaleDto {
 
     private Integer maxQuantity;
 
-    private User creator;
+    private IdNameTypeVo creator;
 
-    private User modifier;
+    private IdNameTypeVo modifier;
 
     private LocalDateTime gmtCreate;
 

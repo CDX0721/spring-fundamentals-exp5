@@ -25,9 +25,13 @@ public class OnSale {
 
     private Integer maxQuantity;
 
-    private User creator;
+    private Long creatorId;
 
-    private User modifier;
+    private String creatorName;
+
+    private Long modifierId;
+
+    private String modifierName;
 
     private LocalDateTime gmtCreate;
 

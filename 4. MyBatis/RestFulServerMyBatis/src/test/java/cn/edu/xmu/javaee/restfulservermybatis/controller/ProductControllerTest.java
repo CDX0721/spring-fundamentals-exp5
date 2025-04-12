@@ -56,8 +56,7 @@ public class ProductControllerTest {
 
     @Test
     public void getProduct3() throws Exception {
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1574)
-                        .param("type","manual"))
+        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1574))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -75,7 +74,7 @@ public class ProductControllerTest {
 
     @Test
     public void getProduct4() throws Exception {
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1550122).param("type","manual"))
+        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1550122))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());
 

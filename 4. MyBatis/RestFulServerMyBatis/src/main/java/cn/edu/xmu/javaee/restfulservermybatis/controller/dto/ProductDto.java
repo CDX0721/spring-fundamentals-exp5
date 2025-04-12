@@ -1,44 +1,34 @@
 //School of Informatics Xiamen University, GPL-3.0 license
 package cn.edu.xmu.javaee.restfulservermybatis.controller.dto;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.*;
 
-import java.util.List;
+import cn.edu.xmu.javaee.core.validation.NewGroup;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 商品视图对象
  * @author Ming Qiu
  **/
 @Data
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
-@ToString
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductDto {
-
-    private Long id;
 
     private String skuSn;
 
+    @NotBlank(message = "产品名称不能为空", groups = {NewGroup.class})
     private String name;
 
     private Long originalPrice;
 
     private Long weight;
 
-    private Long price;
-
     private String barcode;
 
     private String unit;
 
     private String originPlace;
-
-    private Integer quantity;
-
-    private Integer maxQuantity;
-
-    private List<ProductDto> otherProduct;
 }

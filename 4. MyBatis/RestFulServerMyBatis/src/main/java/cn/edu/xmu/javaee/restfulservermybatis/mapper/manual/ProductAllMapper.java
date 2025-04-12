@@ -18,6 +18,7 @@ public interface ProductAllMapper {
     @SelectProvider(type= ProductPoSqlProvider.class, method="selectByExample")
     @Results({
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
+            @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
             @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
             @Result(column="name", property="name", jdbcType=JdbcType.VARCHAR),
             @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.BIGINT),
@@ -65,15 +66,15 @@ public interface ProductAllMapper {
 
     @Select({
             "select",
-            "`id`, `goods_id`, `sku_sn`, `name`, `original_price`, `weight`, ",
+            "`id`,`shop_id`, `goods_id`, `sku_sn`, `name`, `original_price`, `weight`, ",
             "`barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
             "`modifier_name`, `gmt_create`, `gmt_modified`",
             "from goods_product",
             "where `goods_id` = #{goodsId,jdbcType=BIGINT}"
     })
-
     @Results({
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
+            @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
             @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
             @Result(column="name", property="name", jdbcType=JdbcType.VARCHAR),
             @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.BIGINT),

@@ -1,7 +1,10 @@
 package cn.edu.xmu.javaee.restfulservermybatis.util;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
+import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
 import jakarta.servlet.http.HttpServletResponse;
+
+import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 
 public class Common {
 
@@ -56,6 +59,22 @@ public class Common {
                 response.setStatus(HttpServletResponse.SC_OK);
         }
         response.setContentType("application/json;charset=UTF-8");
+    }
+
+    /**
+     * 产生按照商铺Id和名称查询的Example对象
+     * @param shopId 商铺id
+     * @param name 名称
+     * @return Example对象
+     */
+    public static ProductPoExample createExampleByShopIdAndName(Long shopId, String name){
+        ProductPoExample example = new ProductPoExample();
+        ProductPoExample.Criteria criteria = example.createCriteria();
+        criteria.andNameEqualTo(name);
+        if (!PLATFORM.equals(shopId)) {
+            criteria.andShopIdEqualTo(shopId);
+        }
+        return example;
     }
 
 }
