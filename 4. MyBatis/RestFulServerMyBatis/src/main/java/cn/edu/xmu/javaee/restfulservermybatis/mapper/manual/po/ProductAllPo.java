@@ -26,7 +26,7 @@ public class ProductAllPo {
      */
     private Long id;
 
-    private String shopId;
+    private Long shopId;
 
     private List<ProductPo> otherProduct = new ArrayList<>();
 

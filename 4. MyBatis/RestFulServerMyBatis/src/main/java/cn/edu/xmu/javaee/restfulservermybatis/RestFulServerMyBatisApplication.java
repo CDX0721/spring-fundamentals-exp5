@@ -6,10 +6,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication(scanBasePackages = {"cn.edu.xmu.javaee.core", "cn.edu.xmu.javaee.restfulservermybatis"})
 @MapperScan("cn.edu.xmu.javaee.restfulservermybatis.mapper")
-public class ProductDemoApplication {
+public class RestFulServerMyBatisApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ProductDemoApplication.class, args);
+		SpringApplication.run(RestFulServerMyBatisApplication.class, args);
 	}
 
 }

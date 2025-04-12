@@ -28,7 +28,7 @@ public class CloneFactory {
         target = Product.builder().id(source.getId()).name(source.getName()).barcode(source.getBarcode()).originalPrice(source.getOriginalPrice()).originPlace(source.getOriginPlace())
                 .skuSn(source.getSkuSn()).weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
                 .creatorId(source.getCreatorId()).creatorName(source.getCreatorName()).
-                modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).build();
+                modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         return target;
     }
 
@@ -36,7 +36,7 @@ public class CloneFactory {
         target = Product.builder().id(source.getId()).name(source.getName()).barcode(source.getBarcode()).originalPrice(source.getOriginalPrice()).originPlace(source.getOriginPlace())
                 .skuSn(source.getSkuSn()).weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
                 .creatorId(source.getCreatorId()).creatorName(source.getCreatorName()).
-                modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).build();
+                modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         Long id = target.getId();
         target.setOnSaleList(source.getOnSaleList().stream().map(o->CloneFactory.copy(new OnSale(), o)).collect(Collectors.toList()));
         target.setOtherProduct(source.getOtherProduct().stream().filter(o->!(o.getId().equals(id))).map(o -> CloneFactory.copy(new Product(), o)).collect(Collectors.toList()));
@@ -45,6 +45,7 @@ public class CloneFactory {
 
     public static ProductPo copy(ProductPo target, Product source){
         target.setId(source.getId());
+        target.setShopId(source.getShopId());
         target.setName(source.getName());
         target.setBarcode(source.getBarcode());
         target.setOriginalPrice(source.getOriginalPrice());
@@ -66,7 +67,7 @@ public class CloneFactory {
 
     public static CustomerProductVo copy(CustomerProductVo target, Product source){
             target = CustomerProductVo.builder().id(source.getId()).skuSn(source.getSkuSn()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
-            .weight(source.getWeight()).originPlace(source.getOriginPlace()).build();
+            .weight(source.getWeight()).originPlace(source.getOriginPlace()).shopId(source.getShopId()).build();
         if (Objects.nonNull(source.getOnSaleList())){
             OnSale onSale = source.getOnSaleList().get(0);
             target.setPrice(onSale.getPrice());
@@ -74,16 +75,22 @@ public class CloneFactory {
             target.setMaxQuantity(onSale.getMaxQuantity());
         }
 
-        target.setOtherProduct(source.getOtherProduct().stream().map(o->CloneFactory.copy(new CustomerProductVo(), o)).collect(Collectors.toList()));
+        if (Objects.nonNull(source.getOtherProduct())) {
+            target.setOtherProduct(source.getOtherProduct().stream().map(o -> CloneFactory.copy(new CustomerProductVo(), o)).collect(Collectors.toList()));
+        }
         return target;
     }
 
     public static ProductVo copy(ProductVo target, Product source){
         target = ProductVo.builder().id(source.getId()).skuSn(source.getSkuSn()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
                 .weight(source.getWeight()).originPlace(source.getOriginPlace()).creator(IdNameTypeVo.builder().id(source.getCreatorId()).name(source.getCreatorName()).build()).modifier(IdNameTypeVo.builder().id(source.getModifierId()).name(source.getModifierName()).build())
-                .gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).build();
-        target.setOnsaleList(source.getOnSaleList().stream().map(o -> CloneFactory.copy(new OnSaleVo(), o)).collect(Collectors.toList()));
-        target.setOtherProduct(source.getOtherProduct().stream().map(o->CloneFactory.copy(new CustomerProductVo(), o)).collect(Collectors.toList()));
+                .gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
+        if (Objects.nonNull(source.getOnSaleList())) {
+            target.setOnsaleList(source.getOnSaleList().stream().map(o -> CloneFactory.copy(new OnSaleVo(), o)).collect(Collectors.toList()));
+        }
+        if (Objects.nonNull(source.getOtherProduct())) {
+            target.setOtherProduct(source.getOtherProduct().stream().map(o -> CloneFactory.copy(new CustomerProductVo(), o)).collect(Collectors.toList()));
+        }
         return target;
     }
 

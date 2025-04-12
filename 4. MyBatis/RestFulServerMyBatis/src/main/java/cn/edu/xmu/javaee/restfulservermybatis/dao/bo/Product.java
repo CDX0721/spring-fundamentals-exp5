@@ -26,6 +26,8 @@ public class Product {
      */
     private Long id;
 
+    private Long shopId;
+
     private List<Product> otherProduct = new ArrayList<>();
 
     private List<OnSale> onSaleList = new ArrayList<>();

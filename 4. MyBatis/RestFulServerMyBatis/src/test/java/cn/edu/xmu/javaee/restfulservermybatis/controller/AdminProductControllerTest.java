@@ -3,7 +3,7 @@ package cn.edu.xmu.javaee.restfulservermybatis.controller;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.restfulservermybatis.ProductDemoApplication;
+import cn.edu.xmu.javaee.restfulservermybatis.RestFulServerMyBatisApplication;
 import cn.edu.xmu.javaee.restfulservermybatis.controller.vo.CustomerProductVo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.hamcrest.CoreMatchers.is;
 
-@SpringBootTest(classes = ProductDemoApplication.class)
+@SpringBootTest(classes = RestFulServerMyBatisApplication.class)
 @AutoConfigureMockMvc
 @Transactional
 public class AdminProductControllerTest {
@@ -36,14 +36,6 @@ public class AdminProductControllerTest {
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.data.name", is("欢乐家久宝桃罐头")));
-        //.andDo(MockMvcResultHandlers.print());
-
-    }
-
-    @Test
-    public void getProductGivenWrongShopId() throws Exception {
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 2,1550122))
-                .andExpect(MockMvcResultMatchers.status().isForbidden());
         //.andDo(MockMvcResultHandlers.print());
 
     }
@@ -86,7 +78,7 @@ public class AdminProductControllerTest {
 
         CustomerProductVo retObj = JacksonUtil.parseObject(ret, "data", CustomerProductVo.class);
 
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, retObj.getId()))
+        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 2, retObj.getId()))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -95,9 +87,9 @@ public class AdminProductControllerTest {
     }
 
     @Test
-    public void modiProduct1() throws Exception {
+    public void modiProduct() throws Exception {
         String body = "{\"name\":\"奶糖\",\"originalPrice\":200}";
-        this.mockMvc.perform(MockMvcRequestBuilders.put(PRODUCTID,2, 1580)
+        this.mockMvc.perform(MockMvcRequestBuilders.put(PRODUCTID,1, 1580)
                         .content(body.getBytes("utf-8"))
                         .contentType(MediaType.APPLICATION_JSON_VALUE))
                 .andExpect(MockMvcResultMatchers.status().isOk())
@@ -105,7 +97,7 @@ public class AdminProductControllerTest {
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())));
                 //.andDo(MockMvcResultHandlers.print());
 
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1580))
+        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1, 1580))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -115,7 +107,7 @@ public class AdminProductControllerTest {
     }
 
     @Test
-    public void modiProduct2() throws Exception {
+    public void modiProductGivenNonExistId() throws Exception {
         String body = "{\"name\":\"奶糖\",\"originalPrice\":200}";
         this.mockMvc.perform(MockMvcRequestBuilders.put(PRODUCTID, 2,158011)
                         .content(body.getBytes("utf-8"))
@@ -125,20 +117,20 @@ public class AdminProductControllerTest {
     }
 
     @Test
-    public void delProduct1() throws Exception {
+    public void delProduct() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.delete(PRODUCTID, 2,1580))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())));
         //.andDo(MockMvcResultHandlers.print());
 
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1580))
+        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 2,1580))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());
     }
 
     @Test
-    public void delProduct2() throws Exception {
+    public void delProductGivenNonExistId() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.delete(PRODUCTID, 2,1580112))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());

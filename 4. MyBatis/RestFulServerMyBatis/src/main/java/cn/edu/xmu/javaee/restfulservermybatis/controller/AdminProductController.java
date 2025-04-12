@@ -46,19 +46,19 @@ public class AdminProductController {
 
     @PostMapping("/products")
     public ReturnObject createDraft(@PathVariable Long shopId,
-                                    @RequestBody @Validated(value = NewGroup.class) ProductDto vo, HttpServletRequest request, HttpServletResponse response) {
+                                    @RequestBody @Validated(value = NewGroup.class) ProductDto dto, HttpServletRequest request, HttpServletResponse response) {
         Locale locale = request.getLocale();
-        log.debug("createDraft: vo = {}, locale = {}",vo, locale);
+        log.debug("createDraft: dto = {}, locale = {}",dto, locale);
         this.requestVariables.setLocale(locale);
         UserToken user = UserToken.builder().id(1L).name("admin1").departId(2L).build();
         this.requestVariables.setUser(user);
 
         ReturnObject retObj = null;
         try{
-            Product product = CloneFactory.copy(new Product(), vo);
+            Product product = CloneFactory.copy(new Product(), dto);
             Product retProduct = productService.createProduct(product);
-            CustomerProductVo dto = CloneFactory.copy(new CustomerProductVo(), retProduct);
-            retObj = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), dto);
+            CustomerProductVo vo = CloneFactory.copy(new CustomerProductVo(), retProduct);
+            retObj = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), vo);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -72,6 +72,8 @@ public class AdminProductController {
         Locale locale = request.getLocale();
         log.debug("getProductById: shopId = {}, id = {}, locale = {}",shopId, id,locale);
         this.requestVariables.setLocale(locale);
+        UserToken user = UserToken.builder().id(1L).name("admin1").departId(0L).build();
+        this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try {
 

@@ -20,6 +20,8 @@ public class CustomerProductVo {
 
     private Long id;
 
+    private Long shopId;
+
     private String skuSn;
 
     private String name;

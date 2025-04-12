@@ -2,7 +2,7 @@
 package cn.edu.xmu.javaee.restfulservermybatis.controller;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
-import cn.edu.xmu.javaee.restfulservermybatis.ProductDemoApplication;
+import cn.edu.xmu.javaee.restfulservermybatis.RestFulServerMyBatisApplication;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.hamcrest.CoreMatchers.*;
 
-@SpringBootTest(classes = ProductDemoApplication.class)
+@SpringBootTest(classes = RestFulServerMyBatisApplication.class)
 @AutoConfigureMockMvc
 @Transactional
 public class ProductControllerTest {
