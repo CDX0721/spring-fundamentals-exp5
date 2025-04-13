@@ -163,7 +163,7 @@ public class ProductDao implements FindProduct,InitializingBean {
     public void afterPropertiesSet() throws Exception {
         this.findProduct = applicationContext.getBean(AutoProductDao.class);
         if (applicationConfig.getMybatis().equals("mybatis")){
-            this.findProduct = applicationContext.getBean(AutoProductDao.class);
+            this.findProduct = applicationContext.getBean(ManualProductDao.class);
         }
     }
 
