@@ -8,6 +8,8 @@ import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.OnSalePoMapper;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePo;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePoExample;
 import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,16 +21,11 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Repository
+@Slf4j
+@RequiredArgsConstructor
 public class OnSaleDao {
 
-    private final static Logger logger = LoggerFactory.getLogger(OnSaleDao.class);
-
-    private OnSalePoMapper onSalePoMapper;
-
-    @Autowired
-    public OnSaleDao(OnSalePoMapper onSalePoMapper) {
-        this.onSalePoMapper = onSalePoMapper;
-    }
+    private final OnSalePoMapper onSalePoMapper;
 
     /**
      * 获得货品的最近的价格和库存
@@ -47,7 +44,7 @@ public class OnSaleDao {
             criteria.andEndTimeGreaterThanOrEqualTo(now);
             onsalePoList = onSalePoMapper.selectByExample(example);
         } catch (DataAccessException e) {
-            logger.error(e.getMessage());
+            log.error(e.getMessage());
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, "数据库访问错误");
         }
         return onsalePoList.stream().map(po-> CloneFactory.copy(new OnSale(), po)).collect(Collectors.toList());
