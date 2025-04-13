@@ -150,12 +150,12 @@ public class ProductDao implements FindProduct,InitializingBean {
     public void deleteProduct(Long id) throws BusinessException {
         try {
             int ret = productPoMapper.deleteByPrimaryKey(id);
-            if (ret == 0) {
-                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST);
+            if (0 == ret) {
+                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, "");
             }
         } catch (DataAccessException e) {
             log.error(e.getMessage());
-            throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, "数据库访问错误");
+            throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
         }
     }
 

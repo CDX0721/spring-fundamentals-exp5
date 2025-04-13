@@ -56,6 +56,7 @@ public class AdminProductController {
         ReturnObject retObj = null;
         try{
             Product product = CloneFactory.copy(new Product(), dto);
+            product.setShopId(shopId);
             Product retProduct = productService.createProduct(product);
             CustomerProductVo vo = CloneFactory.copy(new CustomerProductVo(), retProduct);
             retObj = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), vo);
@@ -72,7 +73,7 @@ public class AdminProductController {
         Locale locale = request.getLocale();
         log.debug("getProductById: shopId = {}, id = {}, locale = {}",shopId, id,locale);
         this.requestVariables.setLocale(locale);
-        UserToken user = UserToken.builder().id(1L).name("admin1").departId(0L).build();
+        UserToken user = UserToken.builder().id(1L).name("admin1").departId(2L).build();
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try {
@@ -156,8 +157,11 @@ public class AdminProductController {
         if (Objects.isNull(message)) {
             message = messageSource.getMessage(errMsg, null, locale);
         }else{
+            log.debug("getI18nMessage: message = {}", message);
             List<String> obj = JacksonUtil.parseObjectList(message, String.class);
-            message = messageSource.getMessage(errMsg, obj.toArray(), locale);
+            if (Objects.nonNull(obj)) {
+                message = messageSource.getMessage(errMsg, obj.toArray(), locale);
+            }
         }
         return message;
     }

@@ -83,9 +83,13 @@ public class ProductController {
         if (Objects.isNull(message)) {
             message = messageSource.getMessage(errMsg, null, locale);
         }else{
+            log.debug("getI18nMessage: message = {}", message);
             List<String> obj = JacksonUtil.parseObjectList(message, String.class);
-            message = messageSource.getMessage(errMsg, obj.toArray(), locale);
+            if (Objects.nonNull(obj)) {
+                message = messageSource.getMessage(errMsg, obj.toArray(), locale);
+            }
         }
         return message;
     }
+
 }
