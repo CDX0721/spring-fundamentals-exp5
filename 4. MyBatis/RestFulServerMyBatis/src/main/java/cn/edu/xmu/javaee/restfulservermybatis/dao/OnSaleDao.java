@@ -45,7 +45,7 @@ public class OnSaleDao {
             onsalePoList = onSalePoMapper.selectByExample(example);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
-            throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, "数据库访问错误");
+            throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
         }
         return onsalePoList.stream().map(po-> CloneFactory.copy(new OnSale(), po)).collect(Collectors.toList());
     }
