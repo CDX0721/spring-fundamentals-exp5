@@ -28,9 +28,9 @@ public class ProductAllPo {
 
     private Long shopId;
 
-    private List<ProductPo> otherProduct = new ArrayList<>();
+    private List<ProductPo> otherProduct;
 
-    private List<OnSalePo> onSaleList = new ArrayList<>();
+    private List<OnSalePo> onSaleList;
 
     private String skuSn;
 

@@ -27,7 +27,7 @@ import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 
 @Slf4j
 @RequiredArgsConstructor
-@Repository
+@Repository("auto")
 public class AutoProductDao implements FindProduct{
 
     private final RequestVariables requestVariables;

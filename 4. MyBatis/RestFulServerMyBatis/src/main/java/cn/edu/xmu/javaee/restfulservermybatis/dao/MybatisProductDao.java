@@ -4,10 +4,8 @@ import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.ProductPoMapper;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductAllMapper;
+import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductMapper;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.po.ProductAllPo;
 import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
 import cn.edu.xmu.javaee.restfulservermybatis.util.RequestVariables;
@@ -24,15 +22,14 @@ import java.util.stream.Collectors;
 
 import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 
-@Repository
+
 @Slf4j
 @RequiredArgsConstructor
-public class ManualProductDao implements FindProduct{
+public class MybatisProductDao implements FindProduct{
 
-    private final ProductAllMapper productAllMapper;
     private final MessageSource messageSource;
     private final RequestVariables requestVariables;
-
+    private final ProductMapper productMapper;
     /**
      * 用手写的方式实现关联的Product
      * @param shopId 商铺id
@@ -44,11 +41,14 @@ public class ManualProductDao implements FindProduct{
     public Product findById(Long shopId, Long productId) throws BusinessException {
         Product product = null;
         Locale locale = requestVariables.getLocale();
+        log.debug("findById: shopId = {}, productId = {}, locale = {}", shopId, productId, locale);
         ProductPoExample example = new ProductPoExample();
         ProductPoExample.Criteria criteria = example.createCriteria();
         criteria.andIdEqualTo(productId);
         try {
-            List<ProductAllPo> productPoList = productAllMapper.getProductWithAll(example);
+            log.debug("findById: productMapper = {}", productMapper);
+            List<ProductAllPo> productPoList = this.productMapper.getProductWithAll(example);
+            log.debug("findById: productPoList = {}", productPoList);
 
             if (productPoList.size() == 0) {
                 String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString()};
@@ -85,7 +85,7 @@ public class ManualProductDao implements FindProduct{
         ProductPoExample.Criteria criteria = example.createCriteria();
         criteria.andNameEqualTo(name);
         try {
-            List<ProductAllPo> productPoList = productAllMapper.getProductWithAll(example);
+            List<ProductAllPo> productPoList = productMapper.getProductWithAll(example);
             productList = productPoList.stream().map(o -> CloneFactory.copy(new Product(), o)).collect(Collectors.toList());
             log.debug("retrieveByName: productList = {}", productList);
         } catch (DataAccessException e) {

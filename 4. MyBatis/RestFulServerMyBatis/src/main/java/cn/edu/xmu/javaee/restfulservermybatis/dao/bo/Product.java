@@ -28,9 +28,9 @@ public class Product {
 
     private Long shopId;
 
-    private List<Product> otherProduct = new ArrayList<>();
+    private List<Product> otherProduct;
 
-    private List<OnSale> onSaleList = new ArrayList<>();
+    private List<OnSale> onSaleList;
 
     private String skuSn;
 

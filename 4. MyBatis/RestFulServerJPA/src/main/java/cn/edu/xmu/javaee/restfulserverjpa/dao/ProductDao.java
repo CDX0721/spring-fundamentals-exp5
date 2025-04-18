@@ -2,32 +2,30 @@
 package cn.edu.xmu.javaee.restfulserverjpa.dao;
 
 
-import cn.edu.xmu.javaee.core.config.ApplicationConfig;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.ProductPoMapper;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductAllMapper;
-import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
-import cn.edu.xmu.javaee.restfulservermybatis.util.Common;
-import cn.edu.xmu.javaee.restfulservermybatis.util.RequestVariables;
+import cn.edu.xmu.javaee.restfulserverjpa.config.ApplicationConfig;
+import cn.edu.xmu.javaee.restfulserverjpa.dao.bo.Product;
+import cn.edu.xmu.javaee.restfulserverjpa.mapper.ProductPoMapper;
+import cn.edu.xmu.javaee.restfulserverjpa.mapper.po.ProductPo;
+
+import cn.edu.xmu.javaee.restfulserverjpa.util.CloneFactory;
+import cn.edu.xmu.javaee.restfulserverjpa.util.Common;
+import cn.edu.xmu.javaee.restfulserverjpa.util.RequestVariables;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.MessageSource;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Objects;
+import java.util.*;
 
 import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 /**
@@ -40,7 +38,6 @@ public class ProductDao implements FindProduct,InitializingBean {
 
     private final ProductPoMapper productPoMapper;
     private final OnSaleDao onSaleDao;
-    private final ProductAllMapper productAllMapper;
 
     private final MessageSource messageSource;
     private final RequestVariables requestVariables;
@@ -57,9 +54,14 @@ public class ProductDao implements FindProduct,InitializingBean {
      */
     public List<Product> retrieveSimpleProductByName(Long shopId, String name) throws BusinessException {
         List<Product> productList = new ArrayList<>();
-        ProductPoExample example = Common.createExampleByShopIdAndName(shopId, name);
         try {
-            List<ProductPo> productPoList = productPoMapper.selectByExample(example);
+            List<ProductPo> productPoList;
+            Pageable pageable = PageRequest.of(1, 100);
+            if (PLATFORM.equals(shopId)){
+                productPoList = this.productPoMapper.findByName(name, pageable);
+            } else {
+                productPoList = productPoMapper.findByShopIdAndName(shopId, name, pageable);
+            }
             for (ProductPo po : productPoList) {
                 Product product = CloneFactory.copy(new Product(), po);
                 productList.add(product);
@@ -109,7 +111,7 @@ public class ProductDao implements FindProduct,InitializingBean {
             product.setCreatorName(userToken.getName());
             product.setGmtCreate(LocalDateTime.now());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
-            int ret = productPoMapper.insertSelective(po);
+            ProductPo ret = productPoMapper.save(po);
             retObj = CloneFactory.copy(new Product(), po);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -131,9 +133,11 @@ public class ProductDao implements FindProduct,InitializingBean {
             product.setModifierId(userToken.getId());
             product.setModifierName(userToken.getName());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
-            int ret = productPoMapper.updateByPrimaryKeySelective(po);
-            if (ret == 0) {
-                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST);
+            if (this.productPoMapper.existsById(po.getId())) {
+                this.productPoMapper.save(po);
+            }else{
+                String[] objects = new String[]{"product",po.getId().toString()};
+                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
             }
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -149,9 +153,12 @@ public class ProductDao implements FindProduct,InitializingBean {
      */
     public void deleteProduct(Long id) throws BusinessException {
         try {
-            int ret = productPoMapper.deleteByPrimaryKey(id);
-            if (0 == ret) {
-                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, "");
+            if (this.productPoMapper.existsById(id)) {
+
+                this.productPoMapper.deleteById(id);
+            }else{
+                String[] objects = new String[]{"product",id.toString()};
+                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
             }
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -161,10 +168,8 @@ public class ProductDao implements FindProduct,InitializingBean {
 
     @Override
     public void afterPropertiesSet() throws Exception {
-        this.findProduct = applicationContext.getBean(AutoProductDao.class);
-        if (applicationConfig.getMybatis().equals("mybatis")){
-            this.findProduct = applicationContext.getBean(ManualProductDao.class);
-        }
+        String daoBean = this.applicationConfig.getJpa();
+        this.findProduct = applicationContext.getBean(daoBean, FindProduct.class);
     }
 
     @Override
@@ -179,11 +184,10 @@ public class ProductDao implements FindProduct,InitializingBean {
 
     private ProductPo findPoById(Long shopId, Long productId){
         Locale locale = this.requestVariables.getLocale();
-        ProductPo productPo = productPoMapper.selectByPrimaryKey(productId);
-        if (Objects.isNull(productPo)) {
-            String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString()};
-            throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
-        }
+        Optional<ProductPo> ret = productPoMapper.findById(productId);
+        ret.orElseThrow(() ->
+                 new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {messageSource.getMessage("product", null, locale), productId.toString()})));
+        ProductPo productPo = ret.get();
         if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
             String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));

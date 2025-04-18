@@ -1,12 +1,11 @@
-package cn.edu.xmu.javaee.restfulserverjpa.mapper.po;
+package cn.edu.xmu.javaee.restfulserverjpa.mapper.join.po;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -16,19 +15,26 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-public class ProductAllPo {
+@Entity
+public class JoinProductPo {
 
     /**
      * 代理对象
      */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private Long shopId;
 
-    private List<ProductPo> otherProduct = new ArrayList<>();
+    @ManyToMany
+    @JoinTable(name = "goods_goods",
+                joinColumns = @JoinColumn(name="product_id"),
+                inverseJoinColumns = @JoinColumn(name = "relate_product_id"))
+    private List<JoinProductPo> otherProduct;
 
-    private List<OnSalePo> onSaleList = new ArrayList<>();
+    @OneToMany(mappedBy = "product")
+    private List<JoinOnSalePo> onSaleList;
 
     private String skuSn;
 

@@ -6,6 +6,7 @@ import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.restfulserverjpa.dao.bo.OnSale;
 import cn.edu.xmu.javaee.restfulserverjpa.mapper.OnSalePoMapper;
 import cn.edu.xmu.javaee.restfulserverjpa.mapper.po.OnSalePo;
+import cn.edu.xmu.javaee.restfulserverjpa.util.CloneFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;

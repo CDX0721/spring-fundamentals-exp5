@@ -13,7 +13,7 @@ import org.apache.ibatis.type.JdbcType;
 import java.util.List;
 
 @Mapper
-public interface ProductAllMapper {
+public interface ProductMyBatisMapper extends ProductMapper{
 
     @SelectProvider(type= ProductPoSqlProvider.class, method="selectByExample")
     @Results({

@@ -1,14 +1,13 @@
-package cn.edu.xmu.javaee.core.config;
+package cn.edu.xmu.javaee.restfulserverjpa.config;
 
 import lombok.Data;
-import lombok.Getter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@ConfigurationProperties("restfulservermybatis")
+@ConfigurationProperties("restfulserverjpa")
 @Data
 public class ApplicationConfig {
 
-    private String mybatis = "auto";
+    private String jpa = "separate";
 }

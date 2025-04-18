@@ -2,7 +2,7 @@
 package cn.edu.xmu.javaee.restfulservermybatis.dao;
 
 
-import cn.edu.xmu.javaee.core.config.ApplicationConfig;
+import cn.edu.xmu.javaee.restfulservermybatis.config.ApplicationConfig;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
@@ -11,7 +11,6 @@ import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.ProductPoMapper;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductAllMapper;
 import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
 import cn.edu.xmu.javaee.restfulservermybatis.util.Common;
 import cn.edu.xmu.javaee.restfulservermybatis.util.RequestVariables;
@@ -39,9 +38,6 @@ import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 public class ProductDao implements FindProduct,InitializingBean {
 
     private final ProductPoMapper productPoMapper;
-    private final OnSaleDao onSaleDao;
-    private final ProductAllMapper productAllMapper;
-
     private final MessageSource messageSource;
     private final RequestVariables requestVariables;
     private final ApplicationConfig applicationConfig;
@@ -125,6 +121,7 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @return void
      */
     public void modiProduct(Product product) throws BusinessException {
+        Locale locale = requestVariables.getLocale();
         UserToken userToken = this.requestVariables.getUser();
         try {
             product.setGmtModified(LocalDateTime.now());
@@ -133,7 +130,8 @@ public class ProductDao implements FindProduct,InitializingBean {
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
             int ret = productPoMapper.updateByPrimaryKeySelective(po);
             if (ret == 0) {
-                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST);
+                String[] objects = new String[]{messageSource.getMessage("product",null, locale), product.getId().toString()};
+                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
             }
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -148,10 +146,12 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @return
      */
     public void deleteProduct(Long id) throws BusinessException {
+        Locale locale = requestVariables.getLocale();
         try {
             int ret = productPoMapper.deleteByPrimaryKey(id);
             if (0 == ret) {
-                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, "");
+                String[] objects = new String[]{messageSource.getMessage("product",null, locale), id.toString()};
+                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
             }
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -161,10 +161,8 @@ public class ProductDao implements FindProduct,InitializingBean {
 
     @Override
     public void afterPropertiesSet() throws Exception {
-        this.findProduct = applicationContext.getBean(AutoProductDao.class);
-        if (applicationConfig.getMybatis().equals("mybatis")){
-            this.findProduct = applicationContext.getBean(ManualProductDao.class);
-        }
+        String daoBean = this.applicationConfig.getMybatis();
+        this.findProduct = applicationContext.getBean(daoBean, FindProduct.class);
     }
 
     @Override
