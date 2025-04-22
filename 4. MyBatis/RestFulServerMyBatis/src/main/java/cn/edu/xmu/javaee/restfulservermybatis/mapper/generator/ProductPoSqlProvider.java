@@ -23,10 +23,6 @@ public class ProductPoSqlProvider {
             sql.VALUES("`shop_id`", "#{shopId,jdbcType=BIGINT}");
         }
         
-        if (row.getGoodsId() != null) {
-            sql.VALUES("`goods_id`", "#{goodsId,jdbcType=BIGINT}");
-        }
-        
         if (row.getCategoryId() != null) {
             sql.VALUES("`category_id`", "#{categoryId,jdbcType=BIGINT}");
         }
@@ -120,7 +116,6 @@ public class ProductPoSqlProvider {
             sql.SELECT("`id`");
         }
         sql.SELECT("`shop_id`");
-        sql.SELECT("`goods_id`");
         sql.SELECT("`category_id`");
         sql.SELECT("`template_id`");
         sql.SELECT("`sku_sn`");
@@ -169,10 +164,6 @@ public class ProductPoSqlProvider {
         
         if (row.getShopId() != null) {
             sql.SET("`shop_id` = #{row.shopId,jdbcType=BIGINT}");
-        }
-        
-        if (row.getGoodsId() != null) {
-            sql.SET("`goods_id` = #{row.goodsId,jdbcType=BIGINT}");
         }
         
         if (row.getCategoryId() != null) {
@@ -267,7 +258,6 @@ public class ProductPoSqlProvider {
         
         sql.SET("`id` = #{row.id,jdbcType=BIGINT}");
         sql.SET("`shop_id` = #{row.shopId,jdbcType=BIGINT}");
-        sql.SET("`goods_id` = #{row.goodsId,jdbcType=BIGINT}");
         sql.SET("`category_id` = #{row.categoryId,jdbcType=BIGINT}");
         sql.SET("`template_id` = #{row.templateId,jdbcType=BIGINT}");
         sql.SET("`sku_sn` = #{row.skuSn,jdbcType=VARCHAR}");
@@ -305,10 +295,6 @@ public class ProductPoSqlProvider {
         
         if (row.getShopId() != null) {
             sql.SET("`shop_id` = #{shopId,jdbcType=BIGINT}");
-        }
-        
-        if (row.getGoodsId() != null) {
-            sql.SET("`goods_id` = #{goodsId,jdbcType=BIGINT}");
         }
         
         if (row.getCategoryId() != null) {

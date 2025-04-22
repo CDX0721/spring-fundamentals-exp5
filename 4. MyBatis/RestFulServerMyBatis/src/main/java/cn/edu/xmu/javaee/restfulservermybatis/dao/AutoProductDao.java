@@ -5,7 +5,10 @@ import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.OnSale;
 import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
+import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.GoodsPoMapper;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.ProductPoMapper;
+import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.GoodsPo;
+import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.GoodsPoExample;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
 import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
 import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
@@ -34,6 +37,7 @@ public class AutoProductDao implements FindProduct{
     private final MessageSource messageSource;
     private final ProductPoMapper productPoMapper;
     private final OnSaleDao onSaleDao;
+    private final GoodsPoMapper goodsPoMapper;
 
     /**
      * 用MyBatis generator生成的代码实现关联的Product对象
@@ -120,11 +124,15 @@ public class AutoProductDao implements FindProduct{
     private List<Product> retrieveOtherProduct(ProductPo productPo) throws DataAccessException {
         assert productPo != null;
         List<ProductPo> productPoList;
-        ProductPoExample example = new ProductPoExample();
-        ProductPoExample.Criteria criteria = example.createCriteria();
-        criteria.andGoodsIdEqualTo(productPo.getGoodsId());
-        criteria.andIdNotEqualTo(productPo.getId());
-        productPoList = productPoMapper.selectByExample(example);
+        GoodsPoExample example = new GoodsPoExample();
+        GoodsPoExample.Criteria criteria = example.createCriteria();
+        criteria.andProductIdEqualTo(productPo.getId());
+        List<GoodsPo> goodsPos = this.goodsPoMapper.selectByExample(example);
+        List<Long> productIds = goodsPos.stream().map(GoodsPo::getRelateProductId).collect(Collectors.toList());
+        ProductPoExample productPoExample = new ProductPoExample();
+        ProductPoExample.Criteria criteria2 = productPoExample.createCriteria();
+        criteria2.andIdIn(productIds);
+        productPoList = productPoMapper.selectByExample(productPoExample);
         return productPoList.stream().map(po -> CloneFactory.copy(new Product(), po)).collect(Collectors.toList());
     }
 

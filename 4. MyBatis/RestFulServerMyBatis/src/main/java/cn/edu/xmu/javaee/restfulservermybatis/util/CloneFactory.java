@@ -38,8 +38,12 @@ public class CloneFactory {
                 .creatorId(source.getCreatorId()).creatorName(source.getCreatorName()).
                 modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         Long id = target.getId();
-        target.setOnSaleList(source.getOnSaleList().stream().map(o->CloneFactory.copy(new OnSale(), o)).collect(Collectors.toList()));
-        target.setOtherProduct(source.getOtherProduct().stream().filter(o->!(o.getId().equals(id))).map(o -> CloneFactory.copy(new Product(), o)).collect(Collectors.toList()));
+        if (Objects.nonNull(source.getOnSaleList())) {
+            target.setOnSaleList(source.getOnSaleList().stream().map(o -> CloneFactory.copy(new OnSale(), o)).collect(Collectors.toList()));
+        }
+        if (Objects.nonNull(source.getOtherProduct())) {
+            target.setOtherProduct(source.getOtherProduct().stream().filter(o -> !(o.getId().equals(id))).map(o -> CloneFactory.copy(new Product(), o)).collect(Collectors.toList()));
+        }
         return target;
     }
 

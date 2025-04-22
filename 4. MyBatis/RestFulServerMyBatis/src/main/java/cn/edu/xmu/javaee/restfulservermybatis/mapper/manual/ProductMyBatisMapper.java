@@ -36,7 +36,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
             @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP),
             @Result(property =  "onSaleList", javaType = List.class, many =@Many(select="selectLastOnSaleByProductId"), column = "id"),
-            @Result(property =  "otherProduct", javaType = List.class, many =@Many(select="selectOtherProduct"), column = "goods_id")
+            @Result(property =  "otherProduct", javaType = List.class, many =@Many(select="selectOtherProduct"), column = "id")
     })
     List<ProductAllPo> getProductWithAll(ProductPoExample example);
 
@@ -66,11 +66,12 @@ public interface ProductMyBatisMapper extends ProductMapper{
 
     @Select({
             "select",
-            "`id`,`shop_id`, `goods_id`, `sku_sn`, `name`, `original_price`, `weight`, ",
+            "A.id as id,`shop_id`, `sku_sn`, `name`, `original_price`, `weight`, ",
             "`barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
             "`modifier_name`, `gmt_create`, `gmt_modified`",
-            "from goods_product",
-            "where `goods_id` = #{goodsId,jdbcType=BIGINT}"
+            "from goods_product A",
+            "inner join goods_goods B on A.id = B.relate_product_id",
+            "where B.product_id= #{productId,jdbcType=BIGINT}"
     })
     @Results({
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
@@ -89,5 +90,5 @@ public interface ProductMyBatisMapper extends ProductMapper{
             @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP)
     })
-    ProductPo selectOtherProduct(Long goodsId);
+    ProductPo selectOtherProduct(Long productId);
 }

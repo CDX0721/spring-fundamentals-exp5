@@ -108,8 +108,7 @@ public class ProductControllerTest {
     @Test
     public void searchProductByName3() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT).contentType("application/json;charset=UTF-8")
-                        .param("name", "圣峰冰茶牙膏")
-                        .param("type","manual"))
+                        .param("name", "圣峰冰茶牙膏"))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))

@@ -36,9 +36,9 @@ public interface ProductPoMapper {
      * @mbg.generated
      */
     @Insert({
-        "insert into goods_product (`shop_id`, `goods_id`, ",
-        "`category_id`, `template_id`, ",
-        "`sku_sn`, `name`, `original_price`, ",
+        "insert into goods_product (`shop_id`, `category_id`, ",
+        "`template_id`, `sku_sn`, ",
+        "`name`, `original_price`, ",
         "`weight`, `barcode`, ",
         "`unit`, `origin_place`, ",
         "`creator_id`, `creator_name`, ",
@@ -46,9 +46,9 @@ public interface ProductPoMapper {
         "`gmt_create`, `gmt_modified`, ",
         "`status`, `commission_ratio`, ",
         "`shop_logistic_id`, `free_threshold`)",
-        "values (#{shopId,jdbcType=BIGINT}, #{goodsId,jdbcType=BIGINT}, ",
-        "#{categoryId,jdbcType=BIGINT}, #{templateId,jdbcType=BIGINT}, ",
-        "#{skuSn,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{originalPrice,jdbcType=BIGINT}, ",
+        "values (#{shopId,jdbcType=BIGINT}, #{categoryId,jdbcType=BIGINT}, ",
+        "#{templateId,jdbcType=BIGINT}, #{skuSn,jdbcType=VARCHAR}, ",
+        "#{name,jdbcType=VARCHAR}, #{originalPrice,jdbcType=BIGINT}, ",
         "#{weight,jdbcType=BIGINT}, #{barcode,jdbcType=VARCHAR}, ",
         "#{unit,jdbcType=VARCHAR}, #{originPlace,jdbcType=VARCHAR}, ",
         "#{creatorId,jdbcType=BIGINT}, #{creatorName,jdbcType=VARCHAR}, ",
@@ -80,7 +80,6 @@ public interface ProductPoMapper {
     @Results({
         @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
         @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
-        @Result(column="goods_id", property="goodsId", jdbcType=JdbcType.BIGINT),
         @Result(column="category_id", property="categoryId", jdbcType=JdbcType.BIGINT),
         @Result(column="template_id", property="templateId", jdbcType=JdbcType.BIGINT),
         @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
@@ -111,17 +110,16 @@ public interface ProductPoMapper {
      */
     @Select({
         "select",
-        "`id`, `shop_id`, `goods_id`, `category_id`, `template_id`, `sku_sn`, `name`, ",
-        "`original_price`, `weight`, `barcode`, `unit`, `origin_place`, `creator_id`, ",
-        "`creator_name`, `modifier_id`, `modifier_name`, `gmt_create`, `gmt_modified`, ",
-        "`status`, `commission_ratio`, `shop_logistic_id`, `free_threshold`",
+        "`id`, `shop_id`, `category_id`, `template_id`, `sku_sn`, `name`, `original_price`, ",
+        "`weight`, `barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
+        "`modifier_name`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
+        "`shop_logistic_id`, `free_threshold`",
         "from goods_product",
         "where `id` = #{id,jdbcType=BIGINT}"
     })
     @Results({
         @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
         @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
-        @Result(column="goods_id", property="goodsId", jdbcType=JdbcType.BIGINT),
         @Result(column="category_id", property="categoryId", jdbcType=JdbcType.BIGINT),
         @Result(column="template_id", property="templateId", jdbcType=JdbcType.BIGINT),
         @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
@@ -180,7 +178,6 @@ public interface ProductPoMapper {
     @Update({
         "update goods_product",
         "set `shop_id` = #{shopId,jdbcType=BIGINT},",
-          "`goods_id` = #{goodsId,jdbcType=BIGINT},",
           "`category_id` = #{categoryId,jdbcType=BIGINT},",
           "`template_id` = #{templateId,jdbcType=BIGINT},",
           "`sku_sn` = #{skuSn,jdbcType=VARCHAR},",
