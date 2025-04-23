@@ -6,5 +6,6 @@ import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.po.ProductAllPo;
 import java.util.List;
 
 public interface ProductMapper {
-    List<ProductAllPo> getProductWithAll(ProductPoExample example);
+    List<ProductAllPo> getProductById(Long id);
+    List<ProductAllPo> getProductByName(String name);
 }

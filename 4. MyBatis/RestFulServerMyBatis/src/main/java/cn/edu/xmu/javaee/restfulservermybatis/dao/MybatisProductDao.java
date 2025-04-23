@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
 import org.springframework.dao.DataAccessException;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Locale;
@@ -42,12 +41,8 @@ public class MybatisProductDao implements FindProduct{
         Product product = null;
         Locale locale = requestVariables.getLocale();
         log.debug("findById: shopId = {}, productId = {}, locale = {}", shopId, productId, locale);
-        ProductPoExample example = new ProductPoExample();
-        ProductPoExample.Criteria criteria = example.createCriteria();
-        criteria.andIdEqualTo(productId);
         try {
-            log.debug("findById: productMapper = {}", productMapper);
-            List<ProductAllPo> productPoList = this.productMapper.getProductWithAll(example);
+            List<ProductAllPo> productPoList = this.productMapper.getProductById(productId);
             log.debug("findById: productPoList = {}", productPoList);
 
             if (productPoList.size() == 0) {
@@ -65,7 +60,7 @@ public class MybatisProductDao implements FindProduct{
             product = CloneFactory.copy(new Product(), productPoList.get(0));
             log.debug("findById: product = {}", product);
         } catch (DataAccessException e) {
-            log.error(e.getMessage());
+            log.error("findById: error = {}", e);
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
         }
         return product;
@@ -80,13 +75,10 @@ public class MybatisProductDao implements FindProduct{
      */
     @Override
     public List<Product> retrieveByName(Long shopId, String name) throws BusinessException {
-        log.debug("retrieveByName: productMapper = {}", productMapper);
         List<Product> productList;
-        ProductPoExample example = new ProductPoExample();
-        ProductPoExample.Criteria criteria = example.createCriteria();
-        criteria.andNameEqualTo(name);
         try {
-            List<ProductAllPo> productPoList = this.productMapper.getProductWithAll(example);
+            List<ProductAllPo> productPoList = this.productMapper.getProductByName(name);
+            log.debug("retrieveByName: productPoList = {}", productPoList);
             productList = productPoList.stream().map(o -> CloneFactory.copy(new Product(), o)).collect(Collectors.toList());
             log.debug("retrieveByName: productList = {}", productList);
         } catch (DataAccessException e) {
