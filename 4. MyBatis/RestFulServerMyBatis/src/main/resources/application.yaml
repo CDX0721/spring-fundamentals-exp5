@@ -68,5 +68,5 @@ restfulservermybatis:
   # separate 用MyBatis Generate 生成的代码，dao层把对象关联起来
   # mybatis  用MyBatis的ResultMap将po对象关联起来
   # sql     由MySQL用join查询把所有数据一次查询出来
-  mybatis: separate
+  mybatis: mybatis
 

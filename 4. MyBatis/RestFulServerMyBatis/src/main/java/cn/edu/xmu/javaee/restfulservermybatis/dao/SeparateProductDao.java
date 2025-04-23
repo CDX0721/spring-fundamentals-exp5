@@ -70,8 +70,10 @@ public class SeparateProductDao implements FindProduct{
         try {
             List<ProductPo> productPoList = this.productPoMapper.selectByExample(example);
             for (ProductPo po : productPoList) {
-                Product product = this.getFullProduct(po);
-                productList.add(product);
+                if (Objects.equals(shopId, po.getShopId()) || PLATFORM.equals(shopId)) {
+                    Product product = this.getFullProduct(po);
+                    productList.add(product);
+                }
             }
             log.debug("retrieveByName: productList = {}", productList);
         } catch (DataAccessException e) {

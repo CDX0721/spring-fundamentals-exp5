@@ -57,8 +57,10 @@ public class ProductDao implements FindProduct,InitializingBean {
         try {
             List<ProductPo> productPoList = productPoMapper.selectByExample(example);
             for (ProductPo po : productPoList) {
-                Product product = CloneFactory.copy(new Product(), po);
-                productList.add(product);
+                if (Objects.equals(shopId, po.getShopId()) || PLATFORM.equals(shopId)) {
+                    Product product = CloneFactory.copy(new Product(), po);
+                    productList.add(product);
+                }
             }
             log.debug("retrieveSimpleProductByName: productList = {}", productList);
         } catch (DataAccessException e) {
@@ -177,7 +179,7 @@ public class ProductDao implements FindProduct,InitializingBean {
 
     private ProductPo findPoById(Long shopId, Long productId){
         Locale locale = this.requestVariables.getLocale();
-        ProductPo productPo = productPoMapper.selectByPrimaryKey(productId);
+        ProductPo productPo = this.productPoMapper.selectByPrimaryKey(productId);
         if (Objects.isNull(productPo)) {
             String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
