@@ -32,7 +32,7 @@ public interface ProductSQLMapper extends ProductMapper{
             "left join goods_product op on g.relate_product_id = op.id ",
             "where o.begin_time <= NOW() and o.end_time > NOW() and p.name = #{name}"
         })
-        @Results(id = "FullProduct", value = {
+        @Results(id = "FullProductMap", value = {
             // Product columns mapping
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
             @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
@@ -56,6 +56,29 @@ public interface ProductSQLMapper extends ProductMapper{
     })
     List<ProductAllPo> getProductByName(String name);
 
+    @Select({
+            "select",
+            "p.id, p.sku_sn, p.name, p.original_price, p.weight, p.barcode, p.unit, ",
+            "p.origin_place, p.commission_ratio, p.free_threshold, p.status, p.creator_id, p.creator_name, ",
+            "p.modifier_id, p.modifier_name, p.gmt_create, p.gmt_modified, ",
+            "o.id as s_id, o.product_id as s_product_id,o.price as s_price, o.begin_time as s_begin_time, o.end_time as s_end_time, o.quantity as s_quantity, o.max_quantity as s_max_quantity, ",
+            "o.creator_id as s_creator_id, o.creator_name as s_creator_name, ",
+            "o.modifier_id as s_modifier_id, o.modifier_name as s_modifier_name, ",
+            "o.gmt_create as s_gmt_create, o.gmt_modified as s_gmt_modified, ",
+            "op.id as o_id, op.sku_sn as o_sku_sn, op.name as o_name, op.original_price as o_original_price, op.weight as o_weight, op.barcode as o_barcode, ",
+            "op.unit as o_unit, op.origin_place as o_origin_place, op.creator_id as o_creator_id, ",
+            "op.creator_name as o_creator_name, op.modifier_id as o_modifier_id, ",
+            "op.modifier_name as o_modifier_name, op.gmt_create as o_gmt_create, ",
+            "op.gmt_modified as o_gmt_modified ",
+            "from goods_product p ",
+            "left join goods_onsale o on p.id = o.product_id ",
+            "left join goods_goods g on p.id = g.product_id ",
+            "left join goods_product op on g.relate_product_id = op.id ",
+            "where o.begin_time <= NOW() and o.end_time > NOW() and p.name = #{name} and p.shop_id= #{shopId}"
+    })
+    @ResultMap("FullProductMap")
+    List<ProductAllPo> getProductByShopIdAndName(Long shopId, String name);
+
 
     @Select({
             "select",
@@ -78,6 +101,6 @@ public interface ProductSQLMapper extends ProductMapper{
             "where o.begin_time <= NOW() and o.end_time > NOW() and p.id = #{id}"
 
     })
-    @ResultMap("FullProduct")
+    @ResultMap("FullProductMap")
     ProductAllPo getProductById(Long id);
 }

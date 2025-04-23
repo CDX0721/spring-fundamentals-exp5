@@ -76,7 +76,13 @@ public class MybatisProductDao implements FindProduct{
     public List<Product> retrieveByName(Long shopId, String name) throws BusinessException {
         List<Product> productList;
         try {
-            List<ProductAllPo> productPoList = this.productMapper.getProductByName(name);
+            List<ProductAllPo> productPoList;
+            if (PLATFORM.equals(shopId)) {
+                productPoList = this.productMapper.getProductByName(name);
+            }else{
+                productPoList = this.productMapper.getProductByShopIdAndName(shopId, name);
+            }
+
             log.debug("retrieveByName: productPoList = {}", productPoList);
             productList = productPoList.stream().map(o -> CloneFactory.copy(new Product(), o)).collect(Collectors.toList());
             log.debug("retrieveByName: productList = {}", productList);

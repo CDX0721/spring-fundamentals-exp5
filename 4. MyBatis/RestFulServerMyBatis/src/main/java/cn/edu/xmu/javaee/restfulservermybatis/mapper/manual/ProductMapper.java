@@ -8,4 +8,5 @@ import java.util.List;
 public interface ProductMapper {
     ProductAllPo getProductById(Long id);
     List<ProductAllPo> getProductByName(String name);
+    List<ProductAllPo> getProductByShopIdAndName(Long shopId, String name);
 }

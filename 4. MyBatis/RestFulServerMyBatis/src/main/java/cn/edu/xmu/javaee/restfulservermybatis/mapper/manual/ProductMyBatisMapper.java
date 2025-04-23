@@ -24,7 +24,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
             "from goods_product",
             "where `name` = #{name,jdbcType=VARCHAR}"
     })
-    @Results({
+    @Results(id="FullProductMap", value = {
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
             @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
             @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
@@ -47,6 +47,18 @@ public interface ProductMyBatisMapper extends ProductMapper{
             @Result(property =  "otherProduct", javaType = List.class, many =@Many(select="selectOtherProduct"), column = "id")
     })
     List<ProductAllPo> getProductByName(String name);
+
+    @Select({
+            "select",
+            "`id`, `shop_id`, `category_id`, `template_id`, `sku_sn`, `name`, `original_price`, ",
+            "`weight`, `barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
+            "`modifier_name`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
+            "`shop_logistic_id`, `free_threshold`",
+            "from goods_product",
+            "where `name` = #{name,jdbcType=VARCHAR} and `shop_id` = #{shopId}"
+    })
+    @ResultMap("FullProductMap")
+    List<ProductAllPo> getProductByShopIdAndName(Long shopId, String name);
 
     @Select({
             "select",
