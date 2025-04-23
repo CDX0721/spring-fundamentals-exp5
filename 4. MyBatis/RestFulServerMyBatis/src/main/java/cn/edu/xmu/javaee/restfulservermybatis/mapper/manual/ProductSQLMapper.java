@@ -79,5 +79,5 @@ public interface ProductSQLMapper extends ProductMapper{
 
     })
     @ResultMap("FullProduct")
-    List<ProductAllPo> getProductById(Long id);
+    ProductAllPo getProductById(Long id);
 }

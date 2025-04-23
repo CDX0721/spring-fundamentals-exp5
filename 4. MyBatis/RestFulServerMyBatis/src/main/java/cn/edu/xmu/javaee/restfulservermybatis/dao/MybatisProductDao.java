@@ -42,14 +42,13 @@ public class MybatisProductDao implements FindProduct{
         Locale locale = requestVariables.getLocale();
         log.debug("findById: shopId = {}, productId = {}, locale = {}", shopId, productId, locale);
         try {
-            List<ProductAllPo> productPoList = this.productMapper.getProductById(productId);
-            log.debug("findById: productPoList = {}", productPoList);
+            ProductAllPo productPo = this.productMapper.getProductById(productId);
+            log.debug("findById: productPo = {}", productPo);
 
-            if (productPoList.size() == 0) {
+            if (Objects.isNull(productPo)) {
                 String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString()};
                 throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
             }else{
-                ProductAllPo productPo = productPoList.get(0);
                 if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
                     String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
                     throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
@@ -57,7 +56,7 @@ public class MybatisProductDao implements FindProduct{
 
             }
 
-            product = CloneFactory.copy(new Product(), productPoList.get(0));
+            product = CloneFactory.copy(new Product(), productPo);
             log.debug("findById: product = {}", product);
         } catch (DataAccessException e) {
             log.error("findById: error = {}", e);

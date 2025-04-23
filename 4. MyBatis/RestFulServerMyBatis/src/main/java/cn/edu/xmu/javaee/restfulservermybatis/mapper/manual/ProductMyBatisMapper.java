@@ -79,7 +79,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
             @Result(property =  "onSaleList", javaType = List.class, many =@Many(select="selectLastOnSaleByProductId"), column = "id"),
             @Result(property =  "otherProduct", javaType = List.class, many =@Many(select="selectOtherProduct"), column = "id")
     })
-    List<ProductAllPo> getProductById(Long id);
+    ProductAllPo getProductById(Long id);
 
     @Select({
             "select",

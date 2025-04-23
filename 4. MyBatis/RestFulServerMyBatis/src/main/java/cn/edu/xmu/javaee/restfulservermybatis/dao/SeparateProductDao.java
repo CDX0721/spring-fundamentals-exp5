@@ -68,7 +68,7 @@ public class SeparateProductDao implements FindProduct{
         List<Product> productList = new ArrayList<>();
         ProductPoExample example = Common.createExampleByShopIdAndName(shopId, name);
         try {
-            List<ProductPo> productPoList = productPoMapper.selectByExample(example);
+            List<ProductPo> productPoList = this.productPoMapper.selectByExample(example);
             for (ProductPo po : productPoList) {
                 Product product = this.getFullProduct(po);
                 productList.add(product);
@@ -84,13 +84,13 @@ public class SeparateProductDao implements FindProduct{
 
     private ProductPo findPoById(Long shopId, Long productId){
         Locale locale = this.requestVariables.getLocale();
-        ProductPo productPo = productPoMapper.selectByPrimaryKey(productId);
+        ProductPo productPo = this.productPoMapper.selectByPrimaryKey(productId);
         if (Objects.isNull(productPo)) {
-            String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString()};
+            String[] objects = new String[] {this.messageSource.getMessage("product", null, locale), productId.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
         }
         if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
-            String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
+            String[] objects = new String[] {this.messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
         }
         return productPo;
@@ -106,7 +106,7 @@ public class SeparateProductDao implements FindProduct{
         assert productPo != null;
         Product product = CloneFactory.copy(new Product(), productPo);
         log.debug("getFullProduct: product = {}",product);
-        List<OnSale> latestOnSale = onSaleDao.getLatestOnSale(productPo.getId());
+        List<OnSale> latestOnSale = this.onSaleDao.getLatestOnSale(productPo.getId());
         product.setOnSaleList(latestOnSale);
 
         List<Product> otherProduct = this.retrieveOtherProduct(productPo);
@@ -132,7 +132,7 @@ public class SeparateProductDao implements FindProduct{
         ProductPoExample productPoExample = new ProductPoExample();
         ProductPoExample.Criteria criteria2 = productPoExample.createCriteria();
         criteria2.andIdIn(productIds);
-        productPoList = productPoMapper.selectByExample(productPoExample);
+        productPoList = this.productPoMapper.selectByExample(productPoExample);
         return productPoList.stream().map(po -> CloneFactory.copy(new Product(), po)).collect(Collectors.toList());
     }
 
