@@ -30,8 +30,8 @@ import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 
 @Slf4j
 @RequiredArgsConstructor
-@Repository("auto")
-public class AutoProductDao implements FindProduct{
+@Repository("separate")
+public class SeparateProductDao implements FindProduct{
 
     private final RequestVariables requestVariables;
     private final MessageSource messageSource;
