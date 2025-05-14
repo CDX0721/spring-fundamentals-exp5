@@ -53,7 +53,6 @@ spring:
       hibernate:
         format_sql: false
 
-
 server:
   port: 8080
   tomcat:

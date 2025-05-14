@@ -12,8 +12,8 @@ import cn.edu.xmu.javaee.restfulserverjpa.mapper.ProductPoMapper;
 import cn.edu.xmu.javaee.restfulserverjpa.mapper.po.ProductPo;
 
 import cn.edu.xmu.javaee.restfulserverjpa.util.CloneFactory;
-import cn.edu.xmu.javaee.restfulserverjpa.util.Common;
 import cn.edu.xmu.javaee.restfulserverjpa.util.RequestVariables;
+import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
@@ -88,7 +88,7 @@ public class ProductDao implements FindProduct,InitializingBean {
             ProductPo productPo = this.findPoById(shopId,productId);
             product = CloneFactory.copy(new Product(), productPo);
 
-            log.debug("retrieveProductByID: product = {}", product);
+            log.debug("findSimpleProductById: product = {}", product);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
@@ -102,7 +102,7 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param product 传入的Product对象
      * @return 返回对象ReturnObj
      */
-    public Product createProduct(Product product) throws BusinessException {
+    public Product insert(Product product) throws BusinessException {
 
         UserToken userToken = this.requestVariables.getUser();
         Product retObj = null;
@@ -111,8 +111,9 @@ public class ProductDao implements FindProduct,InitializingBean {
             product.setCreatorName(userToken.getName());
             product.setGmtCreate(LocalDateTime.now());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
+            log.debug("insert: po = {}", po);
             ProductPo ret = this.productPoMapper.save(po);
-            retObj = CloneFactory.copy(new Product(), po);
+            retObj = CloneFactory.copy(new Product(), ret);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
@@ -126,17 +127,44 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param product 传入的product对象
      * @return void
      */
-    public void modiProduct(Product product) throws BusinessException {
+    public void update(Product product) throws BusinessException {
         UserToken userToken = this.requestVariables.getUser();
         try {
             product.setGmtModified(LocalDateTime.now());
             product.setModifierId(userToken.getId());
             product.setModifierName(userToken.getName());
-            ProductPo po = CloneFactory.copy(new ProductPo(), product);
-            if (this.productPoMapper.existsById(po.getId())) {
-                this.productPoMapper.save(po);
+            log.debug("update:  product = {}",  product);
+            Optional<ProductPo> oldPoRet = this.productPoMapper.findById(product.getId());
+            if (oldPoRet.isPresent()) {
+                ProductPo oldPo = oldPoRet.get();
+                log.debug("update: oldPo = {}", oldPo);
+                if (!PLATFORM.equals(userToken.getDepartId()) && !userToken.getDepartId().equals(oldPo.getShopId())){
+                    String[] objects = new String[]{"product", product.getId().toString(), product.getShopId().toString()};
+                    throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
+                }
+                if (Objects.nonNull(product.getName())){
+                    oldPo.setName(product.getName());
+                }
+
+                if (Objects.nonNull(product.getBarcode())){
+                    oldPo.setBarcode(product.getBarcode());
+                }
+
+                if (Objects.nonNull(product.getShopId())){
+                    oldPo.setShopId(product.getShopId());
+                }
+
+                if (Objects.nonNull(product.getOriginalPrice())){
+                    oldPo.setOriginalPrice(product.getOriginalPrice());
+                }
+
+                if (Objects.nonNull(product.getCommissionRatio())){
+                    oldPo.setCommissionRatio(product.getCommissionRatio());
+                }
+
+                this.productPoMapper.save(oldPo);
             }else{
-                String[] objects = new String[]{"product",po.getId().toString()};
+                String[] objects = new String[]{"product",product.getId().toString()};
                 throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
             }
         } catch (DataAccessException e) {
@@ -151,10 +179,18 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param id 商品id
      * @return
      */
-    public void deleteProduct(Long id) throws BusinessException {
+    public void delete(Long id) throws BusinessException {
         try {
-            if (this.productPoMapper.existsById(id)) {
+            UserToken userToken = this.requestVariables.getUser();
 
+            Optional<ProductPo> poRet = this.productPoMapper.findById(id);
+
+            if (poRet.isPresent()) {
+                ProductPo po = poRet.get();
+                if (!PLATFORM.equals(userToken.getDepartId()) && !userToken.getDepartId().equals(po.getShopId())){
+                    String[] objects = new String[]{"product", po.getId().toString(), po.getShopId().toString()};
+                    throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
+                }
                 this.productPoMapper.deleteById(id);
             }else{
                 String[] objects = new String[]{"product",id.toString()};
@@ -188,6 +224,7 @@ public class ProductDao implements FindProduct,InitializingBean {
         ret.orElseThrow(() ->
                  new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {messageSource.getMessage("product", null, locale), productId.toString()})));
         ProductPo productPo = ret.get();
+        log.debug("findPoById: shopId = {}, productPo = {}", shopId, productPo);
         if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
             String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));

@@ -13,6 +13,7 @@ import java.util.List;
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class ProductService {
 
     private final ProductDao productDao;
@@ -23,16 +24,14 @@ public class ProductService {
      * @param id 商品id
      * @return 商品对象
      */
-    @Transactional
     public Product retrieveProductByID(Long shopId, Long id) throws BusinessException {
         log.debug("findProductById: shopId = {}, id = {}",shopId, id);
-        return productDao.findById(shopId, id);
+        return this.productDao.findById(shopId, id);
     }
 
-    @Transactional
     public Product retrieveSimpleProductByID(Long shopId, Long id) throws BusinessException {
         log.debug("retrieveSimpleProductByID: shopId = {}, id = {}",shopId, id);
-        return productDao.findSimpleProductById(shopId, id);
+        return this.productDao.findSimpleProductById(shopId, id);
     }
 
     /**
@@ -42,9 +41,8 @@ public class ProductService {
      *
      * @return 商品对象
      */
-    @Transactional
     public List<Product> retrieveProductByName(Long shopId, String name) throws BusinessException{
-        return productDao.retrieveByName(shopId, name);
+        return this.productDao.retrieveByName(shopId, name);
     }
 
     /**
@@ -52,9 +50,8 @@ public class ProductService {
      * @param product 新商品信息
      * @return 新商品
      */
-    @Transactional
     public Product createProduct(Product product) throws BusinessException{
-        return productDao.createProduct(product);
+        return this.productDao.insert(product);
     }
 
 
@@ -62,18 +59,16 @@ public class ProductService {
      * 修改商品
      * @param product 修改商品信息
      */
-    @Transactional
     public void modifyProduct(Product product) throws BusinessException{
-        productDao.modiProduct(product);
+        this.productDao.update(product);
     }
 
     /** 删除商品
      * @param id 商品id
      * @return 删除是否成功
      */
-    @Transactional
     public void deleteProduct(Long id) throws BusinessException {
-        productDao.deleteProduct(id);
+        this.productDao.delete(id);
     }
 
 }

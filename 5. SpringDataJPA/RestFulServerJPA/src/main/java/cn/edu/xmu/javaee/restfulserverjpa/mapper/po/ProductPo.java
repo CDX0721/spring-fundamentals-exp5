@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @Table(name="goods_product")
 @DynamicUpdate
 @DynamicInsert
-public class ProductPo {
+public class ProductPo{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
