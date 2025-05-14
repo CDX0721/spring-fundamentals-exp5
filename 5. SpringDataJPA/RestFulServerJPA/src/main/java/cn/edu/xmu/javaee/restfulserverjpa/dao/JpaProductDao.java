@@ -14,6 +14,7 @@ import org.springframework.context.MessageSource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Locale;
@@ -25,6 +26,7 @@ import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 
 @Slf4j
 @RequiredArgsConstructor
+@Repository("jpa")
 public class JpaProductDao implements FindProduct {
 
     private final MessageSource messageSource;

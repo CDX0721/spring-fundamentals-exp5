@@ -15,7 +15,8 @@ import java.time.LocalDateTime;
 public class JoinOnSalePo {
 
     @ManyToOne
-    @JoinColumn(name = "productId")
+    @JoinTable(name = "goods_goods",
+            joinColumns = @JoinColumn(name = "productId"))
     private JoinProductPo product;
 
     @Id
