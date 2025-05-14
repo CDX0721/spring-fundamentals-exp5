@@ -98,7 +98,7 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param product 传入的Product对象
      * @return 返回对象ReturnObj
      */
-    public Product createProduct(Product product) throws BusinessException {
+    public Product insert(Product product) throws BusinessException {
 
         UserToken userToken = this.requestVariables.getUser();
         Product retObj = null;
@@ -122,19 +122,16 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param product 传入的product对象
      * @return void
      */
-    public void modiProduct(Product product) throws BusinessException {
+    public void update(Product product) throws BusinessException {
         Locale locale = requestVariables.getLocale();
         UserToken userToken = this.requestVariables.getUser();
         try {
+            this.findPoById(userToken.getDepartId(), product.getId());
             product.setGmtModified(LocalDateTime.now());
             product.setModifierId(userToken.getId());
             product.setModifierName(userToken.getName());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
             int ret = productPoMapper.updateByPrimaryKeySelective(po);
-            if (ret == 0) {
-                String[] objects = new String[]{messageSource.getMessage("product",null, locale), product.getId().toString()};
-                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
-            }
         } catch (DataAccessException e) {
             log.error(e.getMessage());
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
@@ -147,14 +144,12 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param id 商品id
      * @return
      */
-    public void deleteProduct(Long id) throws BusinessException {
-        Locale locale = requestVariables.getLocale();
+    public void delete(Long id) throws BusinessException {
+        Locale locale = this.requestVariables.getLocale();
+        UserToken user = this.requestVariables.getUser();
         try {
-            int ret = productPoMapper.deleteByPrimaryKey(id);
-            if (0 == ret) {
-                String[] objects = new String[]{messageSource.getMessage("product",null, locale), id.toString()};
-                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
-            }
+            this.findPoById(user.getDepartId(), id);
+            this.productPoMapper.deleteByPrimaryKey(id);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
@@ -164,7 +159,7 @@ public class ProductDao implements FindProduct,InitializingBean {
     @Override
     public void afterPropertiesSet() throws Exception {
         String daoBean = this.applicationConfig.getMybatis();
-        this.findProduct = applicationContext.getBean(daoBean, FindProduct.class);
+        this.findProduct = this.applicationContext.getBean(daoBean, FindProduct.class);
     }
 
     @Override

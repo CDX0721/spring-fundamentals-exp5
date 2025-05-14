@@ -3,7 +3,6 @@ package cn.edu.xmu.javaee.restfulservermybatis.controller;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.restfulservermybatis.RestFulServerMyBatisApplication;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -13,7 +12,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.transaction.annotation.Transactional;
 
-import static org.hamcrest.CoreMatchers.*;
+import static org.hamcrest.CoreMatchers.is;
 
 @SpringBootTest(classes = RestFulServerMyBatisApplication.class)
 @AutoConfigureMockMvc
@@ -108,7 +107,8 @@ public class ProductControllerTest {
     @Test
     public void searchProductByName3() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT).contentType("application/json;charset=UTF-8")
-                        .param("name", "圣峰冰茶牙膏"))
+                        .param("name", "圣峰冰茶牙膏")
+                        .param("type","manual"))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))

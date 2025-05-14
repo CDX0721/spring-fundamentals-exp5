@@ -54,7 +54,7 @@ public class ProductService {
      */
     @Transactional
     public Product createProduct(Product product) throws BusinessException{
-        return productDao.createProduct(product);
+        return productDao.insert(product);
     }
 
 
@@ -64,7 +64,7 @@ public class ProductService {
      */
     @Transactional
     public void modifyProduct(Product product) throws BusinessException{
-        productDao.modiProduct(product);
+        productDao.update(product);
     }
 
     /** 删除商品
@@ -73,7 +73,7 @@ public class ProductService {
      */
     @Transactional
     public void deleteProduct(Long id) throws BusinessException {
-        productDao.deleteProduct(id);
+        productDao.delete(id);
     }
 
 }
