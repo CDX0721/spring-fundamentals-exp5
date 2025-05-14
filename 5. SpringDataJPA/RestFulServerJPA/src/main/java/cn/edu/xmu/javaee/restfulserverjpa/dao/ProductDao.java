@@ -191,7 +191,6 @@ public class ProductDao implements FindProduct,InitializingBean {
                     String[] objects = new String[]{"product", po.getId().toString(), po.getShopId().toString()};
                     throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
                 }
-                this.productPoMapper.deleteById(id);
             }else{
                 String[] objects = new String[]{"product",id.toString()};
                 throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
