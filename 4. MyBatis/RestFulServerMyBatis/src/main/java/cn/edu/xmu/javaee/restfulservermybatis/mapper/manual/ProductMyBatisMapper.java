@@ -100,7 +100,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
             "from goods_onsale",
             "where `product_id` = #{productId,jdbcType=BIGINT} and `begin_time` <= NOW() and `end_time` > NOW()"
     })
-    @Results(id = "SaleMap", value = {
+    @Results(id = "OnSaleMap", value = {
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
             @Result(column="product_id", property="productId", jdbcType=JdbcType.BIGINT),
             @Result(column="price", property="price", jdbcType=JdbcType.BIGINT),
