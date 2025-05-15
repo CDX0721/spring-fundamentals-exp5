@@ -45,7 +45,7 @@ public class ProductControllerTest {
     }
 
     @Test
-    public void getProduct2() throws Exception {
+    public void getProductGivenNonExistId1() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1550122))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());
@@ -53,7 +53,7 @@ public class ProductControllerTest {
     }
 
     @Test
-    public void getProduct3() throws Exception {
+    public void getProduct2() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1574))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
@@ -71,7 +71,7 @@ public class ProductControllerTest {
     }
 
     @Test
-    public void getProduct4() throws Exception {
+    public void getProductGivenNonExistId2() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1550122))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());
@@ -92,7 +92,7 @@ public class ProductControllerTest {
     }
 
     @Test
-    public void searchProductByName2() throws Exception {
+    public void searchProductByNameGivenNonExistName1() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT).contentType("application/json;charset=UTF-8")
                         .param("name", "奥"))
                 .andExpect(MockMvcResultMatchers.status().isOk())
@@ -104,10 +104,9 @@ public class ProductControllerTest {
 
 
     @Test
-    public void searchProductByName3() throws Exception {
+    public void searchProductByName2() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT).contentType("application/json;charset=UTF-8")
-                        .param("name", "圣峰冰茶牙膏")
-                        .param("type","manual"))
+                        .param("name", "圣峰冰茶牙膏"))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -117,10 +116,9 @@ public class ProductControllerTest {
     }
 
     @Test
-    public void searchProductByName4() throws Exception {
+    public void searchProductByNameGivenNonExistName2() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT).contentType("application/json;charset=UTF-8")
-                        .param("name", "奥")
-                        .param("type","manual"))
+                        .param("name", "奥"))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))

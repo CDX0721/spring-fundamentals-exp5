@@ -48,9 +48,8 @@ public class SeparateProductDao implements FindProduct {
         Locale locale = this.requestVariables.getLocale();
         try {
             Optional<ProductPo> ret = this.productPoMapper.findById(productId);
-            ret.orElseThrow(()->
+            ProductPo productPo =  ret.orElseThrow(()->
                     new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {messageSource.getMessage("product", null, locale), productId.toString()})));
-            ProductPo productPo = ret.get();
             if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)) {
                 String[] objects = new String[]{messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
                 throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));

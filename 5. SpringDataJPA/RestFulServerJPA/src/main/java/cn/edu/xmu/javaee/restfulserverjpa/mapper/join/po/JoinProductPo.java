@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -17,6 +20,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+@Table(name="goods_product")
+@ToString
 public class JoinProductPo {
 
     /**
@@ -30,11 +35,13 @@ public class JoinProductPo {
 
     @ManyToMany
     @JoinTable(name = "goods_goods",
-                joinColumns = @JoinColumn(name="productId"),
-                inverseJoinColumns = @JoinColumn(name = "relateProductId"))
+                joinColumns = @JoinColumn(name="product_id"),
+                inverseJoinColumns = @JoinColumn(name = "relate_product_id"))
+    @ToString.Exclude
     private List<ProductPo> otherProduct;
 
     @OneToMany(mappedBy = "product")
+    @ToString.Exclude
     private List<JoinOnSalePo> onSaleList;
 
     private String skuSn;
@@ -59,8 +66,11 @@ public class JoinProductPo {
 
     private String modifierName;
 
+    @CreatedDate
+    @Column(insertable = false, updatable = false)
     private LocalDateTime gmtCreate;
 
+    @LastModifiedDate
     private LocalDateTime gmtModified;
 
     private Integer commissionRatio;

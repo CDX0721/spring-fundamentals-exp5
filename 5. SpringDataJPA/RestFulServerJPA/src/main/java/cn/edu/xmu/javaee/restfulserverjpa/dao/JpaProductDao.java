@@ -38,11 +38,11 @@ public class JpaProductDao implements FindProduct {
         Product product = null;
         Locale locale = requestVariables.getLocale();
         log.debug("findById: shopId = {}, productId = {}, locale = {}", shopId, productId, locale);
+        JoinProductPo joinProductPo;
         try {
             Optional<JoinProductPo> ret = this.joinProductPoMapper.findById(productId);
-            ret.orElseThrow(()->
+            joinProductPo = ret.orElseThrow(()->
                     new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {messageSource.getMessage("product", null, locale), productId.toString()})));
-            JoinProductPo joinProductPo = ret.get();
             if (!Objects.equals(shopId, joinProductPo.getShopId()) && !PLATFORM.equals(shopId)) {
                 String[] objects = new String[]{messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
                 throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
@@ -52,7 +52,7 @@ public class JpaProductDao implements FindProduct {
             log.error("findById: error = {}", e);
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
         }
-        return null;
+        return CloneFactory.copy(new Product(), joinProductPo);
     }
 
     @Override
@@ -60,7 +60,7 @@ public class JpaProductDao implements FindProduct {
         List<Product> productList;
         try {
             List<JoinProductPo> productPoList;
-            Pageable pageable = PageRequest.of(1, 10);
+            Pageable pageable = PageRequest.of(0, 100);
             if (PLATFORM.equals(shopId)) {
                 productPoList = this.joinProductPoMapper.findByName(name, pageable);
             }else {

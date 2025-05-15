@@ -79,7 +79,7 @@ public class AdminProductController {
         ReturnObject retObj = null;
         try {
 
-            Product product = productService.retrieveSimpleProductByID(shopId, id);
+            Product product = this.productService.retrieveSimpleProductByID(shopId, id);
             ProductVo productVo = CloneFactory.copy(new ProductVo(), product);
             retObj = new ReturnObject(productVo);
         }

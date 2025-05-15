@@ -42,7 +42,7 @@ public class ProductController {
         ReturnObject retObj = null;
         Product product = null;
         try {
-            product = productService.retrieveProductByID(PLATFORM, id);
+            product = this.productService.retrieveProductByID(PLATFORM, id);
             CustomerProductVo customerProductVo = CloneFactory.copy(new CustomerProductVo(), product);
             retObj = new ReturnObject(customerProductVo);
         }

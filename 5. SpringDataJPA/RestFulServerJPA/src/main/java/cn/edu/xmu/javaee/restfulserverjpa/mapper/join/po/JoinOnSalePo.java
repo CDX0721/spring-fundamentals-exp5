@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 
 import java.time.LocalDateTime;
 
@@ -12,11 +15,12 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name="goods_onsale")
+@ToString
 public class JoinOnSalePo {
 
     @ManyToOne
-    @JoinTable(name = "goods_goods",
-            joinColumns = @JoinColumn(name = "productId"))
+    @JoinColumn(name= "productId", referencedColumnName = "id", nullable = false, updatable = false)
+    @ToString.Exclude
     private JoinProductPo product;
 
     @Id
@@ -43,8 +47,11 @@ public class JoinOnSalePo {
 
     private String modifierName;
 
+    @CreatedDate
+    @Column(insertable = false, updatable = false)
     private LocalDateTime gmtCreate;
 
+    @LastModifiedDate
     private LocalDateTime gmtModified;
 
     private Integer maxQuantity;

@@ -136,14 +136,14 @@ public class AdminProductControllerTest {
     public void delProduct() throws Exception {
         UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
 
-        this.mockMvc.perform(MockMvcRequestBuilders.delete(PRODUCTID, 2,1580)
+        this.mockMvc.perform(MockMvcRequestBuilders.delete(PRODUCTID, 1,1580)
                         .header("authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())));
         //.andDo(MockMvcResultHandlers.print());
 
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 2,1580)
+        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1,1580)
                         .header("authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());

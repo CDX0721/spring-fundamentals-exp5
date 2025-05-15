@@ -4,8 +4,11 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 
 import java.time.LocalDateTime;
 
@@ -13,6 +16,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
 @Table(name="goods_onsale")
 @DynamicInsert
 @DynamicUpdate
@@ -44,8 +48,11 @@ public class OnSalePo {
 
     private String modifierName;
 
+    @CreatedDate
+    @Column(insertable = false, updatable = false)
     private LocalDateTime gmtCreate;
 
+    @LastModifiedDate
     private LocalDateTime gmtModified;
 
     private Integer maxQuantity;
