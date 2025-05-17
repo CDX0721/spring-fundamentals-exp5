@@ -1,7 +1,7 @@
-package cn.edu.xmu.javaee.restfulservermybatis.util;
+package cn.edu.xmu.javaee.productdemomybatis.util;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPoExample;
 import jakarta.servlet.http.HttpServletResponse;
 
 import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;

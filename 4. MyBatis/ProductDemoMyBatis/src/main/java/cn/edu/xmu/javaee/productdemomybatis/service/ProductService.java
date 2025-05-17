@@ -1,8 +1,8 @@
-package cn.edu.xmu.javaee.restfulservermybatis.service;
+package cn.edu.xmu.javaee.productdemomybatis.service;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.ProductDao;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
+import cn.edu.xmu.javaee.productdemomybatis.dao.ProductDao;
+import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

@@ -1,7 +1,7 @@
-package cn.edu.xmu.javaee.restfulservermybatis.dao;
+package cn.edu.xmu.javaee.productdemomybatis.dao;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
+import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
 
 import java.util.List;
 

@@ -1,13 +1,13 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.restfulservermybatis.dao;
+package cn.edu.xmu.javaee.productdemomybatis.dao;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.OnSale;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.OnSalePoMapper;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePoExample;
-import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
+import cn.edu.xmu.javaee.productdemomybatis.dao.bo.OnSale;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.OnSalePoMapper;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePoExample;
+import cn.edu.xmu.javaee.productdemomybatis.util.CloneFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;

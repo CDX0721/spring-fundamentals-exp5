@@ -1,7 +1,7 @@
-package cn.edu.xmu.javaee.restfulservermybatis.mapper.generator;
+package cn.edu.xmu.javaee.productdemomybatis.mapper.generator;
 
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePoExample;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePoExample;
 import java.util.List;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;

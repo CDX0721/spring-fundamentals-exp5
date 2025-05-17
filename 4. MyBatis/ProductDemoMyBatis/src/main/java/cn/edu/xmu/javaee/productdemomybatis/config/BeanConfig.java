@@ -1,9 +1,9 @@
-package cn.edu.xmu.javaee.restfulservermybatis.config;
+package cn.edu.xmu.javaee.productdemomybatis.config;
 
-import cn.edu.xmu.javaee.restfulservermybatis.dao.MybatisProductDao;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductMyBatisMapper;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductSQLMapper;
-import cn.edu.xmu.javaee.restfulservermybatis.util.RequestVariables;
+import cn.edu.xmu.javaee.productdemomybatis.dao.MybatisProductDao;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.manual.ProductMyBatisMapper;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.manual.ProductSQLMapper;
+import cn.edu.xmu.javaee.productdemomybatis.util.RequestVariables;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

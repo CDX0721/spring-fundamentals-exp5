@@ -1,9 +1,9 @@
-package cn.edu.xmu.javaee.restfulservermybatis.mapper.generator;
+package cn.edu.xmu.javaee.productdemomybatis.mapper.generator;
 
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample.Criteria;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample.Criterion;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPoExample.Criteria;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPoExample.Criterion;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPoExample;
 import java.util.List;
 import java.util.Map;
 import org.apache.ibatis.jdbc.SQL;

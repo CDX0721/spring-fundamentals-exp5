@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.restfulservermybatis.config;
+package cn.edu.xmu.javaee.productdemomybatis.config;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -9,5 +9,5 @@ import org.springframework.context.annotation.Configuration;
 @Data
 public class ApplicationConfig {
 
-    private String mybatis = "auto";
+    private String mybatis = "separate";
 }

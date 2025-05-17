@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po;
+package cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

@@ -1,12 +1,7 @@
-package cn.edu.xmu.javaee.restfulservermybatis.mapper.manual;
+package cn.edu.xmu.javaee.productdemomybatis.mapper.manual;
 
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.ProductPoSqlProvider;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.po.ProductAllPo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.manual.po.ProductAllPo;
 import org.apache.ibatis.annotations.*;
-import org.apache.ibatis.type.Alias;
 import org.apache.ibatis.type.JdbcType;
 import java.util.List;
 
@@ -51,8 +46,8 @@ public interface ProductSQLMapper extends ProductMapper{
             @Result(column="modifier_name", property="modifierName", jdbcType=JdbcType.VARCHAR),
             @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP),
-            @Result(property = "onSaleList", many = @Many(resultMap = "cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductMyBatisMapper.OnSaleMap", columnPrefix = "s_")),
-            @Result(property = "otherProduct", many = @Many(resultMap = "cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductMyBatisMapper.ProductMap", columnPrefix = "o_"))
+            @Result(property = "onSaleList", many = @Many(resultMap = "cn.edu.xmu.javaee.productdemomybatis.mapper.manual.ProductMyBatisMapper.OnSaleMap", columnPrefix = "s_")),
+            @Result(property = "otherProduct", many = @Many(resultMap = "cn.edu.xmu.javaee.productdemomybatis.mapper.manual.ProductMyBatisMapper.ProductMap", columnPrefix = "o_"))
     })
     List<ProductAllPo> getProductByName(String name);
 

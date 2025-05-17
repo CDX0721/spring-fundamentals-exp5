@@ -1,8 +1,8 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.restfulservermybatis.controller;
+package cn.edu.xmu.javaee.productdemomybatis.controller;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
-import cn.edu.xmu.javaee.restfulservermybatis.RestFulServerMyBatisApplication;
+import cn.edu.xmu.javaee.productdemomybatis.ProductDemoMyBatisApplication;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.hamcrest.CoreMatchers.is;
 
-@SpringBootTest(classes = RestFulServerMyBatisApplication.class)
+@SpringBootTest(classes = ProductDemoMyBatisApplication.class)
 @AutoConfigureMockMvc
 @Transactional
 public class ProductControllerTest {

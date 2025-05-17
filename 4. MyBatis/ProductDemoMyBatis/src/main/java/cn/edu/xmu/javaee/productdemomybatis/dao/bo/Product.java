@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.restfulservermybatis.dao.bo;
+package cn.edu.xmu.javaee.productdemomybatis.dao.bo;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -50,7 +50,7 @@ public class Product {
 
     private Long freeThreshold;
 
-    private byte status;
+    private Byte status;
 
     private Long creatorId;
 

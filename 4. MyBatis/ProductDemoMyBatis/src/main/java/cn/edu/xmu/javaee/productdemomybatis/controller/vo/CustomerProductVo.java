@@ -1,5 +1,5 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.restfulservermybatis.controller.vo;
+package cn.edu.xmu.javaee.productdemomybatis.controller.vo;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;

@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.restfulservermybatis.controller;
+package cn.edu.xmu.javaee.productdemomybatis.controller;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
@@ -7,13 +7,13 @@ import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.core.validation.NewGroup;
 import cn.edu.xmu.javaee.core.validation.UpdateGroup;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.vo.ProductVo;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.vo.CustomerProductVo;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.dto.ProductDto;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
-import cn.edu.xmu.javaee.restfulservermybatis.service.ProductService;
-import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
-import cn.edu.xmu.javaee.restfulservermybatis.util.RequestVariables;
+import cn.edu.xmu.javaee.productdemomybatis.controller.vo.ProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.controller.dto.ProductDto;
+import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
+import cn.edu.xmu.javaee.productdemomybatis.service.ProductService;
+import cn.edu.xmu.javaee.productdemomybatis.util.CloneFactory;
+import cn.edu.xmu.javaee.productdemomybatis.util.RequestVariables;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -27,7 +27,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static cn.edu.xmu.javaee.restfulservermybatis.util.Common.changeHttpStatus;
+import static cn.edu.xmu.javaee.productdemomybatis.util.Common.changeHttpStatus;
 
 
 /**

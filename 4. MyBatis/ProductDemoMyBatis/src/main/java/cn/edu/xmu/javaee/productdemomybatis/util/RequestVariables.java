@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.restfulservermybatis.util;
+package cn.edu.xmu.javaee.productdemomybatis.util;
 
 import cn.edu.xmu.javaee.core.model.UserToken;
 import lombok.Data;

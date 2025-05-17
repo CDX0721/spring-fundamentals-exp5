@@ -1,12 +1,10 @@
 //School of Informatics Xiamen University, GPL-3.0 license
 
-package cn.edu.xmu.javaee.restfulservermybatis.mapper.manual;
+package cn.edu.xmu.javaee.productdemomybatis.mapper.manual;
 
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.ProductPoSqlProvider;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.po.ProductAllPo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.manual.po.ProductAllPo;
 import org.apache.ibatis.annotations.*;
 import org.apache.ibatis.type.JdbcType;
 

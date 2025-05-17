@@ -1,7 +1,7 @@
-package cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.po;
+package cn.edu.xmu.javaee.productdemomybatis.mapper.manual.po;
 
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPo;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

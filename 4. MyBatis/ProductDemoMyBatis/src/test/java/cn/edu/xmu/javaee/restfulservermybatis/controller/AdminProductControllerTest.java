@@ -4,8 +4,8 @@ package cn.edu.xmu.javaee.restfulservermybatis.controller;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.restfulservermybatis.RestFulServerMyBatisApplication;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.ProductDemoMyBatisApplication;
+import cn.edu.xmu.javaee.productdemomybatis.controller.vo.CustomerProductVo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 import static org.hamcrest.CoreMatchers.is;
 
-@SpringBootTest(classes = RestFulServerMyBatisApplication.class)
+@SpringBootTest(classes = ProductDemoMyBatisApplication.class)
 @AutoConfigureMockMvc
 @Transactional
 public class AdminProductControllerTest {

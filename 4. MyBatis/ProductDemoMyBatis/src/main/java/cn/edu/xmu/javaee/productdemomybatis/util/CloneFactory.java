@@ -1,15 +1,15 @@
-package cn.edu.xmu.javaee.restfulservermybatis.util;
+package cn.edu.xmu.javaee.productdemomybatis.util;
 
 import cn.edu.xmu.javaee.core.model.IdNameTypeVo;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.vo.ProductVo;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.vo.OnSaleVo;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.vo.CustomerProductVo;
-import cn.edu.xmu.javaee.restfulservermybatis.controller.dto.ProductDto;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.OnSale;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.OnSalePo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPo;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.po.ProductAllPo;
+import cn.edu.xmu.javaee.productdemomybatis.controller.vo.ProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.controller.vo.OnSaleVo;
+import cn.edu.xmu.javaee.productdemomybatis.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.controller.dto.ProductDto;
+import cn.edu.xmu.javaee.productdemomybatis.dao.bo.OnSale;
+import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.manual.po.ProductAllPo;
 
 import java.util.Objects;
 import java.util.stream.Collectors;

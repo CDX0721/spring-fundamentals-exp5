@@ -1,14 +1,13 @@
-package cn.edu.xmu.javaee.restfulservermybatis.dao;
+package cn.edu.xmu.javaee.productdemomybatis.dao;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.restfulservermybatis.dao.bo.Product;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.generator.po.ProductPoExample;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.ProductMapper;
-import cn.edu.xmu.javaee.restfulservermybatis.mapper.manual.po.ProductAllPo;
-import cn.edu.xmu.javaee.restfulservermybatis.util.CloneFactory;
-import cn.edu.xmu.javaee.restfulservermybatis.util.RequestVariables;
+import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.manual.ProductMapper;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.manual.po.ProductAllPo;
+import cn.edu.xmu.javaee.productdemomybatis.util.CloneFactory;
+import cn.edu.xmu.javaee.productdemomybatis.util.RequestVariables;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
@@ -22,6 +21,9 @@ import java.util.stream.Collectors;
 import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 
 
+/**
+ * 定义在BeanConfig里
+ */
 @Slf4j
 @RequiredArgsConstructor
 public class MybatisProductDao implements FindProduct{
