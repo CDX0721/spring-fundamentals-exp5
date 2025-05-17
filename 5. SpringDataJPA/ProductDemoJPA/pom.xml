@@ -11,8 +11,8 @@
     <groupId>cn.edu.xmu.javaee</groupId>
     <artifactId>ProductDemoJPA</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>RestFulServerJPA</name>
-    <description>RestFulServerJPA</description>
+    <name>ProductDemoJPA</name>
+    <description>ProductDemoJPA</description>
     <properties>
         <java.version>17</java.version>
         <fasterxml.version>2.18.0</fasterxml.version>

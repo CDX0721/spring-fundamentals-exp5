@@ -42,7 +42,7 @@ spring:
     #JSON的时间数据的时区
     time-zone: GMT+8
   application:
-    name: RestFulServerJPA
+    name: ProductDemoJPA
   messages:
     basename: "i18n/messages"
     fallback-to-system-locale: false
