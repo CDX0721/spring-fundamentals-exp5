@@ -63,8 +63,8 @@
 
 
     <!-- 日志输出级别 -->
-    <logger name="cn.edu.xmu.javaee.productdemojpa" level="DEBUG"/>
-    <logger name="cn.edu.xmu.javaee.productdemojpa.mapper" level="DEBUG"/>
+    <logger name="cn.edu.xmu.javaee.productdemosimplejpa" level="DEBUG"/>
+    <logger name="cn.edu.xmu.javaee.productdemosimplejpa.mapper" level="DEBUG"/>
 
     <root level="ERROR">
         <appender-ref ref="STDOUT" />

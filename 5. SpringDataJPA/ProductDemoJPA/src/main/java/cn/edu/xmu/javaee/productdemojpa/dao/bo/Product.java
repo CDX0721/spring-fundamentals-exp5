@@ -47,7 +47,7 @@ public class Product {
 
     private Long freeThreshold;
 
-    private byte status;
+    private Byte status;
 
     private Long creatorId;
 

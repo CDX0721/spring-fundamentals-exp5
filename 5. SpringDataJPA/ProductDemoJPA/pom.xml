@@ -12,7 +12,7 @@
     <artifactId>ProductDemoJPA</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>ProductDemoJPA</name>
-    <description>ProductDemoJPA</description>
+    <description>ProductDemo JPA Version</description>
     <properties>
         <java.version>17</java.version>
         <fasterxml.version>2.18.0</fasterxml.version>
