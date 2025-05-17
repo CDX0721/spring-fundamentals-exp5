@@ -27,6 +27,30 @@ public class GoodsPoSqlProvider {
             sql.VALUES("`relate_product_id`", "#{relateProductId,jdbcType=BIGINT}");
         }
         
+        if (row.getCreatorId() != null) {
+            sql.VALUES("`creator_id`", "#{creatorId,jdbcType=BIGINT}");
+        }
+        
+        if (row.getCreatorName() != null) {
+            sql.VALUES("`creator_name`", "#{creatorName,jdbcType=VARCHAR}");
+        }
+        
+        if (row.getGmtCreate() != null) {
+            sql.VALUES("`gmt_create`", "#{gmtCreate,jdbcType=TIMESTAMP}");
+        }
+        
+        if (row.getModifierId() != null) {
+            sql.VALUES("`modifier_id`", "#{modifierId,jdbcType=BIGINT}");
+        }
+        
+        if (row.getModifierName() != null) {
+            sql.VALUES("`modifier_name`", "#{modifierName,jdbcType=VARCHAR}");
+        }
+        
+        if (row.getGmtModified() != null) {
+            sql.VALUES("`gmt_modified`", "#{gmtModified,jdbcType=TIMESTAMP}");
+        }
+        
         return sql.toString();
     }
 
@@ -45,6 +69,12 @@ public class GoodsPoSqlProvider {
         }
         sql.SELECT("`product_id`");
         sql.SELECT("`relate_product_id`");
+        sql.SELECT("`creator_id`");
+        sql.SELECT("`creator_name`");
+        sql.SELECT("`gmt_create`");
+        sql.SELECT("`modifier_id`");
+        sql.SELECT("`modifier_name`");
+        sql.SELECT("`gmt_modified`");
         sql.FROM("goods_goods");
         applyWhere(sql, example, false);
         
@@ -80,6 +110,30 @@ public class GoodsPoSqlProvider {
             sql.SET("`relate_product_id` = #{row.relateProductId,jdbcType=BIGINT}");
         }
         
+        if (row.getCreatorId() != null) {
+            sql.SET("`creator_id` = #{row.creatorId,jdbcType=BIGINT}");
+        }
+        
+        if (row.getCreatorName() != null) {
+            sql.SET("`creator_name` = #{row.creatorName,jdbcType=VARCHAR}");
+        }
+        
+        if (row.getGmtCreate() != null) {
+            sql.SET("`gmt_create` = #{row.gmtCreate,jdbcType=TIMESTAMP}");
+        }
+        
+        if (row.getModifierId() != null) {
+            sql.SET("`modifier_id` = #{row.modifierId,jdbcType=BIGINT}");
+        }
+        
+        if (row.getModifierName() != null) {
+            sql.SET("`modifier_name` = #{row.modifierName,jdbcType=VARCHAR}");
+        }
+        
+        if (row.getGmtModified() != null) {
+            sql.SET("`gmt_modified` = #{row.gmtModified,jdbcType=TIMESTAMP}");
+        }
+        
         applyWhere(sql, example, true);
         return sql.toString();
     }
@@ -97,6 +151,12 @@ public class GoodsPoSqlProvider {
         sql.SET("`id` = #{row.id,jdbcType=BIGINT}");
         sql.SET("`product_id` = #{row.productId,jdbcType=BIGINT}");
         sql.SET("`relate_product_id` = #{row.relateProductId,jdbcType=BIGINT}");
+        sql.SET("`creator_id` = #{row.creatorId,jdbcType=BIGINT}");
+        sql.SET("`creator_name` = #{row.creatorName,jdbcType=VARCHAR}");
+        sql.SET("`gmt_create` = #{row.gmtCreate,jdbcType=TIMESTAMP}");
+        sql.SET("`modifier_id` = #{row.modifierId,jdbcType=BIGINT}");
+        sql.SET("`modifier_name` = #{row.modifierName,jdbcType=VARCHAR}");
+        sql.SET("`gmt_modified` = #{row.gmtModified,jdbcType=TIMESTAMP}");
         
         GoodsPoExample example = (GoodsPoExample) parameter.get("example");
         applyWhere(sql, example, true);
@@ -119,6 +179,30 @@ public class GoodsPoSqlProvider {
         
         if (row.getRelateProductId() != null) {
             sql.SET("`relate_product_id` = #{relateProductId,jdbcType=BIGINT}");
+        }
+        
+        if (row.getCreatorId() != null) {
+            sql.SET("`creator_id` = #{creatorId,jdbcType=BIGINT}");
+        }
+        
+        if (row.getCreatorName() != null) {
+            sql.SET("`creator_name` = #{creatorName,jdbcType=VARCHAR}");
+        }
+        
+        if (row.getGmtCreate() != null) {
+            sql.SET("`gmt_create` = #{gmtCreate,jdbcType=TIMESTAMP}");
+        }
+        
+        if (row.getModifierId() != null) {
+            sql.SET("`modifier_id` = #{modifierId,jdbcType=BIGINT}");
+        }
+        
+        if (row.getModifierName() != null) {
+            sql.SET("`modifier_name` = #{modifierName,jdbcType=VARCHAR}");
+        }
+        
+        if (row.getGmtModified() != null) {
+            sql.SET("`gmt_modified` = #{gmtModified,jdbcType=TIMESTAMP}");
         }
         
         sql.WHERE("`id` = #{id,jdbcType=BIGINT}");

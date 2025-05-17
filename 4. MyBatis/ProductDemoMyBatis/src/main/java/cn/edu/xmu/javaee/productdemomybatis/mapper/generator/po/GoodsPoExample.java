@@ -1,5 +1,6 @@
 package cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -371,6 +372,386 @@ public class GoodsPoExample {
 
         public Criteria andRelateProductIdNotBetween(Long value1, Long value2) {
             addCriterion("`relate_product_id` not between", value1, value2, "relateProductId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdIsNull() {
+            addCriterion("`creator_id` is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdIsNotNull() {
+            addCriterion("`creator_id` is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdEqualTo(Long value) {
+            addCriterion("`creator_id` =", value, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdNotEqualTo(Long value) {
+            addCriterion("`creator_id` <>", value, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdGreaterThan(Long value) {
+            addCriterion("`creator_id` >", value, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdGreaterThanOrEqualTo(Long value) {
+            addCriterion("`creator_id` >=", value, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdLessThan(Long value) {
+            addCriterion("`creator_id` <", value, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdLessThanOrEqualTo(Long value) {
+            addCriterion("`creator_id` <=", value, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdIn(List<Long> values) {
+            addCriterion("`creator_id` in", values, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdNotIn(List<Long> values) {
+            addCriterion("`creator_id` not in", values, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdBetween(Long value1, Long value2) {
+            addCriterion("`creator_id` between", value1, value2, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorIdNotBetween(Long value1, Long value2) {
+            addCriterion("`creator_id` not between", value1, value2, "creatorId");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameIsNull() {
+            addCriterion("`creator_name` is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameIsNotNull() {
+            addCriterion("`creator_name` is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameEqualTo(String value) {
+            addCriterion("`creator_name` =", value, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameNotEqualTo(String value) {
+            addCriterion("`creator_name` <>", value, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameGreaterThan(String value) {
+            addCriterion("`creator_name` >", value, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameGreaterThanOrEqualTo(String value) {
+            addCriterion("`creator_name` >=", value, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameLessThan(String value) {
+            addCriterion("`creator_name` <", value, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameLessThanOrEqualTo(String value) {
+            addCriterion("`creator_name` <=", value, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameLike(String value) {
+            addCriterion("`creator_name` like", value, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameNotLike(String value) {
+            addCriterion("`creator_name` not like", value, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameIn(List<String> values) {
+            addCriterion("`creator_name` in", values, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameNotIn(List<String> values) {
+            addCriterion("`creator_name` not in", values, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameBetween(String value1, String value2) {
+            addCriterion("`creator_name` between", value1, value2, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andCreatorNameNotBetween(String value1, String value2) {
+            addCriterion("`creator_name` not between", value1, value2, "creatorName");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateIsNull() {
+            addCriterion("`gmt_create` is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateIsNotNull() {
+            addCriterion("`gmt_create` is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateEqualTo(LocalDateTime value) {
+            addCriterion("`gmt_create` =", value, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateNotEqualTo(LocalDateTime value) {
+            addCriterion("`gmt_create` <>", value, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateGreaterThan(LocalDateTime value) {
+            addCriterion("`gmt_create` >", value, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateGreaterThanOrEqualTo(LocalDateTime value) {
+            addCriterion("`gmt_create` >=", value, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateLessThan(LocalDateTime value) {
+            addCriterion("`gmt_create` <", value, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateLessThanOrEqualTo(LocalDateTime value) {
+            addCriterion("`gmt_create` <=", value, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateIn(List<LocalDateTime> values) {
+            addCriterion("`gmt_create` in", values, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateNotIn(List<LocalDateTime> values) {
+            addCriterion("`gmt_create` not in", values, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateBetween(LocalDateTime value1, LocalDateTime value2) {
+            addCriterion("`gmt_create` between", value1, value2, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtCreateNotBetween(LocalDateTime value1, LocalDateTime value2) {
+            addCriterion("`gmt_create` not between", value1, value2, "gmtCreate");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdIsNull() {
+            addCriterion("`modifier_id` is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdIsNotNull() {
+            addCriterion("`modifier_id` is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdEqualTo(Long value) {
+            addCriterion("`modifier_id` =", value, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdNotEqualTo(Long value) {
+            addCriterion("`modifier_id` <>", value, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdGreaterThan(Long value) {
+            addCriterion("`modifier_id` >", value, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdGreaterThanOrEqualTo(Long value) {
+            addCriterion("`modifier_id` >=", value, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdLessThan(Long value) {
+            addCriterion("`modifier_id` <", value, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdLessThanOrEqualTo(Long value) {
+            addCriterion("`modifier_id` <=", value, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdIn(List<Long> values) {
+            addCriterion("`modifier_id` in", values, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdNotIn(List<Long> values) {
+            addCriterion("`modifier_id` not in", values, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdBetween(Long value1, Long value2) {
+            addCriterion("`modifier_id` between", value1, value2, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierIdNotBetween(Long value1, Long value2) {
+            addCriterion("`modifier_id` not between", value1, value2, "modifierId");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameIsNull() {
+            addCriterion("`modifier_name` is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameIsNotNull() {
+            addCriterion("`modifier_name` is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameEqualTo(String value) {
+            addCriterion("`modifier_name` =", value, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameNotEqualTo(String value) {
+            addCriterion("`modifier_name` <>", value, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameGreaterThan(String value) {
+            addCriterion("`modifier_name` >", value, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameGreaterThanOrEqualTo(String value) {
+            addCriterion("`modifier_name` >=", value, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameLessThan(String value) {
+            addCriterion("`modifier_name` <", value, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameLessThanOrEqualTo(String value) {
+            addCriterion("`modifier_name` <=", value, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameLike(String value) {
+            addCriterion("`modifier_name` like", value, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameNotLike(String value) {
+            addCriterion("`modifier_name` not like", value, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameIn(List<String> values) {
+            addCriterion("`modifier_name` in", values, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameNotIn(List<String> values) {
+            addCriterion("`modifier_name` not in", values, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameBetween(String value1, String value2) {
+            addCriterion("`modifier_name` between", value1, value2, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andModifierNameNotBetween(String value1, String value2) {
+            addCriterion("`modifier_name` not between", value1, value2, "modifierName");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedIsNull() {
+            addCriterion("`gmt_modified` is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedIsNotNull() {
+            addCriterion("`gmt_modified` is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedEqualTo(LocalDateTime value) {
+            addCriterion("`gmt_modified` =", value, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedNotEqualTo(LocalDateTime value) {
+            addCriterion("`gmt_modified` <>", value, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedGreaterThan(LocalDateTime value) {
+            addCriterion("`gmt_modified` >", value, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedGreaterThanOrEqualTo(LocalDateTime value) {
+            addCriterion("`gmt_modified` >=", value, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedLessThan(LocalDateTime value) {
+            addCriterion("`gmt_modified` <", value, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedLessThanOrEqualTo(LocalDateTime value) {
+            addCriterion("`gmt_modified` <=", value, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedIn(List<LocalDateTime> values) {
+            addCriterion("`gmt_modified` in", values, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedNotIn(List<LocalDateTime> values) {
+            addCriterion("`gmt_modified` not in", values, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedBetween(LocalDateTime value1, LocalDateTime value2) {
+            addCriterion("`gmt_modified` between", value1, value2, "gmtModified");
+            return (Criteria) this;
+        }
+
+        public Criteria andGmtModifiedNotBetween(LocalDateTime value1, LocalDateTime value2) {
+            addCriterion("`gmt_modified` not between", value1, value2, "gmtModified");
             return (Criteria) this;
         }
     }
