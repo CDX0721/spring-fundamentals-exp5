@@ -1,11 +1,10 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.productdemosimplejpa;
+package cn.edu.xmu.javaee.productdemojpaclone;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.productdemojpa.ProductDemoJpaApplication;
-import cn.edu.xmu.javaee.productdemojpa.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemojpaclone.controller.vo.CustomerProductVo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -19,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 import static org.hamcrest.CoreMatchers.is;
 
-@SpringBootTest(classes = ProductDemoJpaApplication.class)
+@SpringBootTest(classes = ProductDemoJpaCloneApplication.class)
 @AutoConfigureMockMvc
 @Transactional
 public class AdminProductControllerTest {

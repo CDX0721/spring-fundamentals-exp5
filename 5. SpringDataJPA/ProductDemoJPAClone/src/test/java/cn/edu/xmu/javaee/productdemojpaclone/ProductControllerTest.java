@@ -1,5 +1,5 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.productdemosimplejpa;
+package cn.edu.xmu.javaee.productdemojpaclone;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import org.junit.jupiter.api.Test;
@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.hamcrest.CoreMatchers.is;
 
-@SpringBootTest(classes = ProductDemoSimpleJpaApplication.class)
+@SpringBootTest(classes = ProductDemoJpaCloneApplication.class)
 @AutoConfigureMockMvc
 @Transactional
 public class ProductControllerTest {

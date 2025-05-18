@@ -1,5 +1,5 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.productdemosimplejpa;
+package cn.edu.xmu.javaee.productdemojpa;
 
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.productdemojpa.ProductDemoJpaApplication;
