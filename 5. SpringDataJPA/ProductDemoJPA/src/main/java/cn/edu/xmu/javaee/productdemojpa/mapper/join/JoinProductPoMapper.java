@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-@Repository
 public interface JoinProductPoMapper extends JpaRepository<JoinProductPo, Long> {
     List<JoinProductPo> findByName(String name, Pageable pageable);
     List<JoinProductPo> findByShopIdAndName(Long shopId, String name, Pageable pageable);
