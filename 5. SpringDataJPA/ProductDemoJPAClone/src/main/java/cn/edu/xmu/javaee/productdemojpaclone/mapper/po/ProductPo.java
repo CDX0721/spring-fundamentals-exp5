@@ -31,8 +31,6 @@ public class ProductPo{
 
     private Long templateId;
 
-    private String skuSn;
-
     private String name;
 
     private Long originalPrice;

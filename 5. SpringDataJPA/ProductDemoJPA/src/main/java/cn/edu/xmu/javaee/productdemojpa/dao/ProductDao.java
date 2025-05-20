@@ -8,8 +8,8 @@ import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.productdemojpa.config.ApplicationConfig;
 import cn.edu.xmu.javaee.productdemojpa.dao.bo.Product;
-import cn.edu.xmu.javaee.productdemojpa.mapper.ProductPoMapper;
-import cn.edu.xmu.javaee.productdemojpa.mapper.po.ProductPo;
+import cn.edu.xmu.javaee.productdemojpa.mapper.separate.ProductPoMapper;
+import cn.edu.xmu.javaee.productdemojpa.mapper.separate.po.ProductPo;
 
 import cn.edu.xmu.javaee.productdemojpa.util.CloneFactory;
 import cn.edu.xmu.javaee.productdemojpa.util.RequestVariables;
@@ -35,8 +35,6 @@ import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 public class ProductDao implements FindProduct,InitializingBean {
 
     private final ProductPoMapper productPoMapper;
-    private final OnSaleDao onSaleDao;
-
     private final MessageSource messageSource;
     private final RequestVariables requestVariables;
     private final ApplicationConfig applicationConfig;

@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.productdemojpa.mapper.po;
+package cn.edu.xmu.javaee.productdemojpa.mapper.separate.po;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -30,8 +30,6 @@ public class ProductPo{
     private Long categoryId;
 
     private Long templateId;
-
-    private String skuSn;
 
     private String name;
 

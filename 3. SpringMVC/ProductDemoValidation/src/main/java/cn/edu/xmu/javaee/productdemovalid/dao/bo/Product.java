@@ -27,8 +27,6 @@ public class Product implements Serializable {
 
     private String unit;
 
-    private String sku;
-
     private Long productId;
 
     private Long shopId;

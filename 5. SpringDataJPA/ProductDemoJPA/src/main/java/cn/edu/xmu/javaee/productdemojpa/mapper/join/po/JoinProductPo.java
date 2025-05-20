@@ -1,6 +1,6 @@
 package cn.edu.xmu.javaee.productdemojpa.mapper.join.po;
 
-import cn.edu.xmu.javaee.productdemojpa.mapper.po.ProductPo;
+import cn.edu.xmu.javaee.productdemojpa.mapper.separate.po.ProductPo;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -43,8 +43,6 @@ public class JoinProductPo {
     @OneToMany(mappedBy = "product")
     @ToString.Exclude
     private List<JoinOnSalePo> onSaleList;
-
-    private String skuSn;
 
     private String name;
 

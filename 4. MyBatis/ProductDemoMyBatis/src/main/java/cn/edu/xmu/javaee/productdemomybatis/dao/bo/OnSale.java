@@ -25,6 +25,8 @@ public class OnSale {
 
     private Integer maxQuantity;
 
+    private String skuSn;
+
     private Long creatorId;
 
     private String creatorName;

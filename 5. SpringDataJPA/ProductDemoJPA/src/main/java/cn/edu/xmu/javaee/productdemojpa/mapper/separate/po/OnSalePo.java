@@ -1,26 +1,44 @@
-package cn.edu.xmu.javaee.productdemojpa.mapper.po;
+package cn.edu.xmu.javaee.productdemojpa.mapper.separate.po;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
 import java.time.LocalDateTime;
 
+@Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-@Entity
-@Table(name = "goods_goods", schema = "oomall_demo")
-public class GoodsPo {
+@Table(name="goods_onsale")
+@DynamicInsert
+@DynamicUpdate
+public class OnSalePo {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long shopId;
+
     private Long productId;
 
-    private Long relateProductId;
+    private Long price;
+
+    private LocalDateTime beginTime;
+
+    private LocalDateTime endTime;
+
+    private Integer quantity;
+
+    private Byte type;
 
     private Long creatorId;
 
@@ -36,5 +54,11 @@ public class GoodsPo {
 
     @LastModifiedDate
     private LocalDateTime gmtModified;
+
+    private Integer maxQuantity;
+
+    private Byte invalid;
+
+    private String skuSn;
 
 }

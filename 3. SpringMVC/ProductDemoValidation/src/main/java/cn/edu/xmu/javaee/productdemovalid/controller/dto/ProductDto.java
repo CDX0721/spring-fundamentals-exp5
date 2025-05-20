@@ -24,5 +24,4 @@ public class ProductDto {
     private Long weight;
     private String barcode;
     private String unit;
-    private String sku;
 }

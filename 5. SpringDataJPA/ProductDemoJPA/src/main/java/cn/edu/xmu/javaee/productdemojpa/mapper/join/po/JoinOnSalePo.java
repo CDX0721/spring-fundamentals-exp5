@@ -58,4 +58,6 @@ public class JoinOnSalePo {
 
     private Byte invalid;
 
+    private String skuSn;
+
 }

@@ -15,8 +15,6 @@ import lombok.NoArgsConstructor;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductVo {
-    private String skuSn;
-
     @NotNull(message = "{ProductDraftVo.name.notnull}", groups = NewGroup.class)
     private String name;
 

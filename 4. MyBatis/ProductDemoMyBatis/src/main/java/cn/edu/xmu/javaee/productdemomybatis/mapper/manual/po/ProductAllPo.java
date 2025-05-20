@@ -32,8 +32,6 @@ public class ProductAllPo {
 
     private List<OnSalePo> onSaleList;
 
-    private String skuSn;
-
     private String name;
 
     private Long originalPrice;

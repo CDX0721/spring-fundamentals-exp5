@@ -28,6 +28,8 @@ public class OnSaleVo {
 
     private Integer maxQuantity;
 
+    private String skuSn;
+
     private IdNameTypeVo creator;
 
     private IdNameTypeVo modifier;

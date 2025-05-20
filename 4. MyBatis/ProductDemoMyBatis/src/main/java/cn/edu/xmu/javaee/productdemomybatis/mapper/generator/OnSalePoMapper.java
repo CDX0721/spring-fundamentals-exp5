@@ -43,7 +43,7 @@ public interface OnSalePoMapper {
         "`creator_name`, `modifier_id`, ",
         "`modifier_name`, `gmt_create`, ",
         "`gmt_modified`, `max_quantity`, ",
-        "`invalid`)",
+        "`invalid`, `sku_sn`)",
         "values (#{shopId,jdbcType=BIGINT}, #{productId,jdbcType=BIGINT}, ",
         "#{price,jdbcType=BIGINT}, #{beginTime,jdbcType=TIMESTAMP}, ",
         "#{endTime,jdbcType=TIMESTAMP}, #{quantity,jdbcType=INTEGER}, ",
@@ -51,7 +51,7 @@ public interface OnSalePoMapper {
         "#{creatorName,jdbcType=VARCHAR}, #{modifierId,jdbcType=BIGINT}, ",
         "#{modifierName,jdbcType=VARCHAR}, #{gmtCreate,jdbcType=TIMESTAMP}, ",
         "#{gmtModified,jdbcType=TIMESTAMP}, #{maxQuantity,jdbcType=INTEGER}, ",
-        "#{invalid,jdbcType=TINYINT})"
+        "#{invalid,jdbcType=TINYINT}, #{skuSn,jdbcType=VARCHAR})"
     })
     @SelectKey(statement="SELECT LAST_INSERT_ID()", keyProperty="id", before=false, resultType=Long.class)
     int insert(OnSalePo row);
@@ -89,7 +89,8 @@ public interface OnSalePoMapper {
         @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
         @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP),
         @Result(column="max_quantity", property="maxQuantity", jdbcType=JdbcType.INTEGER),
-        @Result(column="invalid", property="invalid", jdbcType=JdbcType.TINYINT)
+        @Result(column="invalid", property="invalid", jdbcType=JdbcType.TINYINT),
+        @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR)
     })
     List<OnSalePo> selectByExample(OnSalePoExample example);
 
@@ -103,7 +104,7 @@ public interface OnSalePoMapper {
         "select",
         "`id`, `shop_id`, `product_id`, `price`, `begin_time`, `end_time`, `quantity`, ",
         "`type`, `creator_id`, `creator_name`, `modifier_id`, `modifier_name`, `gmt_create`, ",
-        "`gmt_modified`, `max_quantity`, `invalid`",
+        "`gmt_modified`, `max_quantity`, `invalid`, `sku_sn`",
         "from goods_onsale",
         "where `id` = #{id,jdbcType=BIGINT}"
     })
@@ -123,7 +124,8 @@ public interface OnSalePoMapper {
         @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
         @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP),
         @Result(column="max_quantity", property="maxQuantity", jdbcType=JdbcType.INTEGER),
-        @Result(column="invalid", property="invalid", jdbcType=JdbcType.TINYINT)
+        @Result(column="invalid", property="invalid", jdbcType=JdbcType.TINYINT),
+        @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR)
     })
     OnSalePo selectByPrimaryKey(Long id);
 
@@ -176,7 +178,8 @@ public interface OnSalePoMapper {
           "`gmt_create` = #{gmtCreate,jdbcType=TIMESTAMP},",
           "`gmt_modified` = #{gmtModified,jdbcType=TIMESTAMP},",
           "`max_quantity` = #{maxQuantity,jdbcType=INTEGER},",
-          "`invalid` = #{invalid,jdbcType=TINYINT}",
+          "`invalid` = #{invalid,jdbcType=TINYINT},",
+          "`sku_sn` = #{skuSn,jdbcType=VARCHAR}",
         "where `id` = #{id,jdbcType=BIGINT}"
     })
     int updateByPrimaryKey(OnSalePo row);

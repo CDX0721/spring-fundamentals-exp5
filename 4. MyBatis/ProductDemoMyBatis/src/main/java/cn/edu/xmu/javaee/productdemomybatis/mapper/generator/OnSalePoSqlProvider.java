@@ -79,6 +79,10 @@ public class OnSalePoSqlProvider {
             sql.VALUES("`invalid`", "#{invalid,jdbcType=TINYINT}");
         }
         
+        if (row.getSkuSn() != null) {
+            sql.VALUES("`sku_sn`", "#{skuSn,jdbcType=VARCHAR}");
+        }
+        
         return sql.toString();
     }
 
@@ -110,6 +114,7 @@ public class OnSalePoSqlProvider {
         sql.SELECT("`gmt_modified`");
         sql.SELECT("`max_quantity`");
         sql.SELECT("`invalid`");
+        sql.SELECT("`sku_sn`");
         sql.FROM("goods_onsale");
         applyWhere(sql, example, false);
         
@@ -197,6 +202,10 @@ public class OnSalePoSqlProvider {
             sql.SET("`invalid` = #{row.invalid,jdbcType=TINYINT}");
         }
         
+        if (row.getSkuSn() != null) {
+            sql.SET("`sku_sn` = #{row.skuSn,jdbcType=VARCHAR}");
+        }
+        
         applyWhere(sql, example, true);
         return sql.toString();
     }
@@ -227,6 +236,7 @@ public class OnSalePoSqlProvider {
         sql.SET("`gmt_modified` = #{row.gmtModified,jdbcType=TIMESTAMP}");
         sql.SET("`max_quantity` = #{row.maxQuantity,jdbcType=INTEGER}");
         sql.SET("`invalid` = #{row.invalid,jdbcType=TINYINT}");
+        sql.SET("`sku_sn` = #{row.skuSn,jdbcType=VARCHAR}");
         
         OnSalePoExample example = (OnSalePoExample) parameter.get("example");
         applyWhere(sql, example, true);
@@ -301,6 +311,10 @@ public class OnSalePoSqlProvider {
         
         if (row.getInvalid() != null) {
             sql.SET("`invalid` = #{invalid,jdbcType=TINYINT}");
+        }
+        
+        if (row.getSkuSn() != null) {
+            sql.SET("`sku_sn` = #{skuSn,jdbcType=VARCHAR}");
         }
         
         sql.WHERE("`id` = #{id,jdbcType=BIGINT}");

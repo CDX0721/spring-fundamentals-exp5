@@ -1174,6 +1174,76 @@ public class OnSalePoExample {
             addCriterion("`invalid` not between", value1, value2, "invalid");
             return (Criteria) this;
         }
+
+        public Criteria andSkuSnIsNull() {
+            addCriterion("`sku_sn` is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnIsNotNull() {
+            addCriterion("`sku_sn` is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnEqualTo(String value) {
+            addCriterion("`sku_sn` =", value, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnNotEqualTo(String value) {
+            addCriterion("`sku_sn` <>", value, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnGreaterThan(String value) {
+            addCriterion("`sku_sn` >", value, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnGreaterThanOrEqualTo(String value) {
+            addCriterion("`sku_sn` >=", value, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnLessThan(String value) {
+            addCriterion("`sku_sn` <", value, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnLessThanOrEqualTo(String value) {
+            addCriterion("`sku_sn` <=", value, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnLike(String value) {
+            addCriterion("`sku_sn` like", value, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnNotLike(String value) {
+            addCriterion("`sku_sn` not like", value, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnIn(List<String> values) {
+            addCriterion("`sku_sn` in", values, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnNotIn(List<String> values) {
+            addCriterion("`sku_sn` not in", values, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnBetween(String value1, String value2) {
+            addCriterion("`sku_sn` between", value1, value2, "skuSn");
+            return (Criteria) this;
+        }
+
+        public Criteria andSkuSnNotBetween(String value1, String value2) {
+            addCriterion("`sku_sn` not between", value1, value2, "skuSn");
+            return (Criteria) this;
+        }
     }
 
     /**

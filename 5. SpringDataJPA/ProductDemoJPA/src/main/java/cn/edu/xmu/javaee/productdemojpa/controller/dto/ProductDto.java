@@ -17,8 +17,6 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductDto {
 
-    private String skuSn;
-
     @NotBlank(message = "产品名称不能为空", groups = {NewGroup.class})
     private String name;
 

@@ -15,7 +15,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
 
     @Select({
             "select",
-            "`id`, `shop_id`, `category_id`, `template_id`, `sku_sn`, `name`, `original_price`, ",
+            "`id`, `shop_id`, `category_id`, `template_id`, `name`, `original_price`, ",
             "`weight`, `barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
             "`modifier_name`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
             "`shop_logistic_id`, `free_threshold`",
@@ -25,7 +25,6 @@ public interface ProductMyBatisMapper extends ProductMapper{
     @Results(id="FullProductMap", value = {
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
             @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
-            @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
             @Result(column="name", property="name", jdbcType=JdbcType.VARCHAR),
             @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.BIGINT),
             @Result(column="weight", property="weight", jdbcType=JdbcType.BIGINT),
@@ -48,7 +47,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
 
     @Select({
             "select",
-            "`id`, `shop_id`, `category_id`, `template_id`, `sku_sn`, `name`, `original_price`, ",
+            "`id`, `shop_id`, `category_id`, `template_id`, `name`, `original_price`, ",
             "`weight`, `barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
             "`modifier_name`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
             "`shop_logistic_id`, `free_threshold`",
@@ -60,7 +59,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
 
     @Select({
             "select",
-            "`id`, `shop_id`, `category_id`, `template_id`, `sku_sn`, `name`, `original_price`, ",
+            "`id`, `shop_id`, `category_id`, `template_id`, `name`, `original_price`, ",
             "`weight`, `barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
             "`modifier_name`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
             "`shop_logistic_id`, `free_threshold`",
@@ -70,7 +69,6 @@ public interface ProductMyBatisMapper extends ProductMapper{
     @Results({
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
             @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
-            @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
             @Result(column="name", property="name", jdbcType=JdbcType.VARCHAR),
             @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.BIGINT),
             @Result(column="weight", property="weight", jdbcType=JdbcType.BIGINT),
@@ -93,7 +91,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
 
     @Select({
             "select",
-            "`id`, `product_id`, `price`, `begin_time`, `end_time`, `quantity`, `max_quantity`, `creator_id`, ",
+            "`id`, `product_id`, `price`, `begin_time`, `end_time`, `quantity`, `max_quantity`,`sku_sn`, `creator_id`, ",
             "`creator_name`, `modifier_id`, `modifier_name`, `gmt_create`, `gmt_modified`",
             "from goods_onsale",
             "where `product_id` = #{productId,jdbcType=BIGINT} and `begin_time` <= NOW() and `end_time` > NOW()"
@@ -106,6 +104,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
             @Result(column="end_time", property="endTime", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="quantity", property="quantity", jdbcType=JdbcType.INTEGER),
             @Result(column="max_quantity", property="maxQuantity", jdbcType=JdbcType.INTEGER),
+            @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
             @Result(column="creator_id", property="creatorId", jdbcType=JdbcType.BIGINT),
             @Result(column="creator_name", property="creatorName", jdbcType=JdbcType.VARCHAR),
             @Result(column="modifier_id", property="modifierId", jdbcType=JdbcType.BIGINT),
@@ -117,7 +116,7 @@ public interface ProductMyBatisMapper extends ProductMapper{
 
     @Select({
             "select",
-            "A.id as id,`shop_id`, `sku_sn`, `name`, `original_price`, `weight`, ",
+            "A.id as id,`shop_id`, `name`, `original_price`, `weight`, ",
             "`barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
             "`modifier_name`, `gmt_create`, `gmt_modified`",
             "from goods_product A",
@@ -127,7 +126,6 @@ public interface ProductMyBatisMapper extends ProductMapper{
     @Results(id = "ProductMap", value = {
             @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
             @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
-            @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
             @Result(column="name", property="name", jdbcType=JdbcType.VARCHAR),
             @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.BIGINT),
             @Result(column="weight", property="weight", jdbcType=JdbcType.BIGINT),

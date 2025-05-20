@@ -1,6 +1,6 @@
-package cn.edu.xmu.javaee.productdemojpa.mapper;
+package cn.edu.xmu.javaee.productdemojpa.mapper.separate;
 
-import cn.edu.xmu.javaee.productdemojpa.mapper.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemojpa.mapper.separate.po.OnSalePo;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

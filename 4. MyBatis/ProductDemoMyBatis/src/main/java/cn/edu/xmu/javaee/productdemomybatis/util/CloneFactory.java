@@ -26,7 +26,7 @@ public class CloneFactory {
 
     public static Product copy(Product target, ProductPo source){
         target = Product.builder().id(source.getId()).name(source.getName()).barcode(source.getBarcode()).originalPrice(source.getOriginalPrice()).originPlace(source.getOriginPlace())
-                .skuSn(source.getSkuSn()).weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
+                .weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
                 .creatorId(source.getCreatorId()).creatorName(source.getCreatorName()).
                 modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         return target;
@@ -34,7 +34,7 @@ public class CloneFactory {
 
     public static Product copy(Product target, ProductAllPo source){
         target = Product.builder().id(source.getId()).name(source.getName()).barcode(source.getBarcode()).originalPrice(source.getOriginalPrice()).originPlace(source.getOriginPlace())
-                .skuSn(source.getSkuSn()).weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
+                .weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
                 .creatorId(source.getCreatorId()).creatorName(source.getCreatorName()).
                 modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         Long id = target.getId();
@@ -57,7 +57,6 @@ public class CloneFactory {
         target.setCommissionRatio(source.getCommissionRatio());
         target.setWeight(source.getWeight());
         target.setFreeThreshold(source.getFreeThreshold());
-        target.setSkuSn(source.getSkuSn());
         target.setStatus(source.getStatus());
         target.setOriginPlace(source.getOriginPlace());
         target.setCreatorId(source.getCreatorId());
@@ -70,13 +69,14 @@ public class CloneFactory {
     }
 
     public static CustomerProductVo copy(CustomerProductVo target, Product source){
-            target = CustomerProductVo.builder().id(source.getId()).skuSn(source.getSkuSn()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
+            target = CustomerProductVo.builder().id(source.getId()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
             .weight(source.getWeight()).originPlace(source.getOriginPlace()).shopId(source.getShopId()).build();
         if (Objects.nonNull(source.getOnSaleList())){
             OnSale onSale = source.getOnSaleList().get(0);
             target.setPrice(onSale.getPrice());
             target.setQuantity(onSale.getQuantity());
             target.setMaxQuantity(onSale.getMaxQuantity());
+            target.setSkuSn(onSale.getSkuSn());
         }
 
         if (Objects.nonNull(source.getOtherProduct())) {
@@ -86,7 +86,7 @@ public class CloneFactory {
     }
 
     public static ProductVo copy(ProductVo target, Product source){
-        target = ProductVo.builder().id(source.getId()).skuSn(source.getSkuSn()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
+        target = ProductVo.builder().id(source.getId()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
                 .weight(source.getWeight()).originPlace(source.getOriginPlace()).creator(IdNameTypeVo.builder().id(source.getCreatorId()).name(source.getCreatorName()).build()).modifier(IdNameTypeVo.builder().id(source.getModifierId()).name(source.getModifierName()).build())
                 .gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         if (Objects.nonNull(source.getOnSaleList())) {
@@ -99,7 +99,7 @@ public class CloneFactory {
     }
 
     public static OnSaleVo copy(OnSaleVo target, OnSale source){
-        target = OnSaleVo.builder().id(source.getId()).beginTime(source.getBeginTime()).endTime(source.getEndTime()).price(source.getPrice()).quantity(source.getQuantity()).maxQuantity(source.getMaxQuantity())
+        target = OnSaleVo.builder().id(source.getId()).beginTime(source.getBeginTime()).endTime(source.getEndTime()).price(source.getPrice()).quantity(source.getQuantity()).maxQuantity(source.getMaxQuantity()).skuSn(source.getSkuSn())
                 .creator(IdNameTypeVo.builder().id(source.getCreatorId()).name(source.getCreatorName()).build()).modifier(IdNameTypeVo.builder().id(source.getModifierId()).name(source.getModifierName()).build()).gmtModified(source.getGmtModified()).gmtCreate(source.getGmtCreate()).build();
         return target;
     }

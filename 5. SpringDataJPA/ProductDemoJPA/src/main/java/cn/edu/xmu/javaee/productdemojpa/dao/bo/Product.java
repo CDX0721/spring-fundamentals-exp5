@@ -29,8 +29,6 @@ public class Product {
 
     private List<OnSale> onSaleList;
 
-    private String skuSn;
-
     private String name;
 
     private Long originalPrice;

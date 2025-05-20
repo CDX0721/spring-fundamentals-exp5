@@ -1,6 +1,6 @@
-package cn.edu.xmu.javaee.productdemojpa.mapper;
+package cn.edu.xmu.javaee.productdemojpa.mapper.separate;
 
-import cn.edu.xmu.javaee.productdemojpa.mapper.po.GoodsPo;
+import cn.edu.xmu.javaee.productdemojpa.mapper.separate.po.GoodsPo;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
