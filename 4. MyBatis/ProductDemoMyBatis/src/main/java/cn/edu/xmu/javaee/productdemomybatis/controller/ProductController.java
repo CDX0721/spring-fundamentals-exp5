@@ -1,6 +1,7 @@
 package cn.edu.xmu.javaee.productdemomybatis.controller;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
+import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.ReturnObject;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.productdemomybatis.controller.vo.CustomerProductVo;
@@ -44,7 +45,7 @@ public class ProductController {
         try {
             product = productService.retrieveProductByID(PLATFORM, id);
             CustomerProductVo customerProductVo = CloneFactory.copy(new CustomerProductVo(), product);
-            retObj = new ReturnObject(customerProductVo);
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), customerProductVo);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -63,7 +64,7 @@ public class ProductController {
             List<Product> productList = null;
             productList = productService.retrieveProductByName(PLATFORM, name);
             List<CustomerProductVo> data = productList.stream().map(o->CloneFactory.copy(new CustomerProductVo(),o)).collect(Collectors.toList());
-            retObj = new ReturnObject(data);
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));

@@ -50,7 +50,8 @@ public class AdminProductController {
         Locale locale = request.getLocale();
         log.debug("createDraft: dto = {}, locale = {}",dto, locale);
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        String authorization = request.getHeader("Authorization");
+        UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
         this.requestVariables.setUser(user);
 
         ReturnObject retObj = null;
@@ -73,14 +74,14 @@ public class AdminProductController {
         Locale locale = request.getLocale();
         log.debug("getProductById: shopId = {}, id = {}, locale = {}",shopId, id,locale);
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try {
 
             Product product = productService.retrieveSimpleProductByID(shopId, id);
             ProductVo productVo = CloneFactory.copy(new ProductVo(), product);
-            retObj = new ReturnObject(productVo);
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), productVo);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -95,14 +96,14 @@ public class AdminProductController {
     public ReturnObject searchProductByName(@PathVariable Long shopId, @RequestParam String name,HttpServletRequest request, HttpServletResponse response) {
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try{
             List<Product> productList = null;
             productList = productService.retrieveProductByName(shopId, name);
             List<ProductVo> data = productList.stream().map(o->CloneFactory.copy(new ProductVo(), o)).collect(Collectors.toList());
-            retObj = new ReturnObject(data);
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -116,13 +117,13 @@ public class AdminProductController {
         ReturnObject retObj = null;
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         try{
             Product product = CloneFactory.copy(new Product(), productDto);;
             product.setId(id);
             productService.modifyProduct(product);
-            retObj = new ReturnObject();
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale));
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -137,11 +138,11 @@ public class AdminProductController {
         ReturnObject retObj = null;
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         try{
             productService.deleteProduct(id);
-            retObj = new ReturnObject();
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale));
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));

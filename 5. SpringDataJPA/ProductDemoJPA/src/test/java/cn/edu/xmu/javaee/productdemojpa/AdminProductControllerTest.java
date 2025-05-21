@@ -34,7 +34,7 @@ public class AdminProductControllerTest {
     public void getProduct() throws Exception {
         UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 10,1550)
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -48,7 +48,7 @@ public class AdminProductControllerTest {
         UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT,6).contentType("application/json;charset=UTF-8")
                         .param("name", "奥利奥缤纷双果味")
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -63,7 +63,7 @@ public class AdminProductControllerTest {
 
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT,2).contentType("application/json;charset=UTF-8")
                         .param("name", "奥")
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -79,7 +79,7 @@ public class AdminProductControllerTest {
         String ret = this.mockMvc.perform(MockMvcRequestBuilders.post(PRODUCT,2)
                         .content(body.getBytes("utf-8"))
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.CREATED.getErrNo())))
@@ -88,7 +88,7 @@ public class AdminProductControllerTest {
 
         CustomerProductVo retObj = JacksonUtil.parseObject(ret, "data", CustomerProductVo.class);
 
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 2, retObj.getId()).header("authorization", JacksonUtil.toJson(user)))
+        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 2, retObj.getId()).header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -104,14 +104,14 @@ public class AdminProductControllerTest {
         this.mockMvc.perform(MockMvcRequestBuilders.put(PRODUCTID,1, 1580)
                         .content(body.getBytes("utf-8"))
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())));
                 //.andDo(MockMvcResultHandlers.print());
 
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1, 1580)
-                .header("authorization", JacksonUtil.toJson(user)))
+                .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
@@ -128,7 +128,7 @@ public class AdminProductControllerTest {
         this.mockMvc.perform(MockMvcRequestBuilders.put(PRODUCTID, 2,158011)
                         .content(body.getBytes("utf-8"))
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
                 //.andDo(MockMvcResultHandlers.print());
     }
@@ -138,14 +138,14 @@ public class AdminProductControllerTest {
         UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
 
         this.mockMvc.perform(MockMvcRequestBuilders.delete(PRODUCTID, 1,1580)
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())));
         //.andDo(MockMvcResultHandlers.print());
 
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1,1580)
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());
     }
@@ -155,7 +155,7 @@ public class AdminProductControllerTest {
         UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
 
         this.mockMvc.perform(MockMvcRequestBuilders.delete(PRODUCTID, 2,1580112)
-                        .header("authorization", JacksonUtil.toJson(user)))
+                        .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());
     }

@@ -50,7 +50,7 @@ public class AdminProductController {
         Locale locale = request.getLocale();
         log.debug("createDraft: dto = {}, locale = {}",dto, locale);
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
 
         ReturnObject retObj = null;
@@ -73,7 +73,7 @@ public class AdminProductController {
         Locale locale = request.getLocale();
         log.debug("getProductById: shopId = {}, id = {}, locale = {}",shopId, id,locale);
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try {
@@ -114,7 +114,7 @@ public class AdminProductController {
         ReturnObject retObj = null;
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         try{
             Product product = CloneFactory.copy(new Product(), productDto);;
@@ -135,7 +135,7 @@ public class AdminProductController {
         ReturnObject retObj = null;
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("authorization"), UserToken.class);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
 
         try{

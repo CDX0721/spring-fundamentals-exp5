@@ -74,3 +74,5 @@ fabric.properties
 /logs/
 /5. SpringDataJPA/ProductDemoJPAClone/.idea/
 /5. SpringDataJPA/ProductDemoJPAClone/logs/
+/7. SpringAOP/ProductDemoAOP/.idea/
+/7. SpringAOP/ProductDemoAOP/logs/
