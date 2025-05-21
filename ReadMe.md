@@ -22,3 +22,18 @@ GET http://localhost:8080/products/1550
 Accept-Language: en-US
 
 ```
+
+```http request
+PUT http://localhost:8080/shops/4/products/1579
+Content-Type: application/json
+Accept-Language: en
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.4.1
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+Authorization: {"id":2,"name":"admin2","departId":0}
+
+{
+"originPlace": "漳州",
+}
+
+```
