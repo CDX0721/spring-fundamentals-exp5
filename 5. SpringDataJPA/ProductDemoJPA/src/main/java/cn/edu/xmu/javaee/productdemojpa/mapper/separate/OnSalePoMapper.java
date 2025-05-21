@@ -9,7 +9,5 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface OnSalePoMapper extends JpaRepository<OnSalePo, Long> {
-
     List<OnSalePo> findByProductIdEqualsAndBeginTimeBeforeAndEndTimeAfter(Long productId, LocalDateTime beginTime, LocalDateTime endTime, Pageable pageable);
-
 }

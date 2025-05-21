@@ -11,5 +11,4 @@ public interface ProductPoMapper extends JpaRepository<ProductPo, Long> {
     List<ProductPo> findByName(String name, Pageable pageable);
     List<ProductPo> findByShopIdAndName(Long shopId, String name, Pageable pageable);
     List<ProductPo> findByIdIn(List<Long> ids);
-
 }

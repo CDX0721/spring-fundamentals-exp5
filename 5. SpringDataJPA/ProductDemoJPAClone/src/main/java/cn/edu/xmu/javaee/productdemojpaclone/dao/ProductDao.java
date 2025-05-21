@@ -127,21 +127,11 @@ public class ProductDao{
             product.setModifierId(userToken.getId());
             product.setModifierName(userToken.getName());
             log.debug("update:  product = {}",  product);
-            Optional<ProductPo> oldPoRet = this.productPoMapper.findById(product.getId());
-            if (oldPoRet.isPresent()) {
-                ProductPo oldPo = oldPoRet.get();
-                log.debug("update: oldPo = {}", oldPo);
-                if (!PLATFORM.equals(userToken.getDepartId()) && !userToken.getDepartId().equals(oldPo.getShopId())){
-                    String[] objects = new String[]{"product", product.getId().toString(), product.getShopId().toString()};
-                    throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
-                }
-                ProductPo newPo = CloneFactory.copyNotNull(oldPo, product);
-                log.debug("update: newPo = {}", newPo);
-                this.productPoMapper.save(newPo);
-            }else{
-                String[] objects = new String[]{"product",product.getId().toString()};
-                throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
-            }
+            ProductPo oldPo = this.findPoById(userToken.getDepartId(), product.getId());
+            log.debug("update: oldPo = {}", oldPo);
+            ProductPo newPo = CloneFactory.copyNotNull(oldPo, product);
+            log.debug("update: newPo = {}", newPo);
+            this.productPoMapper.save(newPo);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
@@ -157,15 +147,7 @@ public class ProductDao{
     public void delete(Long id) throws BusinessException {
         try {
             UserToken userToken = this.requestVariables.getUser();
-            Locale locale = this.requestVariables.getLocale();
-
-            Optional<ProductPo> poRet = this.productPoMapper.findById(id);
-
-            ProductPo po = poRet.orElseThrow(()->new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {messageSource.getMessage("product", null, locale), id.toString()})));
-            if (!PLATFORM.equals(userToken.getDepartId()) && !userToken.getDepartId().equals(po.getShopId())){
-                    String[] objects = new String[]{"product", po.getId().toString(), po.getShopId().toString()};
-                    throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
-            }
+            this.findPoById(userToken.getDepartId(),id);
             this.productPoMapper.deleteById(id);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -257,11 +239,17 @@ public class ProductDao{
         return productPoList.stream().map(po -> CloneFactory.copy(new Product(), po)).collect(Collectors.toList());
     }
 
+    /**
+     * 找到po对象，判断对象是否存在以及是否属于本商铺
+     * @param shopId 商铺id
+     * @param productId 商品id
+     * @return RESOURCE_ID_OUTSCOPE, RESOURCE_ID_NOTEXIST
+     */
     private ProductPo findPoById(Long shopId, Long productId){
         Locale locale = this.requestVariables.getLocale();
         Optional<ProductPo> ret = this.productPoMapper.findById(productId);
         ProductPo productPo = ret.orElseThrow(() ->
-                 new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {messageSource.getMessage("product", null, locale), productId.toString()})));
+                new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {messageSource.getMessage("product", null, locale), productId.toString()})));
         log.debug("findPoById: shopId = {}, productPo = {}", shopId, productPo);
         if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
             String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};

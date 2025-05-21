@@ -83,7 +83,6 @@ public class ProductDao implements FindProduct,InitializingBean {
         try {
             ProductPo productPo = this.findPoById(shopId,productId);
             product = CloneFactory.copy(new Product(), productPo);
-
             log.debug("retrieveProductByID: product = {}", product);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -107,7 +106,7 @@ public class ProductDao implements FindProduct,InitializingBean {
             product.setCreatorName(userToken.getName());
             product.setGmtCreate(LocalDateTime.now());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
-            int ret = productPoMapper.insertSelective(po);
+            int ret = this.productPoMapper.insertSelective(po);
             retObj = CloneFactory.copy(new Product(), po);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -123,7 +122,6 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @return void
      */
     public void update(Product product) throws BusinessException {
-        Locale locale = requestVariables.getLocale();
         UserToken userToken = this.requestVariables.getUser();
         try {
             this.findPoById(userToken.getDepartId(), product.getId());
@@ -131,7 +129,7 @@ public class ProductDao implements FindProduct,InitializingBean {
             product.setModifierId(userToken.getId());
             product.setModifierName(userToken.getName());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
-            int ret = productPoMapper.updateByPrimaryKeySelective(po);
+            this.productPoMapper.updateByPrimaryKeySelective(po);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
@@ -145,7 +143,6 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @return
      */
     public void delete(Long id) throws BusinessException {
-        Locale locale = this.requestVariables.getLocale();
         UserToken user = this.requestVariables.getUser();
         try {
             this.findPoById(user.getDepartId(), id);
