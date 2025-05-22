@@ -1,6 +1,6 @@
 package cn.edu.xmu.javaee.productdemojpaclone.controller.vo;
 
-import cn.edu.xmu.javaee.core.copy.CopyFrom;
+import cn.edu.xmu.javaee.core.clonefactory.CopyFrom;
 import cn.edu.xmu.javaee.core.model.IdNameTypeVo;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.OnSale;
 import com.fasterxml.jackson.annotation.JsonInclude;

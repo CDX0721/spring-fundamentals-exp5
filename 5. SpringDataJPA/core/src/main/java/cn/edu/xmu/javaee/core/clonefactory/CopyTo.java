@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.core.copy;
+package cn.edu.xmu.javaee.core.clonefactory;
 
 
 import java.lang.annotation.ElementType;

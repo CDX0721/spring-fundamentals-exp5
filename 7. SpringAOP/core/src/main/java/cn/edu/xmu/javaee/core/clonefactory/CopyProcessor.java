@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.core.copy;
+package cn.edu.xmu.javaee.core.clonefactory;
 
 import com.google.auto.service.AutoService;
 import com.squareup.javapoet.JavaFile;
