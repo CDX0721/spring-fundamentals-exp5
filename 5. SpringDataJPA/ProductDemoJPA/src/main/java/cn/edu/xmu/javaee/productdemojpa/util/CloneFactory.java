@@ -90,12 +90,8 @@ public class CloneFactory {
         UserToken creator = JacksonUtil.toObj(source.getCreator(), UserToken.class);
 
         target = ProductVo.builder().id(source.getId()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
-                .weight(source.getWeight()).originPlace(source.getOriginPlace()).creator(IdNameTypeVo.builder().id(creator.getId()).name(creator.getName()).build())
+                .weight(source.getWeight()).originPlace(source.getOriginPlace()).creator(source.getCreator()).modifier(source.getModifier())
                 .gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
-        if (Objects.nonNull(source.getModifier())){
-            UserToken modifier = JacksonUtil.toObj(source.getModifier(), UserToken.class);
-            target.setModifier(IdNameTypeVo.builder().id(modifier.getId()).name(modifier.getName()).build());
-        }
 
         if (Objects.nonNull(source.getOnSaleList())) {
             target.setOnsaleList(source.getOnSaleList().stream().map(o -> CloneFactory.copy(new OnSaleVo(), o)).collect(Collectors.toList()));
@@ -107,13 +103,8 @@ public class CloneFactory {
     }
 
     public static OnSaleVo copy(OnSaleVo target, OnSale source){
-        UserToken creator = JacksonUtil.toObj(source.getCreator(), UserToken.class);
         target = OnSaleVo.builder().id(source.getId()).beginTime(source.getBeginTime()).endTime(source.getEndTime()).price(source.getPrice()).quantity(source.getQuantity()).maxQuantity(source.getMaxQuantity()).skuSn(source.getSkuSn())
-                .creator(IdNameTypeVo.builder().id(creator.getId()).name(creator.getName()).build()).gmtModified(source.getGmtModified()).gmtCreate(source.getGmtCreate()).build();
-        if (Objects.nonNull(source.getModifier())){
-            UserToken modifier = JacksonUtil.toObj(source.getModifier(), UserToken.class);
-            target.setModifier(IdNameTypeVo.builder().id(modifier.getId()).name(modifier.getName()).build());
-        }
+                .creator(source.getCreator()).modifier(source.getModifier()).gmtModified(source.getGmtModified()).gmtCreate(source.getGmtCreate()).build();
         return target;
     }
 

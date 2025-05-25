@@ -1,6 +1,5 @@
 package cn.edu.xmu.javaee.productdemojpa.service.vo;
 
-import cn.edu.xmu.javaee.core.model.IdNameTypeVo;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
@@ -27,9 +26,9 @@ public class OnSaleVo {
 
     private String skuSn;
 
-    private IdNameTypeVo creator;
+    private String creator;
 
-    private IdNameTypeVo modifier;
+    private String modifier;
 
     private LocalDateTime gmtCreate;
 

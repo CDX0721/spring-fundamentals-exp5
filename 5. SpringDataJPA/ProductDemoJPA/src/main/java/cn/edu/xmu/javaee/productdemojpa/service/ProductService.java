@@ -29,6 +29,7 @@ public class ProductService {
      * @return 商品对象
      */
     public CustomerProductVo retrieveProductByID(Long shopId, Long id) throws BusinessException {
+        assert shopId != null && id != null;
         log.debug("findProductById: shopId = {}, id = {}",shopId, id);
         Product product =  this.productDao.findById(shopId, id);
         CustomerProductVo customerProductVo = CloneFactory.copy(new CustomerProductVo(), product);
@@ -37,6 +38,7 @@ public class ProductService {
 
 
     public Product retrieveSimpleProductByID(Long shopId, Long id) throws BusinessException {
+        assert shopId != null && id != null;
         log.debug("retrieveSimpleProductByID: shopId = {}, id = {}",shopId, id);
         return this.productDao.findSimpleProductById(shopId, id);
     }
@@ -49,6 +51,7 @@ public class ProductService {
      * @return 商品对象
      */
     public List<CustomerProductVo> retrieveCustomerProductVoByName(Long shopId, String name) throws BusinessException{
+        assert shopId != null && name != null;
         List<Product> productList =  this.productDao.retrieveByName(shopId, name);
         List<CustomerProductVo> data = productList.stream().map(o->CloneFactory.copy(new CustomerProductVo(),o)).collect(Collectors.toList());
         return data;
@@ -62,6 +65,7 @@ public class ProductService {
      * @return 商品对象
      */
     public List<ProductVo> CustomerProductVo(Long shopId, String name) throws BusinessException{
+        assert shopId != null && name != null;
         List<Product> productList =  this.productDao.retrieveByName(shopId, name);
         List<ProductVo> data = productList.stream().map(o->CloneFactory.copy(new ProductVo(), o)).collect(Collectors.toList());
         return data;
@@ -73,6 +77,7 @@ public class ProductService {
      * @return 新商品
      */
     public ProductVo createProduct(Product product) throws BusinessException{
+        assert product != null;
         Product retProduct = this.productDao.insert(product);
         Product newProduct = this.productDao.findById(retProduct.getShopId(),retProduct.getId());
         ProductVo vo = CloneFactory.copy(new ProductVo(), newProduct);
@@ -85,6 +90,7 @@ public class ProductService {
      * @param product 修改商品信息
      */
     public void modifyProduct(Product product) throws BusinessException{
+        assert product != null && product.getId() != null;
         this.productDao.update(product);
     }
 
@@ -93,6 +99,7 @@ public class ProductService {
      * @return 删除是否成功
      */
     public void deleteProduct(Long id) throws BusinessException {
+        assert id != null;
         this.productDao.delete(id);
     }
 }
