@@ -47,13 +47,9 @@ public class Product {
 
     private Byte status;
 
-    private Long creatorId;
+    private String creator;
 
-    private String creatorName;
-
-    private Long modifierId;
-
-    private String modifierName;
+    private String modifier;
 
     private LocalDateTime gmtCreate;
 

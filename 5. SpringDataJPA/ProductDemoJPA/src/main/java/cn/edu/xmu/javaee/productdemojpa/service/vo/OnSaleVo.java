@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.productdemojpa.controller.vo;
+package cn.edu.xmu.javaee.productdemojpa.service.vo;
 
 import cn.edu.xmu.javaee.core.model.IdNameTypeVo;
 import com.fasterxml.jackson.annotation.JsonInclude;

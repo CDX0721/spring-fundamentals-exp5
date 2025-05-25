@@ -5,17 +5,21 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
-@Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name="goods_onsale")
 @ToString
+@Entity
+@Table(name="goods_onsale")
+@EntityListeners(AuditingEntityListener.class)
 public class JoinOnSalePo {
 
     @ManyToOne
@@ -39,20 +43,22 @@ public class JoinOnSalePo {
 
     private Byte type;
 
-    private Long creatorId;
+    @CreatedBy
+    @Column(updatable = false)
+    private String creator;
 
-    private String creatorName;
-
-    private Long modifierId;
-
-    private String modifierName;
+    @LastModifiedBy
+    @Column(insertable = false)
+    private String modifier;
 
     @CreatedDate
     @Column(insertable = false, updatable = false)
     private LocalDateTime gmtCreate;
 
     @LastModifiedDate
+    @Column(insertable = false)
     private LocalDateTime gmtModified;
+
 
     private Integer maxQuantity;
 

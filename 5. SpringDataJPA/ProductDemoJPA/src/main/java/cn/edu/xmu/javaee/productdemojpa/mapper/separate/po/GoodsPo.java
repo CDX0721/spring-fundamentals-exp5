@@ -2,8 +2,11 @@ package cn.edu.xmu.javaee.productdemojpa.mapper.separate.po;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
@@ -13,6 +16,7 @@ import java.time.LocalDateTime;
 @ToString
 @Entity
 @Table(name = "goods_goods", schema = "oomall_demo")
+@EntityListeners(AuditingEntityListener.class)
 public class GoodsPo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,19 +26,20 @@ public class GoodsPo {
 
     private Long relateProductId;
 
-    private Long creatorId;
+    @CreatedBy
+    @Column(updatable = false)
+    private String creator;
 
-    private String creatorName;
-
-    private Long modifierId;
-
-    private String modifierName;
+    @LastModifiedBy
+    @Column(insertable = false)
+    private String modifier;
 
     @CreatedDate
     @Column(insertable = false, updatable = false)
     private LocalDateTime gmtCreate;
 
     @LastModifiedDate
+    @Column(insertable = false)
     private LocalDateTime gmtModified;
 
 }

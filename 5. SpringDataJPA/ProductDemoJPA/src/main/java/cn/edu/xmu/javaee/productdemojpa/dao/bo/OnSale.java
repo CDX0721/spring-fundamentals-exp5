@@ -27,13 +27,9 @@ public class OnSale {
 
     private String skuSn;
 
-    private Long creatorId;
+    private String creator;
 
-    private String creatorName;
-
-    private Long modifierId;
-
-    private String modifierName;
+    private String modifier;
 
     private LocalDateTime gmtCreate;
 

@@ -4,8 +4,8 @@ package cn.edu.xmu.javaee.productdemojpa;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.productdemojpa.ProductDemoJpaApplication;
-import cn.edu.xmu.javaee.productdemojpa.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemojpa.service.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemojpa.service.vo.ProductVo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -86,7 +86,7 @@ public class AdminProductControllerTest {
                 //.andDo(MockMvcResultHandlers.print())
                 .andReturn().getResponse().getContentAsString();
 
-        CustomerProductVo retObj = JacksonUtil.parseObject(ret, "data", CustomerProductVo.class);
+        ProductVo retObj = JacksonUtil.parseObject(ret, "data", ProductVo.class);
 
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 2, retObj.getId()).header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())

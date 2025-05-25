@@ -3,12 +3,16 @@ package cn.edu.xmu.javaee.productdemojpa.service;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.productdemojpa.dao.ProductDao;
 import cn.edu.xmu.javaee.productdemojpa.dao.bo.Product;
+import cn.edu.xmu.javaee.productdemojpa.service.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemojpa.service.vo.ProductVo;
+import cn.edu.xmu.javaee.productdemojpa.util.CloneFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -24,10 +28,13 @@ public class ProductService {
      * @param id 商品id
      * @return 商品对象
      */
-    public Product retrieveProductByID(Long shopId, Long id) throws BusinessException {
+    public CustomerProductVo retrieveProductByID(Long shopId, Long id) throws BusinessException {
         log.debug("findProductById: shopId = {}, id = {}",shopId, id);
-        return this.productDao.findById(shopId, id);
+        Product product =  this.productDao.findById(shopId, id);
+        CustomerProductVo customerProductVo = CloneFactory.copy(new CustomerProductVo(), product);
+        return customerProductVo;
     }
+
 
     public Product retrieveSimpleProductByID(Long shopId, Long id) throws BusinessException {
         log.debug("retrieveSimpleProductByID: shopId = {}, id = {}",shopId, id);
@@ -41,8 +48,23 @@ public class ProductService {
      *
      * @return 商品对象
      */
-    public List<Product> retrieveProductByName(Long shopId, String name) throws BusinessException{
-        return this.productDao.retrieveByName(shopId, name);
+    public List<CustomerProductVo> retrieveCustomerProductVoByName(Long shopId, String name) throws BusinessException{
+        List<Product> productList =  this.productDao.retrieveByName(shopId, name);
+        List<CustomerProductVo> data = productList.stream().map(o->CloneFactory.copy(new CustomerProductVo(),o)).collect(Collectors.toList());
+        return data;
+    }
+
+    /**
+     * 用商品名称搜索商品
+     * @param shopId 商铺id
+     * @param name 商品名称
+     *
+     * @return 商品对象
+     */
+    public List<ProductVo> CustomerProductVo(Long shopId, String name) throws BusinessException{
+        List<Product> productList =  this.productDao.retrieveByName(shopId, name);
+        List<ProductVo> data = productList.stream().map(o->CloneFactory.copy(new ProductVo(), o)).collect(Collectors.toList());
+        return data;
     }
 
     /**
@@ -50,8 +72,11 @@ public class ProductService {
      * @param product 新商品信息
      * @return 新商品
      */
-    public Product createProduct(Product product) throws BusinessException{
-        return this.productDao.insert(product);
+    public ProductVo createProduct(Product product) throws BusinessException{
+        Product retProduct = this.productDao.insert(product);
+        Product newProduct = this.productDao.findById(retProduct.getShopId(),retProduct.getId());
+        ProductVo vo = CloneFactory.copy(new ProductVo(), newProduct);
+        return vo;
     }
 
 
@@ -70,5 +95,4 @@ public class ProductService {
     public void deleteProduct(Long id) throws BusinessException {
         this.productDao.delete(id);
     }
-
 }

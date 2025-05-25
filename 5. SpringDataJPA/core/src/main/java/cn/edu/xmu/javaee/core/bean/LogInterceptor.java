@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.core.config;
+package cn.edu.xmu.javaee.core.bean;
 
 import io.micrometer.common.util.StringUtils;
 import jakarta.servlet.http.HttpServletRequest;

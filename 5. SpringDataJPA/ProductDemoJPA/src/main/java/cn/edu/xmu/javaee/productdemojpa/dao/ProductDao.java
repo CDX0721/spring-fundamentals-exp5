@@ -2,6 +2,7 @@
 package cn.edu.xmu.javaee.productdemojpa.dao;
 
 
+import cn.edu.xmu.javaee.core.bean.RequestVariables;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
@@ -12,7 +13,7 @@ import cn.edu.xmu.javaee.productdemojpa.mapper.separate.ProductPoMapper;
 import cn.edu.xmu.javaee.productdemojpa.mapper.separate.po.ProductPo;
 
 import cn.edu.xmu.javaee.productdemojpa.util.CloneFactory;
-import cn.edu.xmu.javaee.productdemojpa.util.RequestVariables;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
@@ -99,11 +100,8 @@ public class ProductDao implements FindProduct,InitializingBean {
      */
     public Product insert(Product product) throws BusinessException {
 
-        UserToken userToken = this.requestVariables.getUser();
         Product retObj = null;
         try {
-            product.setCreatorId(userToken.getId());
-            product.setCreatorName(userToken.getName());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
             log.debug("insert: po = {}", po);
             ProductPo ret = this.productPoMapper.save(po);
@@ -124,8 +122,6 @@ public class ProductDao implements FindProduct,InitializingBean {
     public void update(Product product) throws BusinessException {
         UserToken userToken = this.requestVariables.getUser();
         try {
-            product.setModifierId(userToken.getId());
-            product.setModifierName(userToken.getName());
             log.debug("update:  product = {}",  product);
             ProductPo oldPo = this.findPoById(userToken.getDepartId(), product.getId());
             if (Objects.nonNull(product.getName())){
@@ -164,8 +160,7 @@ public class ProductDao implements FindProduct,InitializingBean {
     public void delete(Long id) throws BusinessException {
         try {
             UserToken userToken = this.requestVariables.getUser();
-            Locale locale = this.requestVariables.getLocale();
-            ProductPo po = this.findPoById(userToken.getDepartId(), id);
+            this.findPoById(userToken.getDepartId(), id);
             this.productPoMapper.deleteById(id);
         } catch (DataAccessException e) {
             log.error(e.getMessage());
@@ -180,7 +175,7 @@ public class ProductDao implements FindProduct,InitializingBean {
     }
 
     @Override
-    public Product findById(Long shopId, Long productId) throws BusinessException {
+    public Product findById(Long shopId,Long productId) throws BusinessException {
         return this.findProduct.findById(shopId, productId);
     }
 

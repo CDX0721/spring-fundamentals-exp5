@@ -1,5 +1,6 @@
 package cn.edu.xmu.javaee.productdemojpa.dao;
 
+import cn.edu.xmu.javaee.core.bean.RequestVariables;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
@@ -10,7 +11,6 @@ import cn.edu.xmu.javaee.productdemojpa.mapper.separate.ProductPoMapper;
 import cn.edu.xmu.javaee.productdemojpa.mapper.separate.po.GoodsPo;
 import cn.edu.xmu.javaee.productdemojpa.mapper.separate.po.ProductPo;
 import cn.edu.xmu.javaee.productdemojpa.util.CloneFactory;
-import cn.edu.xmu.javaee.productdemojpa.util.RequestVariables;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
