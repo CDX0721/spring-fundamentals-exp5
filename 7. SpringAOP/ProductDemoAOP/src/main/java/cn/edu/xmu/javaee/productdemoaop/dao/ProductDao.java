@@ -2,6 +2,7 @@
 package cn.edu.xmu.javaee.productdemoaop.dao;
 
 
+import cn.edu.xmu.javaee.core.bean.RequestVariables;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
@@ -14,7 +15,6 @@ import cn.edu.xmu.javaee.productdemoaop.mapper.ProductPoMapper;
 import cn.edu.xmu.javaee.productdemoaop.mapper.po.GoodsPo;
 import cn.edu.xmu.javaee.productdemoaop.mapper.po.ProductPo;
 
-import cn.edu.xmu.javaee.core.util.RequestVariables;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

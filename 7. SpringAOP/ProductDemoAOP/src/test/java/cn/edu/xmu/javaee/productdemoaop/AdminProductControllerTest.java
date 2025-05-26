@@ -4,7 +4,7 @@ package cn.edu.xmu.javaee.productdemoaop;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.productdemoaop.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemoaop.service.vo.CustomerProductVo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;

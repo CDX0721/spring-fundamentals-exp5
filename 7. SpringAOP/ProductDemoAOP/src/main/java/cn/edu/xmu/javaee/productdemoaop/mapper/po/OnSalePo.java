@@ -7,8 +7,11 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
+import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
@@ -20,6 +23,7 @@ import java.time.LocalDateTime;
 @Table(name="goods_onsale")
 @DynamicInsert
 @DynamicUpdate
+@EntityListeners(AuditingEntityListener.class)
 public class OnSalePo {
 
     @Id
@@ -40,24 +44,27 @@ public class OnSalePo {
 
     private Byte type;
 
-    private Long creatorId;
+    @CreatedBy
+    @Column(updatable = false)
+    private String creator;
 
-    private String creatorName;
-
-    private Long modifierId;
-
-    private String modifierName;
+    @LastModifiedBy
+    @Column(insertable = false)
+    private String modifier;
 
     @CreatedDate
     @Column(insertable = false, updatable = false)
     private LocalDateTime gmtCreate;
 
     @LastModifiedDate
+    @Column(insertable = false)
     private LocalDateTime gmtModified;
+
 
     private Integer maxQuantity;
 
     private Byte invalid;
 
     private String skuSn;
+
 }

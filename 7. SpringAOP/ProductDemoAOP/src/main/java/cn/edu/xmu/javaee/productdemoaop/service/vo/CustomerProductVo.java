@@ -1,5 +1,5 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.productdemoaop.controller.vo;
+package cn.edu.xmu.javaee.productdemoaop.service.vo;
 
 import cn.edu.xmu.javaee.core.clonefactory.CopyFrom;
 import cn.edu.xmu.javaee.productdemoaop.dao.bo.OnSale;
@@ -22,7 +22,7 @@ import java.util.List;
 @CopyFrom({Product.class, OnSale.class})
 public class CustomerProductVo {
 
-    @CopyFrom.Of({Product.class})
+    @CopyFrom.Of(Product.class)
     private Long id;
 
     private Long shopId;
@@ -47,6 +47,6 @@ public class CustomerProductVo {
 
     private Integer maxQuantity;
 
-    @CopyFrom.Exclude({Product.class})
+    @CopyFrom.Exclude(Product.class)
     private List<CustomerProductVo> otherProduct;
 }
