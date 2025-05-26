@@ -21,7 +21,7 @@ import java.util.stream.Stream;
 /**
  */
 @AutoService(Processor.class)
-@SupportedAnnotationTypes({"cn.edu.xmu.javaee.core.copy.CopyFrom","cn.edu.xmu.javaee.core.copy.CopyNotNullFrom","cn.edu.xmu.javaee.core.copy.CopyTo","cn.edu.xmu.javaee.core.copy.CopyNotNullTo"})
+@SupportedAnnotationTypes({"cn.edu.xmu.javaee.core.clonefactory.CopyFrom","cn.edu.xmu.javaee.core.clonefactory.CopyNotNullFrom","cn.edu.xmu.javaee.core.clonefactory.CopyTo","cn.edu.xmu.javaee.core.clonefactory.CopyNotNullTo"})
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 // 声明一个注解处理器，支持CopyFrom、CopyTo、CopyNotNullFrom和CopyNotNullTo注解
 public class CopyProcessor extends AbstractProcessor {
