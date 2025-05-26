@@ -77,8 +77,7 @@ public class AdminProductController {
         ReturnObject retObj = null;
         try {
 
-            Product product = productService.retrieveSimpleProductByID(shopId, id);
-            ProductVo productVo = CloneFactory.copy(new ProductVo(), product);
+            ProductVo productVo = productService.retrieveSimpleProductByID(shopId, id);
             retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), productVo);
         }
         catch (BusinessException e){
@@ -98,7 +97,7 @@ public class AdminProductController {
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try{
-            List<ProductVo> data = this.productService.CustomerProductVo(shopId, name);
+            List<ProductVo> data = this.productService.retrieveProductByName(shopId, name);
             retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
         }
         catch (BusinessException e){

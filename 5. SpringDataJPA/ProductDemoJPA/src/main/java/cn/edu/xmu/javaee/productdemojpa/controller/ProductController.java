@@ -57,7 +57,7 @@ public class ProductController {
         Locale locale = request.getLocale();
         ReturnObject retObj = null;
         try{
-            List<CustomerProductVo> data = this.productService.retrieveCustomerProductVoByName(PLATFORM, name);
+            List<CustomerProductVo> data = this.productService.retrieveCustomerProductByName(PLATFORM, name);
             retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
         }
         catch (BusinessException e){

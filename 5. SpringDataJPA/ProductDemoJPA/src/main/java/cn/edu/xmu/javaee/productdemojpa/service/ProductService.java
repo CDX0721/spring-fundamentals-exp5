@@ -37,10 +37,11 @@ public class ProductService {
     }
 
 
-    public Product retrieveSimpleProductByID(Long shopId, Long id) throws BusinessException {
+    public ProductVo retrieveSimpleProductByID(Long shopId, Long id) throws BusinessException {
         assert shopId != null && id != null;
         log.debug("retrieveSimpleProductByID: shopId = {}, id = {}",shopId, id);
-        return this.productDao.findSimpleProductById(shopId, id);
+        Product product = this.productDao.findSimpleProductById(shopId, id);
+        return CloneFactory.copy(new ProductVo(), product);
     }
 
     /**
@@ -50,7 +51,7 @@ public class ProductService {
      *
      * @return 商品对象
      */
-    public List<CustomerProductVo> retrieveCustomerProductVoByName(Long shopId, String name) throws BusinessException{
+    public List<CustomerProductVo> retrieveCustomerProductByName(Long shopId, String name) throws BusinessException{
         assert shopId != null && name != null;
         List<Product> productList =  this.productDao.retrieveByName(shopId, name);
         List<CustomerProductVo> data = productList.stream().map(o->CloneFactory.copy(new CustomerProductVo(),o)).collect(Collectors.toList());
@@ -64,7 +65,7 @@ public class ProductService {
      *
      * @return 商品对象
      */
-    public List<ProductVo> CustomerProductVo(Long shopId, String name) throws BusinessException{
+    public List<ProductVo> retrieveProductByName(Long shopId, String name) throws BusinessException{
         assert shopId != null && name != null;
         List<Product> productList =  this.productDao.retrieveByName(shopId, name);
         List<ProductVo> data = productList.stream().map(o->CloneFactory.copy(new ProductVo(), o)).collect(Collectors.toList());
