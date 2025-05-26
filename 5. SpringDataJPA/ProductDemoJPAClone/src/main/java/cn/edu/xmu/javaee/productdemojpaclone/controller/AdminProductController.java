@@ -1,7 +1,7 @@
 package cn.edu.xmu.javaee.productdemojpaclone.controller;
 
+import cn.edu.xmu.javaee.core.bean.RequestVariables;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
-import cn.edu.xmu.javaee.core.util.CloneFactory;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.ReturnObject;
 import cn.edu.xmu.javaee.core.model.UserToken;
@@ -9,11 +9,10 @@ import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.core.validation.NewGroup;
 import cn.edu.xmu.javaee.core.validation.UpdateGroup;
 import cn.edu.xmu.javaee.productdemojpaclone.controller.dto.ProductDto;
-import cn.edu.xmu.javaee.productdemojpaclone.controller.vo.CustomerProductVo;
-import cn.edu.xmu.javaee.productdemojpaclone.controller.vo.ProductVo;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.Product;
 import cn.edu.xmu.javaee.productdemojpaclone.service.ProductService;
-import cn.edu.xmu.javaee.core.util.RequestVariables;
+import cn.edu.xmu.javaee.productdemojpaclone.service.vo.ProductVo;
+import cn.edu.xmu.javaee.core.util.CloneFactory;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +24,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 import static cn.edu.xmu.javaee.core.util.Common.changeHttpStatus;
 
@@ -50,16 +48,16 @@ public class AdminProductController {
         Locale locale = request.getLocale();
         log.debug("createDraft: dto = {}, locale = {}",dto, locale);
         this.requestVariables.setLocale(locale);
-        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
+        String authorization = request.getHeader("Authorization");
+        UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
         this.requestVariables.setUser(user);
 
         ReturnObject retObj = null;
         try{
             Product product = CloneFactory.copy(new Product(), dto);
             product.setShopId(shopId);
-            Product retProduct = productService.createProduct(product);
-            CustomerProductVo vo = CloneFactory.copy(new CustomerProductVo(), retProduct);
-            retObj = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), vo);
+            ProductVo retProduct = this.productService.createProduct(product);
+            retObj = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), retProduct);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -77,10 +75,8 @@ public class AdminProductController {
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try {
-
-            Product product = this.productService.retrieveSimpleProductByID(shopId, id);
-            ProductVo productVo = CloneFactory.copy(new ProductVo(), product);
-            retObj = new ReturnObject(productVo);
+             ProductVo productVo = this.productService.retrieveSimpleProductByID(shopId, id);
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), productVo);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -92,15 +88,15 @@ public class AdminProductController {
 
 
     @GetMapping("/products")
-    public ReturnObject searchProductByName(@PathVariable Long shopId, @RequestParam String name,HttpServletRequest request, HttpServletResponse response) {
+    public ReturnObject searchProductByName(@PathVariable Long shopId, @RequestParam String name, HttpServletRequest request, HttpServletResponse response) {
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
+        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
+        this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try{
-            List<Product> productList = null;
-            productList = productService.retrieveProductByName(shopId, name);
-            List<ProductVo> data = productList.stream().map(o->CloneFactory.copy(new ProductVo(), o)).collect(Collectors.toList());
-            retObj = new ReturnObject(data);
+            List<ProductVo> data = this.productService.retrieveProductByName(shopId, name);
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -110,7 +106,7 @@ public class AdminProductController {
     }
 
     @PutMapping("/products/{id}")
-    public ReturnObject modiProduct(@PathVariable Long shopId,@PathVariable Long id, @RequestBody @Validated(UpdateGroup.class) ProductDto productDto, HttpServletRequest request, HttpServletResponse response){
+    public ReturnObject modiProduct(@PathVariable Long id, @RequestBody @Validated(UpdateGroup.class) ProductDto productDto, HttpServletRequest request, HttpServletResponse response){
         ReturnObject retObj = null;
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
@@ -119,8 +115,8 @@ public class AdminProductController {
         try{
             Product product = CloneFactory.copy(new Product(), productDto);;
             product.setId(id);
-            this.productService.modifyProduct(product);
-            retObj = new ReturnObject();
+            productService.modifyProduct(product);
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale));
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -137,10 +133,9 @@ public class AdminProductController {
         this.requestVariables.setLocale(locale);
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
-
         try{
             productService.deleteProduct(id);
-            retObj = new ReturnObject();
+            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale));
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));

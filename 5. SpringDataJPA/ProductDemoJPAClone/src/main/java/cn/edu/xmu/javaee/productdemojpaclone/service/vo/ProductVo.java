@@ -1,9 +1,9 @@
 //School of Informatics Xiamen University, GPL-3.0 license
-package cn.edu.xmu.javaee.productdemojpaclone.controller.vo;
+package cn.edu.xmu.javaee.productdemojpaclone.service.vo;
 
 import cn.edu.xmu.javaee.core.clonefactory.CopyFrom;
-import cn.edu.xmu.javaee.core.model.IdNameTypeVo;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.Product;
+import cn.edu.xmu.javaee.productdemojpaclone.service.vo.CustomerProductVo;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
@@ -20,7 +20,7 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 @ToString
-@CopyFrom({Product.class})
+@CopyFrom(Product.class)
 public class ProductVo {
 
     private Long id;
@@ -41,15 +41,15 @@ public class ProductVo {
 
     private String originPlace;
 
-    @CopyFrom.Exclude({Product.class})
+    @CopyFrom.Exclude(Product.class)
     private List<CustomerProductVo> otherProduct;
 
     @CopyFrom.Exclude(Product.class)
     private List<OnSaleVo> onsaleList;
 
-    private IdNameTypeVo creator;
+    private String creator;
 
-    private IdNameTypeVo modifier;
+    private String modifier;
 
     private LocalDateTime gmtCreate;
 

@@ -14,7 +14,7 @@ import cn.edu.xmu.javaee.productdemojpaclone.mapper.ProductPoMapper;
 import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.GoodsPo;
 import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.ProductPo;
 
-import cn.edu.xmu.javaee.core.util.RequestVariables;
+import cn.edu.xmu.javaee.core.bean.RequestVariables;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
@@ -217,7 +217,6 @@ public class ProductDao{
         log.debug("getFullProduct: product = {}",product);
         List<OnSale> latestOnSale = this.onSaleDao.getLatestOnSale(productPo.getId());
         product.setOnSaleList(latestOnSale);
-
         List<Product> otherProduct = this.retrieveOtherProduct(productPo);
         product.setOtherProduct(otherProduct);
         log.debug("getFullProduct: fullproduct = {}",product);
