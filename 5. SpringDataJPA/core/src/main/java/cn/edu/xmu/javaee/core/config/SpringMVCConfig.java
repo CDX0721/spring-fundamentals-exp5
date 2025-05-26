@@ -1,5 +1,6 @@
 package cn.edu.xmu.javaee.core.config;
 
+import cn.edu.xmu.javaee.core.bean.LogInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;

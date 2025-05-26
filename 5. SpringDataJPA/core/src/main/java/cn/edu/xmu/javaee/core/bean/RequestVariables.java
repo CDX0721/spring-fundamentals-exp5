@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.core.util;
+package cn.edu.xmu.javaee.core.bean;
 
 import cn.edu.xmu.javaee.core.model.UserToken;
 import lombok.Data;
