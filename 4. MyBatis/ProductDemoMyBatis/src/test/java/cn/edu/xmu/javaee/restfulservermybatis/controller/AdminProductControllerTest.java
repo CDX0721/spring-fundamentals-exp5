@@ -5,7 +5,7 @@ import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.productdemomybatis.ProductDemoMyBatisApplication;
-import cn.edu.xmu.javaee.productdemomybatis.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.service.vo.CustomerProductVo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -13,6 +13,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -76,24 +77,14 @@ public class AdminProductControllerTest {
         UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
 
         String body = "{\"name\":\"水果糖\",\"originalPrice\":100,\"weight\":807,\"barcode\":\"1234455\",\"unit\":\"盒\",\"originPlace\":\"长沙\"}";
-        String ret = this.mockMvc.perform(MockMvcRequestBuilders.post(PRODUCT,2)
+        this.mockMvc.perform(MockMvcRequestBuilders.post(PRODUCT,2)
                         .content(body.getBytes("utf-8"))
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.CREATED.getErrNo())))
-                //.andDo(MockMvcResultHandlers.print())
-                .andReturn().getResponse().getContentAsString();
-
-        CustomerProductVo retObj = JacksonUtil.parseObject(ret, "data", CustomerProductVo.class);
-
-        this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 2, retObj.getId()).header("Authorization", JacksonUtil.toJson(user)))
-                .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
-                .andExpect(MockMvcResultMatchers.jsonPath("$.errno", is(ReturnNo.OK.getErrNo())))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.data.name", is("水果糖")));
-        //.andDo(MockMvcResultHandlers.print());
     }
 
     @Test

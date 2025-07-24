@@ -47,20 +47,12 @@ public class OnSalePoSqlProvider {
             sql.VALUES("`type`", "#{type,jdbcType=TINYINT}");
         }
         
-        if (row.getCreatorId() != null) {
-            sql.VALUES("`creator_id`", "#{creatorId,jdbcType=BIGINT}");
+        if (row.getCreator() != null) {
+            sql.VALUES("`creator`", "#{creator,jdbcType=VARCHAR}");
         }
         
-        if (row.getCreatorName() != null) {
-            sql.VALUES("`creator_name`", "#{creatorName,jdbcType=VARCHAR}");
-        }
-        
-        if (row.getModifierId() != null) {
-            sql.VALUES("`modifier_id`", "#{modifierId,jdbcType=BIGINT}");
-        }
-        
-        if (row.getModifierName() != null) {
-            sql.VALUES("`modifier_name`", "#{modifierName,jdbcType=VARCHAR}");
+        if (row.getModifier() != null) {
+            sql.VALUES("`modifier`", "#{modifier,jdbcType=VARCHAR}");
         }
         
         if (row.getGmtCreate() != null) {
@@ -106,10 +98,8 @@ public class OnSalePoSqlProvider {
         sql.SELECT("`end_time`");
         sql.SELECT("`quantity`");
         sql.SELECT("`type`");
-        sql.SELECT("`creator_id`");
-        sql.SELECT("`creator_name`");
-        sql.SELECT("`modifier_id`");
-        sql.SELECT("`modifier_name`");
+        sql.SELECT("`creator`");
+        sql.SELECT("`modifier`");
         sql.SELECT("`gmt_create`");
         sql.SELECT("`gmt_modified`");
         sql.SELECT("`max_quantity`");
@@ -170,20 +160,12 @@ public class OnSalePoSqlProvider {
             sql.SET("`type` = #{row.type,jdbcType=TINYINT}");
         }
         
-        if (row.getCreatorId() != null) {
-            sql.SET("`creator_id` = #{row.creatorId,jdbcType=BIGINT}");
+        if (row.getCreator() != null) {
+            sql.SET("`creator` = #{row.creator,jdbcType=VARCHAR}");
         }
         
-        if (row.getCreatorName() != null) {
-            sql.SET("`creator_name` = #{row.creatorName,jdbcType=VARCHAR}");
-        }
-        
-        if (row.getModifierId() != null) {
-            sql.SET("`modifier_id` = #{row.modifierId,jdbcType=BIGINT}");
-        }
-        
-        if (row.getModifierName() != null) {
-            sql.SET("`modifier_name` = #{row.modifierName,jdbcType=VARCHAR}");
+        if (row.getModifier() != null) {
+            sql.SET("`modifier` = #{row.modifier,jdbcType=VARCHAR}");
         }
         
         if (row.getGmtCreate() != null) {
@@ -228,10 +210,8 @@ public class OnSalePoSqlProvider {
         sql.SET("`end_time` = #{row.endTime,jdbcType=TIMESTAMP}");
         sql.SET("`quantity` = #{row.quantity,jdbcType=INTEGER}");
         sql.SET("`type` = #{row.type,jdbcType=TINYINT}");
-        sql.SET("`creator_id` = #{row.creatorId,jdbcType=BIGINT}");
-        sql.SET("`creator_name` = #{row.creatorName,jdbcType=VARCHAR}");
-        sql.SET("`modifier_id` = #{row.modifierId,jdbcType=BIGINT}");
-        sql.SET("`modifier_name` = #{row.modifierName,jdbcType=VARCHAR}");
+        sql.SET("`creator` = #{row.creator,jdbcType=VARCHAR}");
+        sql.SET("`modifier` = #{row.modifier,jdbcType=VARCHAR}");
         sql.SET("`gmt_create` = #{row.gmtCreate,jdbcType=TIMESTAMP}");
         sql.SET("`gmt_modified` = #{row.gmtModified,jdbcType=TIMESTAMP}");
         sql.SET("`max_quantity` = #{row.maxQuantity,jdbcType=INTEGER}");
@@ -281,20 +261,12 @@ public class OnSalePoSqlProvider {
             sql.SET("`type` = #{type,jdbcType=TINYINT}");
         }
         
-        if (row.getCreatorId() != null) {
-            sql.SET("`creator_id` = #{creatorId,jdbcType=BIGINT}");
+        if (row.getCreator() != null) {
+            sql.SET("`creator` = #{creator,jdbcType=VARCHAR}");
         }
         
-        if (row.getCreatorName() != null) {
-            sql.SET("`creator_name` = #{creatorName,jdbcType=VARCHAR}");
-        }
-        
-        if (row.getModifierId() != null) {
-            sql.SET("`modifier_id` = #{modifierId,jdbcType=BIGINT}");
-        }
-        
-        if (row.getModifierName() != null) {
-            sql.SET("`modifier_name` = #{modifierName,jdbcType=VARCHAR}");
+        if (row.getModifier() != null) {
+            sql.SET("`modifier` = #{modifier,jdbcType=VARCHAR}");
         }
         
         if (row.getGmtCreate() != null) {

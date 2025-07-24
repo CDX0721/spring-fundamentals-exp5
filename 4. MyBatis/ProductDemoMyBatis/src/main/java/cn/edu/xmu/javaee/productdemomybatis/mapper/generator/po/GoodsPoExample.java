@@ -375,133 +375,73 @@ public class GoodsPoExample {
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdIsNull() {
-            addCriterion("`creator_id` is null");
+        public Criteria andCreatorIsNull() {
+            addCriterion("`creator` is null");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdIsNotNull() {
-            addCriterion("`creator_id` is not null");
+        public Criteria andCreatorIsNotNull() {
+            addCriterion("`creator` is not null");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdEqualTo(Long value) {
-            addCriterion("`creator_id` =", value, "creatorId");
+        public Criteria andCreatorEqualTo(String value) {
+            addCriterion("`creator` =", value, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdNotEqualTo(Long value) {
-            addCriterion("`creator_id` <>", value, "creatorId");
+        public Criteria andCreatorNotEqualTo(String value) {
+            addCriterion("`creator` <>", value, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdGreaterThan(Long value) {
-            addCriterion("`creator_id` >", value, "creatorId");
+        public Criteria andCreatorGreaterThan(String value) {
+            addCriterion("`creator` >", value, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdGreaterThanOrEqualTo(Long value) {
-            addCriterion("`creator_id` >=", value, "creatorId");
+        public Criteria andCreatorGreaterThanOrEqualTo(String value) {
+            addCriterion("`creator` >=", value, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdLessThan(Long value) {
-            addCriterion("`creator_id` <", value, "creatorId");
+        public Criteria andCreatorLessThan(String value) {
+            addCriterion("`creator` <", value, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdLessThanOrEqualTo(Long value) {
-            addCriterion("`creator_id` <=", value, "creatorId");
+        public Criteria andCreatorLessThanOrEqualTo(String value) {
+            addCriterion("`creator` <=", value, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdIn(List<Long> values) {
-            addCriterion("`creator_id` in", values, "creatorId");
+        public Criteria andCreatorLike(String value) {
+            addCriterion("`creator` like", value, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdNotIn(List<Long> values) {
-            addCriterion("`creator_id` not in", values, "creatorId");
+        public Criteria andCreatorNotLike(String value) {
+            addCriterion("`creator` not like", value, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdBetween(Long value1, Long value2) {
-            addCriterion("`creator_id` between", value1, value2, "creatorId");
+        public Criteria andCreatorIn(List<String> values) {
+            addCriterion("`creator` in", values, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorIdNotBetween(Long value1, Long value2) {
-            addCriterion("`creator_id` not between", value1, value2, "creatorId");
+        public Criteria andCreatorNotIn(List<String> values) {
+            addCriterion("`creator` not in", values, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorNameIsNull() {
-            addCriterion("`creator_name` is null");
+        public Criteria andCreatorBetween(String value1, String value2) {
+            addCriterion("`creator` between", value1, value2, "creator");
             return (Criteria) this;
         }
 
-        public Criteria andCreatorNameIsNotNull() {
-            addCriterion("`creator_name` is not null");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameEqualTo(String value) {
-            addCriterion("`creator_name` =", value, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameNotEqualTo(String value) {
-            addCriterion("`creator_name` <>", value, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameGreaterThan(String value) {
-            addCriterion("`creator_name` >", value, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameGreaterThanOrEqualTo(String value) {
-            addCriterion("`creator_name` >=", value, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameLessThan(String value) {
-            addCriterion("`creator_name` <", value, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameLessThanOrEqualTo(String value) {
-            addCriterion("`creator_name` <=", value, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameLike(String value) {
-            addCriterion("`creator_name` like", value, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameNotLike(String value) {
-            addCriterion("`creator_name` not like", value, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameIn(List<String> values) {
-            addCriterion("`creator_name` in", values, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameNotIn(List<String> values) {
-            addCriterion("`creator_name` not in", values, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameBetween(String value1, String value2) {
-            addCriterion("`creator_name` between", value1, value2, "creatorName");
-            return (Criteria) this;
-        }
-
-        public Criteria andCreatorNameNotBetween(String value1, String value2) {
-            addCriterion("`creator_name` not between", value1, value2, "creatorName");
+        public Criteria andCreatorNotBetween(String value1, String value2) {
+            addCriterion("`creator` not between", value1, value2, "creator");
             return (Criteria) this;
         }
 
@@ -565,133 +505,73 @@ public class GoodsPoExample {
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdIsNull() {
-            addCriterion("`modifier_id` is null");
+        public Criteria andModifierIsNull() {
+            addCriterion("`modifier` is null");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdIsNotNull() {
-            addCriterion("`modifier_id` is not null");
+        public Criteria andModifierIsNotNull() {
+            addCriterion("`modifier` is not null");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdEqualTo(Long value) {
-            addCriterion("`modifier_id` =", value, "modifierId");
+        public Criteria andModifierEqualTo(String value) {
+            addCriterion("`modifier` =", value, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdNotEqualTo(Long value) {
-            addCriterion("`modifier_id` <>", value, "modifierId");
+        public Criteria andModifierNotEqualTo(String value) {
+            addCriterion("`modifier` <>", value, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdGreaterThan(Long value) {
-            addCriterion("`modifier_id` >", value, "modifierId");
+        public Criteria andModifierGreaterThan(String value) {
+            addCriterion("`modifier` >", value, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdGreaterThanOrEqualTo(Long value) {
-            addCriterion("`modifier_id` >=", value, "modifierId");
+        public Criteria andModifierGreaterThanOrEqualTo(String value) {
+            addCriterion("`modifier` >=", value, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdLessThan(Long value) {
-            addCriterion("`modifier_id` <", value, "modifierId");
+        public Criteria andModifierLessThan(String value) {
+            addCriterion("`modifier` <", value, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdLessThanOrEqualTo(Long value) {
-            addCriterion("`modifier_id` <=", value, "modifierId");
+        public Criteria andModifierLessThanOrEqualTo(String value) {
+            addCriterion("`modifier` <=", value, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdIn(List<Long> values) {
-            addCriterion("`modifier_id` in", values, "modifierId");
+        public Criteria andModifierLike(String value) {
+            addCriterion("`modifier` like", value, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdNotIn(List<Long> values) {
-            addCriterion("`modifier_id` not in", values, "modifierId");
+        public Criteria andModifierNotLike(String value) {
+            addCriterion("`modifier` not like", value, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdBetween(Long value1, Long value2) {
-            addCriterion("`modifier_id` between", value1, value2, "modifierId");
+        public Criteria andModifierIn(List<String> values) {
+            addCriterion("`modifier` in", values, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierIdNotBetween(Long value1, Long value2) {
-            addCriterion("`modifier_id` not between", value1, value2, "modifierId");
+        public Criteria andModifierNotIn(List<String> values) {
+            addCriterion("`modifier` not in", values, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierNameIsNull() {
-            addCriterion("`modifier_name` is null");
+        public Criteria andModifierBetween(String value1, String value2) {
+            addCriterion("`modifier` between", value1, value2, "modifier");
             return (Criteria) this;
         }
 
-        public Criteria andModifierNameIsNotNull() {
-            addCriterion("`modifier_name` is not null");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameEqualTo(String value) {
-            addCriterion("`modifier_name` =", value, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameNotEqualTo(String value) {
-            addCriterion("`modifier_name` <>", value, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameGreaterThan(String value) {
-            addCriterion("`modifier_name` >", value, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameGreaterThanOrEqualTo(String value) {
-            addCriterion("`modifier_name` >=", value, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameLessThan(String value) {
-            addCriterion("`modifier_name` <", value, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameLessThanOrEqualTo(String value) {
-            addCriterion("`modifier_name` <=", value, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameLike(String value) {
-            addCriterion("`modifier_name` like", value, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameNotLike(String value) {
-            addCriterion("`modifier_name` not like", value, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameIn(List<String> values) {
-            addCriterion("`modifier_name` in", values, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameNotIn(List<String> values) {
-            addCriterion("`modifier_name` not in", values, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameBetween(String value1, String value2) {
-            addCriterion("`modifier_name` between", value1, value2, "modifierName");
-            return (Criteria) this;
-        }
-
-        public Criteria andModifierNameNotBetween(String value1, String value2) {
-            addCriterion("`modifier_name` not between", value1, value2, "modifierName");
+        public Criteria andModifierNotBetween(String value1, String value2) {
+            addCriterion("`modifier` not between", value1, value2, "modifier");
             return (Criteria) this;
         }
 

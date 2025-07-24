@@ -102,8 +102,7 @@ public class ProductDao implements FindProduct,InitializingBean {
         UserToken userToken = this.requestVariables.getUser();
         Product retObj = null;
         try {
-            product.setCreatorId(userToken.getId());
-            product.setCreatorName(userToken.getName());
+            product.setCreator(userToken.getName());
             product.setGmtCreate(LocalDateTime.now());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
             int ret = this.productPoMapper.insertSelective(po);
@@ -126,8 +125,7 @@ public class ProductDao implements FindProduct,InitializingBean {
         try {
             this.findPoById(userToken.getDepartId(), product.getId());
             product.setGmtModified(LocalDateTime.now());
-            product.setModifierId(userToken.getId());
-            product.setModifierName(userToken.getName());
+            product.setModifier(userToken.getName());
             ProductPo po = CloneFactory.copy(new ProductPo(), product);
             this.productPoMapper.updateByPrimaryKeySelective(po);
         } catch (DataAccessException e) {

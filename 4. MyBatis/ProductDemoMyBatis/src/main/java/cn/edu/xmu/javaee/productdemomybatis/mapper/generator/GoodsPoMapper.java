@@ -37,13 +37,11 @@ public interface GoodsPoMapper {
      */
     @Insert({
         "insert into goods_goods (`product_id`, `relate_product_id`, ",
-        "`creator_id`, `creator_name`, ",
-        "`gmt_create`, `modifier_id`, ",
-        "`modifier_name`, `gmt_modified`)",
+        "`creator`, `gmt_create`, ",
+        "`modifier`, `gmt_modified`)",
         "values (#{productId,jdbcType=BIGINT}, #{relateProductId,jdbcType=BIGINT}, ",
-        "#{creatorId,jdbcType=BIGINT}, #{creatorName,jdbcType=VARCHAR}, ",
-        "#{gmtCreate,jdbcType=TIMESTAMP}, #{modifierId,jdbcType=BIGINT}, ",
-        "#{modifierName,jdbcType=VARCHAR}, #{gmtModified,jdbcType=TIMESTAMP})"
+        "#{creator,jdbcType=VARCHAR}, #{gmtCreate,jdbcType=TIMESTAMP}, ",
+        "#{modifier,jdbcType=VARCHAR}, #{gmtModified,jdbcType=TIMESTAMP})"
     })
     @SelectKey(statement="SELECT LAST_INSERT_ID()", keyProperty="id", before=false, resultType=Long.class)
     int insert(GoodsPo row);
@@ -69,11 +67,9 @@ public interface GoodsPoMapper {
         @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
         @Result(column="product_id", property="productId", jdbcType=JdbcType.BIGINT),
         @Result(column="relate_product_id", property="relateProductId", jdbcType=JdbcType.BIGINT),
-        @Result(column="creator_id", property="creatorId", jdbcType=JdbcType.BIGINT),
-        @Result(column="creator_name", property="creatorName", jdbcType=JdbcType.VARCHAR),
+        @Result(column="creator", property="creator", jdbcType=JdbcType.VARCHAR),
         @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
-        @Result(column="modifier_id", property="modifierId", jdbcType=JdbcType.BIGINT),
-        @Result(column="modifier_name", property="modifierName", jdbcType=JdbcType.VARCHAR),
+        @Result(column="modifier", property="modifier", jdbcType=JdbcType.VARCHAR),
         @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP)
     })
     List<GoodsPo> selectByExample(GoodsPoExample example);
@@ -86,8 +82,8 @@ public interface GoodsPoMapper {
      */
     @Select({
         "select",
-        "`id`, `product_id`, `relate_product_id`, `creator_id`, `creator_name`, `gmt_create`, ",
-        "`modifier_id`, `modifier_name`, `gmt_modified`",
+        "`id`, `product_id`, `relate_product_id`, `creator`, `gmt_create`, `modifier`, ",
+        "`gmt_modified`",
         "from goods_goods",
         "where `id` = #{id,jdbcType=BIGINT}"
     })
@@ -95,11 +91,9 @@ public interface GoodsPoMapper {
         @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
         @Result(column="product_id", property="productId", jdbcType=JdbcType.BIGINT),
         @Result(column="relate_product_id", property="relateProductId", jdbcType=JdbcType.BIGINT),
-        @Result(column="creator_id", property="creatorId", jdbcType=JdbcType.BIGINT),
-        @Result(column="creator_name", property="creatorName", jdbcType=JdbcType.VARCHAR),
+        @Result(column="creator", property="creator", jdbcType=JdbcType.VARCHAR),
         @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
-        @Result(column="modifier_id", property="modifierId", jdbcType=JdbcType.BIGINT),
-        @Result(column="modifier_name", property="modifierName", jdbcType=JdbcType.VARCHAR),
+        @Result(column="modifier", property="modifier", jdbcType=JdbcType.VARCHAR),
         @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP)
     })
     GoodsPo selectByPrimaryKey(Long id);
@@ -141,11 +135,9 @@ public interface GoodsPoMapper {
         "update goods_goods",
         "set `product_id` = #{productId,jdbcType=BIGINT},",
           "`relate_product_id` = #{relateProductId,jdbcType=BIGINT},",
-          "`creator_id` = #{creatorId,jdbcType=BIGINT},",
-          "`creator_name` = #{creatorName,jdbcType=VARCHAR},",
+          "`creator` = #{creator,jdbcType=VARCHAR},",
           "`gmt_create` = #{gmtCreate,jdbcType=TIMESTAMP},",
-          "`modifier_id` = #{modifierId,jdbcType=BIGINT},",
-          "`modifier_name` = #{modifierName,jdbcType=VARCHAR},",
+          "`modifier` = #{modifier,jdbcType=VARCHAR},",
           "`gmt_modified` = #{gmtModified,jdbcType=TIMESTAMP}",
         "where `id` = #{id,jdbcType=BIGINT}"
     })

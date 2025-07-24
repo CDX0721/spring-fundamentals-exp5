@@ -7,8 +7,8 @@ import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.core.validation.NewGroup;
 import cn.edu.xmu.javaee.core.validation.UpdateGroup;
-import cn.edu.xmu.javaee.productdemomybatis.controller.vo.ProductVo;
-import cn.edu.xmu.javaee.productdemomybatis.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.service.vo.ProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.service.vo.CustomerProductVo;
 import cn.edu.xmu.javaee.productdemomybatis.controller.dto.ProductDto;
 import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
 import cn.edu.xmu.javaee.productdemomybatis.service.ProductService;
@@ -58,9 +58,8 @@ public class AdminProductController {
         try{
             Product product = CloneFactory.copy(new Product(), dto);
             product.setShopId(shopId);
-            Product retProduct = productService.createProduct(product);
-            CustomerProductVo vo = CloneFactory.copy(new CustomerProductVo(), retProduct);
-            retObj = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), vo);
+            ProductVo retProduct = this.productService.createProduct(product);
+            retObj = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), retProduct);
         }
         catch (BusinessException e){
             retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
@@ -93,16 +92,14 @@ public class AdminProductController {
 
 
     @GetMapping("/products")
-    public ReturnObject searchProductByName(@PathVariable Long shopId, @RequestParam String name,HttpServletRequest request, HttpServletResponse response) {
+    public ReturnObject searchProductByName(@PathVariable Long shopId, @RequestParam String name, HttpServletRequest request, HttpServletResponse response) {
         Locale locale = request.getLocale();
         this.requestVariables.setLocale(locale);
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try{
-            List<Product> productList = null;
-            productList = productService.retrieveProductByName(shopId, name);
-            List<ProductVo> data = productList.stream().map(o->CloneFactory.copy(new ProductVo(), o)).collect(Collectors.toList());
+            List<ProductVo> data = this.productService.CustomerProductVo(shopId, name);
             retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
         }
         catch (BusinessException e){

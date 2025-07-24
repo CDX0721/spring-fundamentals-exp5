@@ -8,7 +8,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -44,13 +43,9 @@ public class ProductAllPo {
 
     private String originPlace;
 
-    private Long creatorId;
+    private String creator;
 
-    private String creatorName;
-
-    private Long modifierId;
-
-    private String modifierName;
+    private String modifier;
 
     private LocalDateTime gmtCreate;
 

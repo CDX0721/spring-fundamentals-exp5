@@ -1,14 +1,14 @@
 package cn.edu.xmu.javaee.productdemomybatis.util;
 
 import cn.edu.xmu.javaee.core.model.IdNameTypeVo;
-import cn.edu.xmu.javaee.productdemomybatis.controller.vo.ProductVo;
-import cn.edu.xmu.javaee.productdemomybatis.controller.vo.OnSaleVo;
-import cn.edu.xmu.javaee.productdemomybatis.controller.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPo;
+import cn.edu.xmu.javaee.productdemomybatis.service.vo.ProductVo;
+import cn.edu.xmu.javaee.productdemomybatis.service.vo.OnSaleVo;
+import cn.edu.xmu.javaee.productdemomybatis.service.vo.CustomerProductVo;
 import cn.edu.xmu.javaee.productdemomybatis.controller.dto.ProductDto;
 import cn.edu.xmu.javaee.productdemomybatis.dao.bo.OnSale;
 import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
-import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.OnSalePo;
-import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPo;
 import cn.edu.xmu.javaee.productdemomybatis.mapper.manual.po.ProductAllPo;
 
 import java.util.Objects;
@@ -18,8 +18,7 @@ public class CloneFactory {
 
     public static OnSale copy(OnSale target, OnSalePo source) {
         target = OnSale.builder().id(source.getId()).beginTime(source.getBeginTime()).endTime(source.getEndTime()).price(source.getPrice()).quantity(source.getQuantity())
-                .maxQuantity(source.getMaxQuantity()).creatorId(source.getCreatorId()).creatorName(source.getCreatorName()).
-                modifierId(source.getModifierId()).modifierName(source.getModifierName())
+                .maxQuantity(source.getMaxQuantity()).creator(source.getCreator()).modifier(source.getModifier())
                 .gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).build();
         return target;
     }
@@ -27,16 +26,14 @@ public class CloneFactory {
     public static Product copy(Product target, ProductPo source){
         target = Product.builder().id(source.getId()).name(source.getName()).barcode(source.getBarcode()).originalPrice(source.getOriginalPrice()).originPlace(source.getOriginPlace())
                 .weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
-                .creatorId(source.getCreatorId()).creatorName(source.getCreatorName()).
-                modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
+                .creator(source.getCreator()).modifier(source.getModifier()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         return target;
     }
 
     public static Product copy(Product target, ProductAllPo source){
         target = Product.builder().id(source.getId()).name(source.getName()).barcode(source.getBarcode()).originalPrice(source.getOriginalPrice()).originPlace(source.getOriginPlace())
                 .weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
-                .creatorId(source.getCreatorId()).creatorName(source.getCreatorName()).
-                modifierId(source.getModifierId()).modifierName(source.getModifierName()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
+                .creator(source.getCreator()).modifier(source.getModifier()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         Long id = target.getId();
         if (Objects.nonNull(source.getOnSaleList())) {
             target.setOnSaleList(source.getOnSaleList().stream().map(o -> CloneFactory.copy(new OnSale(), o)).collect(Collectors.toList()));
@@ -59,10 +56,8 @@ public class CloneFactory {
         target.setFreeThreshold(source.getFreeThreshold());
         target.setStatus(source.getStatus());
         target.setOriginPlace(source.getOriginPlace());
-        target.setCreatorId(source.getCreatorId());
-        target.setCreatorName(source.getCreatorName());
-        target.setModifierId(source.getModifierId());
-        target.setModifierName(source.getModifierName());
+        target.setCreator(source.getCreator());
+        target.setModifier(source.getModifier());
         target.setGmtModified(source.getGmtModified());
         target.setGmtCreate(source.getGmtCreate());
         return  target;
@@ -87,7 +82,7 @@ public class CloneFactory {
 
     public static ProductVo copy(ProductVo target, Product source){
         target = ProductVo.builder().id(source.getId()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
-                .weight(source.getWeight()).originPlace(source.getOriginPlace()).creator(IdNameTypeVo.builder().id(source.getCreatorId()).name(source.getCreatorName()).build()).modifier(IdNameTypeVo.builder().id(source.getModifierId()).name(source.getModifierName()).build())
+                .weight(source.getWeight()).originPlace(source.getOriginPlace()).creator(source.getCreator()).modifier(source.getModifier())
                 .gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
         if (Objects.nonNull(source.getOnSaleList())) {
             target.setOnsaleList(source.getOnSaleList().stream().map(o -> CloneFactory.copy(new OnSaleVo(), o)).collect(Collectors.toList()));
@@ -100,7 +95,7 @@ public class CloneFactory {
 
     public static OnSaleVo copy(OnSaleVo target, OnSale source){
         target = OnSaleVo.builder().id(source.getId()).beginTime(source.getBeginTime()).endTime(source.getEndTime()).price(source.getPrice()).quantity(source.getQuantity()).maxQuantity(source.getMaxQuantity()).skuSn(source.getSkuSn())
-                .creator(IdNameTypeVo.builder().id(source.getCreatorId()).name(source.getCreatorName()).build()).modifier(IdNameTypeVo.builder().id(source.getModifierId()).name(source.getModifierName()).build()).gmtModified(source.getGmtModified()).gmtCreate(source.getGmtCreate()).build();
+                .creator(source.getCreator()).modifier(source.getModifier()).gmtModified(source.getGmtModified()).gmtCreate(source.getGmtCreate()).build();
         return target;
     }
 
