@@ -13,12 +13,4 @@ public class HomeController {
     public String home() {
         return "redirect:/products";
     }
-
-    /**
-     * 显示首页
-     */
-    @GetMapping("/home")
-    public String index() {
-        return "index";
-    }
 }
