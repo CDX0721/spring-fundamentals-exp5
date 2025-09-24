@@ -1,6 +1,8 @@
 package cn.edu.xmu.javaee.chapter2.beanlifecycle.bean;
 
 import java.util.Locale;
+
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSource;
@@ -10,8 +12,8 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Scope(value = "singleton")
+@Slf4j
 public class AliPayAdaptor implements PayAdaptor {
-    private final Logger log = LoggerFactory.getLogger(AliPayAdaptor.class);
 
     private final MessageSource messageSource;
 

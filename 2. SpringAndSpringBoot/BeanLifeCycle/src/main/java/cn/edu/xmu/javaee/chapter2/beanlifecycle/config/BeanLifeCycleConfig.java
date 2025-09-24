@@ -13,7 +13,7 @@ public class BeanLifeCycleConfig {
 
     @Bean(initMethod = "myPostConstruct", destroyMethod = "myPreDestory")
     public PaymentService paymentService(PayAdaptor aliPayAdaptor, ApplicationConfig config, MessageSource messageSource) {
-        return new PaymentService(aliPayAdaptor,config, messageSource);
+        return new PaymentService(messageSource, aliPayAdaptor, config);
     }
 
     //@Bean

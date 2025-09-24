@@ -16,3 +16,7 @@ spring:
 
 beanlifecycle:
   locale: cn
+
+logging:
+  level:
+    cn.edu.xmu.javaee.chapter2.beanlifecycle: debug
