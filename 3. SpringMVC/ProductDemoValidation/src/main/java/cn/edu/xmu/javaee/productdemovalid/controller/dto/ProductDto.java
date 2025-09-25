@@ -1,27 +1,31 @@
 package cn.edu.xmu.javaee.productdemovalid.controller.dto;
 
-
-
-
+import cn.edu.xmu.javaee.core.validation.NewGroup;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
+ * 商品草稿
+ *
  */
-@JsonInclude(JsonInclude.Include.NON_NULL)
 @NoArgsConstructor
-@AllArgsConstructor
 @Data
-@Builder
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductDto {
-    Long id;
-    String name;
-    Long originalPrice;
-    String originPlace;
+    @NotNull(message = "{ProductDraftVo.name.notnull}", groups = NewGroup.class)
+    private String name;
+
+    @Min(value = 0, message = "{ProductDraftVo.originalPrice.min}", groups = NewGroup.class)
+    private Long originalPrice;
+
     private Long weight;
+
     private String barcode;
+
     private String unit;
+
+    private String originPlace;
 }
