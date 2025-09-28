@@ -189,7 +189,12 @@
         <repository>
             <id>alimaven</id>
             <name>aliyun maven</name>
-            <url>http://maven.aliyun.com/nexus/content/groups/public/</url>
+            <url>https://maven.aliyun.com/repository/central</url>
+        </repository>
+
+        <repository>
+            <id>aliyunpublic</id>
+            <url>https://maven.aliyun.com/repository/public</url>
         </repository>
     </repositories>
 
