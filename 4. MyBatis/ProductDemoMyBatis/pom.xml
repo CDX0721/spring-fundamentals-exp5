@@ -181,9 +181,24 @@
     <!--    maven的仓库-->
     <repositories>
         <repository>
+            <id>kunpengmaven</id>
+            <name>kunpeng maven</name>
+            <url>https://mirrors.huaweicloud.com/kunpeng/maven/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+        <!-- 其他 repository，配置其他Maven中央仓库，以华为云 Maven为例 -->
+        <repository>
             <id>huaweicloud</id>
-            <name>huawei maven mirror</name>
+            <name>huaweicloud maven</name>
             <url>https://mirrors.huaweicloud.com/repository/maven/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
         </repository>
 
         <repository>
@@ -196,6 +211,17 @@
             <id>aliyunpublic</id>
             <url>https://maven.aliyun.com/repository/public</url>
         </repository>
+
+        <repository>
+            <id>spring</id>
+            <url>https://maven.aliyun.com/repository/spring</url>
+        </repository>
+
+        <repository>
+            <id>spring-plugin</id>
+            <url>https://maven.aliyun.com/repository/spring-plugin</url>
+        </repository>
+
     </repositories>
 
 </project>
