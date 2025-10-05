@@ -19,12 +19,24 @@ public class ProductDao {
 
     private final MessageSource messageSource;
 
+    /**
+     * 插入产品信息
+     * @param draft 产品信息
+     * @return
+     */
     public Product insert(Product draft){
         log.debug("insert: product =  {}", draft);
         draft.setId(1L);
         return draft;
     }
 
+    /**
+     * 按照id找到产品信息
+     * @param shopId 商铺id
+     * @param id 产品id
+     * @return
+     * @throws BusinessException
+     */
     public Product findById(Long shopId, Long id) throws BusinessException{
         Locale locale = LocaleContextHolder.getLocale();
         if (1L != id) {
@@ -41,10 +53,18 @@ public class ProductDao {
         }
     }
 
+    /**
+     * 删除产品信息
+     * @param id
+     */
     public void deleteById(Long id){
         return;
     }
 
+    /**
+     * 修改产品信息
+     * @param draft
+     */
     public void updateById(Product draft){
         return;
     }

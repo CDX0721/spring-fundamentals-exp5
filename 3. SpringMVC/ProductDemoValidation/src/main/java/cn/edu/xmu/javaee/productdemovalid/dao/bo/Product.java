@@ -30,4 +30,6 @@ public class Product implements Serializable {
     private Long productId;
 
     private Long shopId;
+
+    private Long categoryId;
 }
