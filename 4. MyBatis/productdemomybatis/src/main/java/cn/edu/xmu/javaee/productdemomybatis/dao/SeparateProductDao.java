@@ -33,8 +33,6 @@ import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 @Repository("separate")
 public class SeparateProductDao implements FindProduct{
 
-    private final RequestVariables requestVariables;
-    private final MessageSource messageSource;
     private final ProductPoMapper productPoMapper;
     private final OnSaleDao onSaleDao;
     private final GoodsPoMapper goodsPoMapper;
@@ -85,14 +83,13 @@ public class SeparateProductDao implements FindProduct{
     }
 
     private ProductPo findPoById(Long shopId, Long productId){
-        Locale locale = this.requestVariables.getLocale();
         ProductPo productPo = this.productPoMapper.selectByPrimaryKey(productId);
         if (Objects.isNull(productPo)) {
-            String[] objects = new String[] {this.messageSource.getMessage("product", null, locale), productId.toString()};
+            String[] objects = new String[] {"${product}", productId.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
         }
         if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
-            String[] objects = new String[] {this.messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
+            String[] objects = new String[] {"${product}", productId.toString(), shopId.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
         }
         return productPo;

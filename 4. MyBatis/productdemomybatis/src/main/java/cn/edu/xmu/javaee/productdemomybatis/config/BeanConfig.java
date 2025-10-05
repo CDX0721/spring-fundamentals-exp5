@@ -12,12 +12,12 @@ import org.springframework.context.annotation.Configuration;
 public class BeanConfig {
 
     @Bean
-    MybatisProductDao mybatis(MessageSource messageSource, RequestVariables requestVariables, ProductMyBatisMapper productMapper){
-        return new MybatisProductDao(messageSource, requestVariables, productMapper);
+    MybatisProductDao mybatis(ProductMyBatisMapper productMapper){
+        return new MybatisProductDao(productMapper);
     }
 
     @Bean
-    MybatisProductDao sql(MessageSource messageSource, RequestVariables requestVariables, ProductSQLMapper productMapper){
-        return new MybatisProductDao(messageSource, requestVariables, productMapper);
+    MybatisProductDao sql(ProductSQLMapper productMapper){
+        return new MybatisProductDao(productMapper);
     }
 }

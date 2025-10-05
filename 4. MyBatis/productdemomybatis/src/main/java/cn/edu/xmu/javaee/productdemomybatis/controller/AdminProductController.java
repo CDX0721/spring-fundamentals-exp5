@@ -19,15 +19,20 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static cn.edu.xmu.javaee.productdemomybatis.util.Common.changeHttpStatus;
+import static cn.edu.xmu.javaee.productdemomybatis.util.Common.getI18nMessage;
 
 
 /**
@@ -47,9 +52,9 @@ public class AdminProductController {
     @PostMapping("/products")
     public ReturnObject createDraft(@PathVariable Long shopId,
                                     @RequestBody @Validated(value = NewGroup.class) ProductDto dto, HttpServletRequest request, HttpServletResponse response) {
-        Locale locale = request.getLocale();
-        log.debug("createDraft: dto = {}, locale = {}",dto, locale);
-        this.requestVariables.setLocale(locale);
+        MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
+        log.debug("createDraft: dto = {}",dto);
+
         String authorization = request.getHeader("Authorization");
         UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
         this.requestVariables.setUser(user);
@@ -59,10 +64,10 @@ public class AdminProductController {
             Product product = CloneFactory.copy(new Product(), dto);
             product.setShopId(shopId);
             ProductVo retProduct = this.productService.createProduct(product);
-            retObj = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), retProduct);
+            retObj = new ReturnObject(ReturnNo.CREATED, messageSourceAccessor.getMessage(ReturnNo.CREATED.getMessage()), retProduct);
         }
         catch (BusinessException e){
-            retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
+            retObj = new ReturnObject(e.getErrno(), getI18nMessage(e,messageSourceAccessor));
         }
         changeHttpStatus(retObj.getCode(), response);
         return  retObj;
@@ -70,9 +75,9 @@ public class AdminProductController {
 
     @GetMapping("/products/{id}")
     public ReturnObject getProductById(@PathVariable Long shopId, @PathVariable("id") Long id,HttpServletRequest request, HttpServletResponse response) {
-        Locale locale = request.getLocale();
-        log.debug("getProductById: shopId = {}, id = {}, locale = {}",shopId, id,locale);
-        this.requestVariables.setLocale(locale);
+
+        log.debug("getProductById: shopId = {}, id = {}",shopId, id);
+        MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
@@ -80,10 +85,10 @@ public class AdminProductController {
 
             Product product = productService.retrieveSimpleProductByID(shopId, id);
             ProductVo productVo = CloneFactory.copy(new ProductVo(), product);
-            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), productVo);
+            retObj = new ReturnObject(ReturnNo.OK, messageSourceAccessor.getMessage(ReturnNo.OK.getMessage()), productVo);
         }
         catch (BusinessException e){
-            retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
+            retObj = new ReturnObject(e.getErrno(), getI18nMessage(e,messageSourceAccessor));
             changeHttpStatus(e.getErrno(), response);
         }
         return  retObj;
@@ -93,17 +98,16 @@ public class AdminProductController {
 
     @GetMapping("/products")
     public ReturnObject searchProductByName(@PathVariable Long shopId, @RequestParam String name, HttpServletRequest request, HttpServletResponse response) {
-        Locale locale = request.getLocale();
-        this.requestVariables.setLocale(locale);
+        MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try{
             List<ProductVo> data = this.productService.CustomerProductVo(shopId, name);
-            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
+            retObj = new ReturnObject(ReturnNo.OK, messageSourceAccessor.getMessage(ReturnNo.OK.getMessage()), data);
         }
         catch (BusinessException e){
-            retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
+            retObj = new ReturnObject(e.getErrno(), getI18nMessage(e,messageSourceAccessor));
             changeHttpStatus(e.getErrno(), response);
         }
         return  retObj;
@@ -112,18 +116,17 @@ public class AdminProductController {
     @PutMapping("/products/{id}")
     public ReturnObject modiProduct(@PathVariable Long id, @RequestBody @Validated(UpdateGroup.class) ProductDto productDto, HttpServletRequest request, HttpServletResponse response){
         ReturnObject retObj = null;
-        Locale locale = request.getLocale();
-        this.requestVariables.setLocale(locale);
+        MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         try{
             Product product = CloneFactory.copy(new Product(), productDto);;
             product.setId(id);
             productService.modifyProduct(product);
-            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale));
+            retObj = new ReturnObject(ReturnNo.OK, messageSourceAccessor.getMessage(ReturnNo.OK.getMessage()));
         }
         catch (BusinessException e){
-            retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
+            retObj = new ReturnObject(e.getErrno(), getI18nMessage(e,messageSourceAccessor));
         }
         changeHttpStatus(retObj.getCode(), response);
         return  retObj;
@@ -133,39 +136,18 @@ public class AdminProductController {
     @DeleteMapping("/products/{id}")
     public ReturnObject delProduct(@PathVariable("id") Long id, HttpServletRequest request, HttpServletResponse response) {
         ReturnObject retObj = null;
-        Locale locale = request.getLocale();
-        this.requestVariables.setLocale(locale);
+        MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
         try{
             productService.deleteProduct(id);
-            retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale));
+            retObj = new ReturnObject(ReturnNo.OK, messageSourceAccessor.getMessage(ReturnNo.OK.getMessage()));
         }
         catch (BusinessException e){
-            retObj = new ReturnObject(e.getErrno(), this.getI18nMessage(e,locale));
+            retObj = new ReturnObject(e.getErrno(), getI18nMessage(e,messageSourceAccessor));
         }
         changeHttpStatus(retObj.getCode(), response);
         return  retObj;
-    }
-
-    /**
-     * 获得国际化的message
-     * @param e 错误Exception
-     * @return 国际化的信息
-     */
-    private String getI18nMessage(BusinessException e, Locale locale) {
-        String message = e.getMessage();
-        String errMsg = e.getErrno().getMessage();
-        if (Objects.isNull(message)) {
-            message = messageSource.getMessage(errMsg, null, locale);
-        }else{
-            log.debug("getI18nMessage: message = {}", message);
-            List<String> obj = JacksonUtil.parseObjectList(message, String.class);
-            if (Objects.nonNull(obj)) {
-                message = messageSource.getMessage(errMsg, obj.toArray(), locale);
-            }
-        }
-        return message;
     }
 
 }

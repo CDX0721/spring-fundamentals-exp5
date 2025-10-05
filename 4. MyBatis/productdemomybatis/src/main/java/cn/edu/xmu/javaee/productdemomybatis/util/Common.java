@@ -1,8 +1,18 @@
 package cn.edu.xmu.javaee.productdemomybatis.util;
 
+import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
+import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPoExample;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.context.support.MessageSourceAccessor;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 
@@ -75,6 +85,36 @@ public class Common {
             criteria.andShopIdEqualTo(shopId);
         }
         return example;
+    }
+
+    /**
+     * 获得国际化的message
+     * @param e 错误Exception
+     * @return 国际化的信息
+     */
+    public static String getI18nMessage(BusinessException e, MessageSourceAccessor messageSourceAccessor) {
+        String message = e.getMessage();
+        String errMsg = e.getErrno().getMessage();
+        if (Objects.isNull(message)) {
+            message = messageSourceAccessor.getMessage(errMsg);
+        }else{
+            Pattern arrayPattern = Pattern.compile("\\[(.*?)\\]");
+            Matcher arrayMatcher = arrayPattern.matcher(message);
+            if (arrayMatcher.find()) {
+                //Array
+                Pattern pattern = Pattern.compile("\\$\\{(.*?)\\}");
+                List<String> args = JacksonUtil.parseObjectList(message, String.class).stream().map(arg -> {
+                    Matcher matcher = pattern.matcher(arg);
+                    String parsedArg = arg;
+                    if (matcher.find()) {
+                        parsedArg =  messageSourceAccessor.getMessage(matcher.group(1));
+                    }
+                    return parsedArg;
+                }).collect(Collectors.toList());
+                message = messageSourceAccessor.getMessage(errMsg, args.toArray());
+            }
+        }
+        return message;
     }
 
 }

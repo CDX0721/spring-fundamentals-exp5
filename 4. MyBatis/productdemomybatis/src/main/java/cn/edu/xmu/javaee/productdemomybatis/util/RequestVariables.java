@@ -12,6 +12,5 @@ import java.util.Locale;
 @RequestScope(proxyMode = ScopedProxyMode.TARGET_CLASS)
 @Data
 public class RequestVariables {
-    private Locale locale = Locale.CHINA;
     private UserToken user;
 }

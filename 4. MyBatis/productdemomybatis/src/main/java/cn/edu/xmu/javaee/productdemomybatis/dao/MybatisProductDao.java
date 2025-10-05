@@ -28,8 +28,6 @@ import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 @RequiredArgsConstructor
 public class MybatisProductDao implements FindProduct{
 
-    private final MessageSource messageSource;
-    private final RequestVariables requestVariables;
     private final ProductMapper productMapper;
     /**
      * 用手写的方式实现关联的Product
@@ -41,18 +39,17 @@ public class MybatisProductDao implements FindProduct{
     @Override
     public Product findById(Long shopId, Long productId) throws BusinessException {
         Product product = null;
-        Locale locale = requestVariables.getLocale();
-        log.debug("findById: shopId = {}, productId = {}, locale = {}", shopId, productId, locale);
+        log.debug("findById: shopId = {}, productId = {}", shopId, productId);
         try {
             ProductAllPo productPo = this.productMapper.getProductById(productId);
             log.debug("findById: productPo = {}", productPo);
 
             if (Objects.isNull(productPo)) {
-                String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString()};
+                String[] objects = new String[] {"${product}", productId.toString()};
                 throw new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(objects));
             }else{
                 if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
-                    String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
+                    String[] objects = new String[] {"${product}", productId.toString(), shopId.toString()};
                     throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
                 }
 
