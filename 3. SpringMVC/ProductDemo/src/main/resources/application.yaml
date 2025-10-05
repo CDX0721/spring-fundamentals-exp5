@@ -17,6 +17,13 @@ server:
   tomcat:
     threads:
       #最大工作线程数
-      max: 2000
+      max: 1000
       #最小工作线程数
-      min-spare: 100
+      min-spare: 10
+
+logging:
+  charset:
+    console: UTF-8
+  level:
+    cn.edu.xmu.core: debug
+    cn.edu.xmu.javaee: debug

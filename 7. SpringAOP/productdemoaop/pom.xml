@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>cn.edu.xmu.javaee</groupId>
-    <artifactId>ProductDemoJPAClone</artifactId>
+    <artifactId>productdemoaop</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ProductDemoJPAClone</name>
-    <description>ProductDemo JPA Version with CloneFactory</description>
+    <name>ProductDemoAOP</name>
+    <description>ProductDemo JPA Version with AOP</description>
     <properties>
         <java.version>17</java.version>
         <fasterxml.version>2.18.0</fasterxml.version>
@@ -23,13 +23,14 @@
         <dependency>
             <groupId>cn.edu.xmu.javaee</groupId>
             <artifactId>core</artifactId>
-            <version>0.0.4-SNAPSHOT</version>
+            <version>0.0.5-SNAPSHOT</version>
         </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -85,16 +86,6 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <encoding>UTF-8</encoding>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
-                </configuration>
-            </plugin>
-
-            <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
@@ -104,7 +95,7 @@
                             <artifactId>lombok</artifactId>
                         </exclude>
                     </excludes>
-                    <mainClass>cn.edu.xmu.javaee.productdemojpaclone.ProductDemoJpaCloneApplication</mainClass>
+                    <mainClass>cn.edu.xmu.javaee.productdemoaop.ProductDemoAOPApplication</mainClass>
                 </configuration>
             </plugin>
 

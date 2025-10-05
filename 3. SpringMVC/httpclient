@@ -11,5 +11,7 @@ Accept: */*
 }
 
 GET http://localhost:8080/shops/1/products/1
+Accept-Language: en-US
+
 
 GET http://localhost:8080/shops/2/products/1

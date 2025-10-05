@@ -3,25 +3,26 @@ package cn.edu.xmu.javaee.productdemo.controller;
 
 import cn.edu.xmu.javaee.productdemo.service.vo.ProductVo;
 import cn.edu.xmu.javaee.productdemo.dao.bo.Product;
-import cn.edu.xmu.javaee.productdemo.util.RequestVariables;
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.productdemo.controller.dto.ProductDto;
 import cn.edu.xmu.javaee.productdemo.service.ProductService;
 import cn.edu.xmu.javaee.core.model.ReturnObject;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Lookup;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * 商品控制器
@@ -31,7 +32,7 @@ import java.util.Objects;
 @RequestMapping(value = "/shops/{shopId}", produces = "application/json;charset=UTF-8")
 @Slf4j
 @RequiredArgsConstructor
-public abstract class AdminProductController {
+public class AdminProductController{
 
     private final ProductService productService;
     private final MessageSource messageSource;
@@ -44,10 +45,9 @@ public abstract class AdminProductController {
     @PostMapping("/products")
     @ResponseStatus(HttpStatus.CREATED)
     public ReturnObject createDraft(@PathVariable Long shopId,
-                                    @RequestBody ProductDto dto, HttpServletRequest request) {
-        Locale locale = request.getLocale();
+                                    @RequestBody ProductDto dto) {
+        Locale locale = LocaleContextHolder.getLocale();
         log.debug("createDraft: dto = {}, locale = {}",dto, locale);
-        this.getRequestVariables().setLocale(locale);
         Product newDraft = Product.builder().name(dto.getName()).originalPrice(dto.getOriginalPrice()).originPlace(dto.getOriginPlace()).categoryId(dto.getCategoryId()).build();
         newDraft.setShopId(shopId);
         ProductVo draft = this.productService.createDraft(newDraft);
@@ -61,10 +61,9 @@ public abstract class AdminProductController {
      * @return
      */
     @GetMapping("/products/{id}")
-    public ReturnObject getProducts(@PathVariable Long shopId, @PathVariable Long id, HttpServletResponse response, HttpServletRequest request){
-        Locale locale = request.getLocale();
+    public ReturnObject getProducts(@PathVariable Long shopId, @PathVariable Long id, HttpServletResponse response){
+        Locale locale = LocaleContextHolder.getLocale();
         log.debug("getProducts: shopId = {}, id = {}, locale = {}",shopId, id,locale);
-        this.getRequestVariables().setLocale(locale);
         ProductVo draft;
         try {
             draft = this.productService.getDraft(shopId, id);
@@ -89,9 +88,8 @@ public abstract class AdminProductController {
      * @return
      */
     @DeleteMapping("/products/{id}")
-    public ReturnObject delProducts(@PathVariable Long shopId, @PathVariable Long id, HttpServletResponse response, HttpServletRequest request){
-        Locale locale = request.getLocale();
-        this.getRequestVariables().setLocale(locale);
+    public ReturnObject delProducts(@PathVariable Long shopId, @PathVariable Long id, HttpServletResponse response){
+        Locale locale = LocaleContextHolder.getLocale();
         try {
             this.productService.delDraft(shopId, id);
         }catch (BusinessException e){
@@ -114,9 +112,8 @@ public abstract class AdminProductController {
      * @return
      */
     @PutMapping("/products/{id}")
-    public ReturnObject modifyDraft(@PathVariable Long shopId, @PathVariable Long id, @RequestBody ProductDto vo, HttpServletResponse response, HttpServletRequest request){
-        Locale locale = request.getLocale();
-        this.getRequestVariables().setLocale(locale);
+    public ReturnObject modifyDraft(@PathVariable Long shopId, @PathVariable Long id, @RequestBody ProductDto vo, HttpServletResponse response){
+        Locale locale = LocaleContextHolder.getLocale();
         Product updateDraft = Product.builder().name(vo.getName()).originalPrice(vo.getOriginalPrice()).originPlace(vo.getOriginPlace()).categoryId(vo.getCategoryId()).build();
         updateDraft.setId(id);
         try {
@@ -144,13 +141,17 @@ public abstract class AdminProductController {
         if (Objects.isNull(message)) {
             message = messageSource.getMessage(errMsg, null, locale);
         }else{
-            List<String> obj = JacksonUtil.parseObjectList(message, String.class);
-            message = messageSource.getMessage(errMsg, obj.toArray(), locale);
+            Pattern pattern = Pattern.compile("\\$\\{(.*?)\\}");
+            List<String> args = JacksonUtil.parseObjectList(message, String.class).stream().map(arg -> {
+                Matcher matcher = pattern.matcher(arg);
+                String parsedArg = arg;
+                if (matcher.find()) {
+                    parsedArg =  this.messageSource.getMessage(matcher.group(1), null, locale);
+                }
+                return parsedArg;
+            }).collect(Collectors.toList());
+            message = this.messageSource.getMessage(errMsg, args.toArray(), locale);
         }
         return message;
     }
-
-    @Lookup
-    protected abstract RequestVariables getRequestVariables();
-
 }
