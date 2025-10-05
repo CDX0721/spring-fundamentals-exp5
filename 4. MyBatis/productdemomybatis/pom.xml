@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>cn.edu.xmu.javaee</groupId>
-    <artifactId>ProductDemoMyBatis</artifactId>
+    <artifactId>productdemomybatis</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>ProductDemoMyBatis</name>
     <description>Demo project for Spring Boot and MyBatis</description>
