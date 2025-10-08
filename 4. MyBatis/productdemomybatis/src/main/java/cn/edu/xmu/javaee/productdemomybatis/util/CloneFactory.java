@@ -34,7 +34,7 @@ public class CloneFactory {
         target = Product.builder().id(source.getId()).name(source.getName()).barcode(source.getBarcode()).originalPrice(source.getOriginalPrice()).originPlace(source.getOriginPlace())
                 .weight(source.getWeight()).unit(source.getUnit()).commissionRatio(source.getCommissionRatio()).freeThreshold(source.getFreeThreshold())
                 .creator(source.getCreator()).modifier(source.getModifier()).gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
-        Long id = target.getId();
+        Integer id = target.getId();
         if (Objects.nonNull(source.getOnSaleList())) {
             target.setOnSaleList(source.getOnSaleList().stream().map(o -> CloneFactory.copy(new OnSale(), o)).collect(Collectors.toList()));
         }

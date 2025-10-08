@@ -1,6 +1,7 @@
 package cn.edu.xmu.javaee.productdemomybatis.service;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
+import cn.edu.xmu.javaee.productdemomybatis.dao.OnSaleDao;
 import cn.edu.xmu.javaee.productdemomybatis.dao.ProductDao;
 import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
 import cn.edu.xmu.javaee.productdemomybatis.service.vo.CustomerProductVo;
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
 public class ProductService {
 
     private final ProductDao productDao;
+    private final OnSaleDao onSaleDao;
 
     /**
      * 获取某个商品信息，仅展示相关内容
@@ -28,7 +30,7 @@ public class ProductService {
      * @param id 商品id
      * @return 商品对象
      */
-    public CustomerProductVo retrieveProductByID(Long shopId, Long id) throws BusinessException {
+    public CustomerProductVo retrieveProductByID(Integer shopId, Integer id) throws BusinessException {
         log.debug("findProductById: shopId = {}, id = {}",shopId, id);
         Product product =  this.productDao.findById(shopId, id);
         CustomerProductVo customerProductVo = CloneFactory.copy(new CustomerProductVo(), product);
@@ -36,7 +38,7 @@ public class ProductService {
     }
 
 
-    public Product retrieveSimpleProductByID(Long shopId, Long id) throws BusinessException {
+    public Product retrieveSimpleProductByID(Integer shopId, Integer id) throws BusinessException {
         log.debug("retrieveSimpleProductByID: shopId = {}, id = {}",shopId, id);
         return this.productDao.findSimpleProductById(shopId, id);
     }
@@ -48,7 +50,7 @@ public class ProductService {
      *
      * @return 商品对象
      */
-    public List<CustomerProductVo> retrieveCustomerProductVoByName(Long shopId, String name) throws BusinessException{
+    public List<CustomerProductVo> retrieveCustomerProductVoByName(Integer shopId, String name) throws BusinessException{
         List<Product> productList =  this.productDao.retrieveByName(shopId, name);
         List<CustomerProductVo> data = productList.stream().map(o->CloneFactory.copy(new CustomerProductVo(),o)).collect(Collectors.toList());
         return data;
@@ -61,7 +63,7 @@ public class ProductService {
      *
      * @return 商品对象
      */
-    public List<ProductVo> CustomerProductVo(Long shopId, String name) throws BusinessException{
+    public List<ProductVo> CustomerProductVo(Integer shopId, String name) throws BusinessException{
         List<Product> productList =  this.productDao.retrieveByName(shopId, name);
         List<ProductVo> data = productList.stream().map(o->CloneFactory.copy(new ProductVo(), o)).collect(Collectors.toList());
         return data;
@@ -91,7 +93,8 @@ public class ProductService {
      * @param id 商品id
      * @return 删除是否成功
      */
-    public void deleteProduct(Long id) throws BusinessException {
+    public void deleteProduct(Integer id) throws BusinessException {
+        this.onSaleDao.deleteByProductId(id);
         this.productDao.delete(id);
     }
 }

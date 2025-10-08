@@ -205,52 +205,52 @@ public class GoodsPoExample {
             return (Criteria) this;
         }
 
-        public Criteria andIdEqualTo(Long value) {
+        public Criteria andIdEqualTo(Integer value) {
             addCriterion("`id` =", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdNotEqualTo(Long value) {
+        public Criteria andIdNotEqualTo(Integer value) {
             addCriterion("`id` <>", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdGreaterThan(Long value) {
+        public Criteria andIdGreaterThan(Integer value) {
             addCriterion("`id` >", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdGreaterThanOrEqualTo(Long value) {
+        public Criteria andIdGreaterThanOrEqualTo(Integer value) {
             addCriterion("`id` >=", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdLessThan(Long value) {
+        public Criteria andIdLessThan(Integer value) {
             addCriterion("`id` <", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdLessThanOrEqualTo(Long value) {
+        public Criteria andIdLessThanOrEqualTo(Integer value) {
             addCriterion("`id` <=", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdIn(List<Long> values) {
+        public Criteria andIdIn(List<Integer> values) {
             addCriterion("`id` in", values, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdNotIn(List<Long> values) {
+        public Criteria andIdNotIn(List<Integer> values) {
             addCriterion("`id` not in", values, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdBetween(Long value1, Long value2) {
+        public Criteria andIdBetween(Integer value1, Integer value2) {
             addCriterion("`id` between", value1, value2, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdNotBetween(Long value1, Long value2) {
+        public Criteria andIdNotBetween(Integer value1, Integer value2) {
             addCriterion("`id` not between", value1, value2, "id");
             return (Criteria) this;
         }
@@ -265,52 +265,52 @@ public class GoodsPoExample {
             return (Criteria) this;
         }
 
-        public Criteria andProductIdEqualTo(Long value) {
+        public Criteria andProductIdEqualTo(Integer value) {
             addCriterion("`product_id` =", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdNotEqualTo(Long value) {
+        public Criteria andProductIdNotEqualTo(Integer value) {
             addCriterion("`product_id` <>", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdGreaterThan(Long value) {
+        public Criteria andProductIdGreaterThan(Integer value) {
             addCriterion("`product_id` >", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdGreaterThanOrEqualTo(Long value) {
+        public Criteria andProductIdGreaterThanOrEqualTo(Integer value) {
             addCriterion("`product_id` >=", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdLessThan(Long value) {
+        public Criteria andProductIdLessThan(Integer value) {
             addCriterion("`product_id` <", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdLessThanOrEqualTo(Long value) {
+        public Criteria andProductIdLessThanOrEqualTo(Integer value) {
             addCriterion("`product_id` <=", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdIn(List<Long> values) {
+        public Criteria andProductIdIn(List<Integer> values) {
             addCriterion("`product_id` in", values, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdNotIn(List<Long> values) {
+        public Criteria andProductIdNotIn(List<Integer> values) {
             addCriterion("`product_id` not in", values, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdBetween(Long value1, Long value2) {
+        public Criteria andProductIdBetween(Integer value1, Integer value2) {
             addCriterion("`product_id` between", value1, value2, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdNotBetween(Long value1, Long value2) {
+        public Criteria andProductIdNotBetween(Integer value1, Integer value2) {
             addCriterion("`product_id` not between", value1, value2, "productId");
             return (Criteria) this;
         }
@@ -325,52 +325,52 @@ public class GoodsPoExample {
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdEqualTo(Long value) {
+        public Criteria andRelateProductIdEqualTo(Integer value) {
             addCriterion("`relate_product_id` =", value, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdNotEqualTo(Long value) {
+        public Criteria andRelateProductIdNotEqualTo(Integer value) {
             addCriterion("`relate_product_id` <>", value, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdGreaterThan(Long value) {
+        public Criteria andRelateProductIdGreaterThan(Integer value) {
             addCriterion("`relate_product_id` >", value, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdGreaterThanOrEqualTo(Long value) {
+        public Criteria andRelateProductIdGreaterThanOrEqualTo(Integer value) {
             addCriterion("`relate_product_id` >=", value, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdLessThan(Long value) {
+        public Criteria andRelateProductIdLessThan(Integer value) {
             addCriterion("`relate_product_id` <", value, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdLessThanOrEqualTo(Long value) {
+        public Criteria andRelateProductIdLessThanOrEqualTo(Integer value) {
             addCriterion("`relate_product_id` <=", value, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdIn(List<Long> values) {
+        public Criteria andRelateProductIdIn(List<Integer> values) {
             addCriterion("`relate_product_id` in", values, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdNotIn(List<Long> values) {
+        public Criteria andRelateProductIdNotIn(List<Integer> values) {
             addCriterion("`relate_product_id` not in", values, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdBetween(Long value1, Long value2) {
+        public Criteria andRelateProductIdBetween(Integer value1, Integer value2) {
             addCriterion("`relate_product_id` between", value1, value2, "relateProductId");
             return (Criteria) this;
         }
 
-        public Criteria andRelateProductIdNotBetween(Long value1, Long value2) {
+        public Criteria andRelateProductIdNotBetween(Integer value1, Integer value2) {
             addCriterion("`relate_product_id` not between", value1, value2, "relateProductId");
             return (Criteria) this;
         }

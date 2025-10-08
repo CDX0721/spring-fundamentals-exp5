@@ -205,52 +205,52 @@ public class OnSalePoExample {
             return (Criteria) this;
         }
 
-        public Criteria andIdEqualTo(Long value) {
+        public Criteria andIdEqualTo(Integer value) {
             addCriterion("`id` =", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdNotEqualTo(Long value) {
+        public Criteria andIdNotEqualTo(Integer value) {
             addCriterion("`id` <>", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdGreaterThan(Long value) {
+        public Criteria andIdGreaterThan(Integer value) {
             addCriterion("`id` >", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdGreaterThanOrEqualTo(Long value) {
+        public Criteria andIdGreaterThanOrEqualTo(Integer value) {
             addCriterion("`id` >=", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdLessThan(Long value) {
+        public Criteria andIdLessThan(Integer value) {
             addCriterion("`id` <", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdLessThanOrEqualTo(Long value) {
+        public Criteria andIdLessThanOrEqualTo(Integer value) {
             addCriterion("`id` <=", value, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdIn(List<Long> values) {
+        public Criteria andIdIn(List<Integer> values) {
             addCriterion("`id` in", values, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdNotIn(List<Long> values) {
+        public Criteria andIdNotIn(List<Integer> values) {
             addCriterion("`id` not in", values, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdBetween(Long value1, Long value2) {
+        public Criteria andIdBetween(Integer value1, Integer value2) {
             addCriterion("`id` between", value1, value2, "id");
             return (Criteria) this;
         }
 
-        public Criteria andIdNotBetween(Long value1, Long value2) {
+        public Criteria andIdNotBetween(Integer value1, Integer value2) {
             addCriterion("`id` not between", value1, value2, "id");
             return (Criteria) this;
         }
@@ -265,52 +265,52 @@ public class OnSalePoExample {
             return (Criteria) this;
         }
 
-        public Criteria andShopIdEqualTo(Long value) {
+        public Criteria andShopIdEqualTo(Integer value) {
             addCriterion("`shop_id` =", value, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdNotEqualTo(Long value) {
+        public Criteria andShopIdNotEqualTo(Integer value) {
             addCriterion("`shop_id` <>", value, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdGreaterThan(Long value) {
+        public Criteria andShopIdGreaterThan(Integer value) {
             addCriterion("`shop_id` >", value, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdGreaterThanOrEqualTo(Long value) {
+        public Criteria andShopIdGreaterThanOrEqualTo(Integer value) {
             addCriterion("`shop_id` >=", value, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdLessThan(Long value) {
+        public Criteria andShopIdLessThan(Integer value) {
             addCriterion("`shop_id` <", value, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdLessThanOrEqualTo(Long value) {
+        public Criteria andShopIdLessThanOrEqualTo(Integer value) {
             addCriterion("`shop_id` <=", value, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdIn(List<Long> values) {
+        public Criteria andShopIdIn(List<Integer> values) {
             addCriterion("`shop_id` in", values, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdNotIn(List<Long> values) {
+        public Criteria andShopIdNotIn(List<Integer> values) {
             addCriterion("`shop_id` not in", values, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdBetween(Long value1, Long value2) {
+        public Criteria andShopIdBetween(Integer value1, Integer value2) {
             addCriterion("`shop_id` between", value1, value2, "shopId");
             return (Criteria) this;
         }
 
-        public Criteria andShopIdNotBetween(Long value1, Long value2) {
+        public Criteria andShopIdNotBetween(Integer value1, Integer value2) {
             addCriterion("`shop_id` not between", value1, value2, "shopId");
             return (Criteria) this;
         }
@@ -325,52 +325,52 @@ public class OnSalePoExample {
             return (Criteria) this;
         }
 
-        public Criteria andProductIdEqualTo(Long value) {
+        public Criteria andProductIdEqualTo(Integer value) {
             addCriterion("`product_id` =", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdNotEqualTo(Long value) {
+        public Criteria andProductIdNotEqualTo(Integer value) {
             addCriterion("`product_id` <>", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdGreaterThan(Long value) {
+        public Criteria andProductIdGreaterThan(Integer value) {
             addCriterion("`product_id` >", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdGreaterThanOrEqualTo(Long value) {
+        public Criteria andProductIdGreaterThanOrEqualTo(Integer value) {
             addCriterion("`product_id` >=", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdLessThan(Long value) {
+        public Criteria andProductIdLessThan(Integer value) {
             addCriterion("`product_id` <", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdLessThanOrEqualTo(Long value) {
+        public Criteria andProductIdLessThanOrEqualTo(Integer value) {
             addCriterion("`product_id` <=", value, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdIn(List<Long> values) {
+        public Criteria andProductIdIn(List<Integer> values) {
             addCriterion("`product_id` in", values, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdNotIn(List<Long> values) {
+        public Criteria andProductIdNotIn(List<Integer> values) {
             addCriterion("`product_id` not in", values, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdBetween(Long value1, Long value2) {
+        public Criteria andProductIdBetween(Integer value1, Integer value2) {
             addCriterion("`product_id` between", value1, value2, "productId");
             return (Criteria) this;
         }
 
-        public Criteria andProductIdNotBetween(Long value1, Long value2) {
+        public Criteria andProductIdNotBetween(Integer value1, Integer value2) {
             addCriterion("`product_id` not between", value1, value2, "productId");
             return (Criteria) this;
         }
@@ -385,52 +385,52 @@ public class OnSalePoExample {
             return (Criteria) this;
         }
 
-        public Criteria andPriceEqualTo(Long value) {
+        public Criteria andPriceEqualTo(Integer value) {
             addCriterion("`price` =", value, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceNotEqualTo(Long value) {
+        public Criteria andPriceNotEqualTo(Integer value) {
             addCriterion("`price` <>", value, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceGreaterThan(Long value) {
+        public Criteria andPriceGreaterThan(Integer value) {
             addCriterion("`price` >", value, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceGreaterThanOrEqualTo(Long value) {
+        public Criteria andPriceGreaterThanOrEqualTo(Integer value) {
             addCriterion("`price` >=", value, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceLessThan(Long value) {
+        public Criteria andPriceLessThan(Integer value) {
             addCriterion("`price` <", value, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceLessThanOrEqualTo(Long value) {
+        public Criteria andPriceLessThanOrEqualTo(Integer value) {
             addCriterion("`price` <=", value, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceIn(List<Long> values) {
+        public Criteria andPriceIn(List<Integer> values) {
             addCriterion("`price` in", values, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceNotIn(List<Long> values) {
+        public Criteria andPriceNotIn(List<Integer> values) {
             addCriterion("`price` not in", values, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceBetween(Long value1, Long value2) {
+        public Criteria andPriceBetween(Integer value1, Integer value2) {
             addCriterion("`price` between", value1, value2, "price");
             return (Criteria) this;
         }
 
-        public Criteria andPriceNotBetween(Long value1, Long value2) {
+        public Criteria andPriceNotBetween(Integer value1, Integer value2) {
             addCriterion("`price` not between", value1, value2, "price");
             return (Criteria) this;
         }
@@ -1052,76 +1052,6 @@ public class OnSalePoExample {
 
         public Criteria andInvalidNotBetween(Byte value1, Byte value2) {
             addCriterion("`invalid` not between", value1, value2, "invalid");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnIsNull() {
-            addCriterion("`sku_sn` is null");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnIsNotNull() {
-            addCriterion("`sku_sn` is not null");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnEqualTo(String value) {
-            addCriterion("`sku_sn` =", value, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnNotEqualTo(String value) {
-            addCriterion("`sku_sn` <>", value, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnGreaterThan(String value) {
-            addCriterion("`sku_sn` >", value, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnGreaterThanOrEqualTo(String value) {
-            addCriterion("`sku_sn` >=", value, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnLessThan(String value) {
-            addCriterion("`sku_sn` <", value, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnLessThanOrEqualTo(String value) {
-            addCriterion("`sku_sn` <=", value, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnLike(String value) {
-            addCriterion("`sku_sn` like", value, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnNotLike(String value) {
-            addCriterion("`sku_sn` not like", value, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnIn(List<String> values) {
-            addCriterion("`sku_sn` in", values, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnNotIn(List<String> values) {
-            addCriterion("`sku_sn` not in", values, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnBetween(String value1, String value2) {
-            addCriterion("`sku_sn` between", value1, value2, "skuSn");
-            return (Criteria) this;
-        }
-
-        public Criteria andSkuSnNotBetween(String value1, String value2) {
-            addCriterion("`sku_sn` not between", value1, value2, "skuSn");
             return (Criteria) this;
         }
     }

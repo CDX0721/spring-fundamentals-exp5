@@ -50,7 +50,7 @@ public class AdminProductController {
     private final MessageSource messageSource;
 
     @PostMapping("/products")
-    public ReturnObject createDraft(@PathVariable Long shopId,
+    public ReturnObject createDraft(@PathVariable Integer shopId,
                                     @RequestBody @Validated(value = NewGroup.class) ProductDto dto, HttpServletRequest request, HttpServletResponse response) {
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         log.debug("createDraft: dto = {}",dto);
@@ -74,7 +74,7 @@ public class AdminProductController {
     }
 
     @GetMapping("/products/{id}")
-    public ReturnObject getProductById(@PathVariable Long shopId, @PathVariable("id") Long id,HttpServletRequest request, HttpServletResponse response) {
+    public ReturnObject getProductById(@PathVariable Integer shopId, @PathVariable("id") Integer id,HttpServletRequest request, HttpServletResponse response) {
 
         log.debug("getProductById: shopId = {}, id = {}",shopId, id);
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
@@ -97,7 +97,7 @@ public class AdminProductController {
 
 
     @GetMapping("/products")
-    public ReturnObject searchProductByName(@PathVariable Long shopId, @RequestParam String name, HttpServletRequest request, HttpServletResponse response) {
+    public ReturnObject searchProductByName(@PathVariable Integer shopId, @RequestParam String name, HttpServletRequest request, HttpServletResponse response) {
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
         this.requestVariables.setUser(user);
@@ -114,7 +114,7 @@ public class AdminProductController {
     }
 
     @PutMapping("/products/{id}")
-    public ReturnObject modiProduct(@PathVariable Long id, @RequestBody @Validated(UpdateGroup.class) ProductDto productDto, HttpServletRequest request, HttpServletResponse response){
+    public ReturnObject modiProduct(@PathVariable Integer id, @RequestBody @Validated(UpdateGroup.class) ProductDto productDto, HttpServletRequest request, HttpServletResponse response){
         ReturnObject retObj = null;
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
@@ -134,7 +134,7 @@ public class AdminProductController {
     }
 
     @DeleteMapping("/products/{id}")
-    public ReturnObject delProduct(@PathVariable("id") Long id, HttpServletRequest request, HttpServletResponse response) {
+    public ReturnObject delProduct(@PathVariable("id") Integer id, HttpServletRequest request, HttpServletResponse response) {
         ReturnObject retObj = null;
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);

@@ -42,7 +42,7 @@ public class ProductController {
     private final MessageSource messageSource;
 
     @GetMapping("{id}")
-    public ReturnObject getProductById(@PathVariable("id") Long id, HttpServletResponse response) {
+    public ReturnObject getProductById(@PathVariable("id") Integer id, HttpServletResponse response) {
         log.debug("getProductById: id = {} " ,id);
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         ReturnObject retObj = null;

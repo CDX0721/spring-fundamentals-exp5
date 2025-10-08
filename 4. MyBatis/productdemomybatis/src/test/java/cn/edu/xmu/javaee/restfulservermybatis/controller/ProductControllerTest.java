@@ -27,7 +27,7 @@ public class ProductControllerTest {
 
 
     @Test
-    public void getProduct1() throws Exception {
+    public void getProduct() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1550))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json;charset=UTF-8"))
@@ -46,7 +46,7 @@ public class ProductControllerTest {
     }
 
     @Test
-    public void getProduct2() throws Exception {
+    public void getProductGivenNotExistId() throws Exception {
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 1550122))
                 .andExpect(MockMvcResultMatchers.status().isNotFound());
         //.andDo(MockMvcResultHandlers.print());

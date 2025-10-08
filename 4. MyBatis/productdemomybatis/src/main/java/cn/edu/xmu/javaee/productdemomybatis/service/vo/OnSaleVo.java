@@ -13,9 +13,9 @@ import java.time.LocalDateTime;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @ToString
 public class OnSaleVo {
-    private Long id;
+    private Integer id;
 
-    private Long price;
+    private Integer price;
 
     private LocalDateTime beginTime;
 

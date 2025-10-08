@@ -20,14 +20,14 @@ import java.util.Date;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UserToken implements Serializable {
 
-    public UserToken(Long id, String name, Long departId, Integer userLevel) {
+    public UserToken(Integer id, String name, Integer departId, Integer userLevel) {
         this.id = id;
         this.name = name;
         this.departId = departId;
         this.userLevel = userLevel;
     }
 
-    private Long id;
+    private Integer id;
     /**
      * 用户名
      */
@@ -35,7 +35,7 @@ public class UserToken implements Serializable {
     /**
      * 部门id
      */
-    private Long departId;
+    private Integer departId;
 
     /**
      * 过期时间

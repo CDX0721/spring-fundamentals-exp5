@@ -6,6 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Data
@@ -13,9 +14,9 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 public class OnSale {
-    private Long id;
+    private Integer id;
 
-    private Long price;
+    private Integer price;
 
     private LocalDateTime beginTime;
 

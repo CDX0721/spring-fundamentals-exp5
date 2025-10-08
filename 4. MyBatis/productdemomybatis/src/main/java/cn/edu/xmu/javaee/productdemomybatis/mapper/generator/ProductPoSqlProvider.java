@@ -20,15 +20,15 @@ public class ProductPoSqlProvider {
         sql.INSERT_INTO("goods_product");
         
         if (row.getShopId() != null) {
-            sql.VALUES("`shop_id`", "#{shopId,jdbcType=BIGINT}");
+            sql.VALUES("`shop_id`", "#{shopId,jdbcType=INTEGER}");
         }
         
         if (row.getCategoryId() != null) {
-            sql.VALUES("`category_id`", "#{categoryId,jdbcType=BIGINT}");
+            sql.VALUES("`category_id`", "#{categoryId,jdbcType=INTEGER}");
         }
         
         if (row.getTemplateId() != null) {
-            sql.VALUES("`template_id`", "#{templateId,jdbcType=BIGINT}");
+            sql.VALUES("`template_id`", "#{templateId,jdbcType=INTEGER}");
         }
         
         if (row.getName() != null) {
@@ -36,11 +36,11 @@ public class ProductPoSqlProvider {
         }
         
         if (row.getOriginalPrice() != null) {
-            sql.VALUES("`original_price`", "#{originalPrice,jdbcType=BIGINT}");
+            sql.VALUES("`original_price`", "#{originalPrice,jdbcType=INTEGER}");
         }
         
         if (row.getWeight() != null) {
-            sql.VALUES("`weight`", "#{weight,jdbcType=BIGINT}");
+            sql.VALUES("`weight`", "#{weight,jdbcType=INTEGER}");
         }
         
         if (row.getBarcode() != null) {
@@ -80,11 +80,11 @@ public class ProductPoSqlProvider {
         }
         
         if (row.getShopLogisticId() != null) {
-            sql.VALUES("`shop_logistic_id`", "#{shopLogisticId,jdbcType=BIGINT}");
+            sql.VALUES("`shop_logistic_id`", "#{shopLogisticId,jdbcType=INTEGER}");
         }
         
         if (row.getFreeThreshold() != null) {
-            sql.VALUES("`free_threshold`", "#{freeThreshold,jdbcType=BIGINT}");
+            sql.VALUES("`free_threshold`", "#{freeThreshold,jdbcType=INTEGER}");
         }
         
         return sql.toString();
@@ -144,19 +144,19 @@ public class ProductPoSqlProvider {
         sql.UPDATE("goods_product");
         
         if (row.getId() != null) {
-            sql.SET("`id` = #{row.id,jdbcType=BIGINT}");
+            sql.SET("`id` = #{row.id,jdbcType=INTEGER}");
         }
         
         if (row.getShopId() != null) {
-            sql.SET("`shop_id` = #{row.shopId,jdbcType=BIGINT}");
+            sql.SET("`shop_id` = #{row.shopId,jdbcType=INTEGER}");
         }
         
         if (row.getCategoryId() != null) {
-            sql.SET("`category_id` = #{row.categoryId,jdbcType=BIGINT}");
+            sql.SET("`category_id` = #{row.categoryId,jdbcType=INTEGER}");
         }
         
         if (row.getTemplateId() != null) {
-            sql.SET("`template_id` = #{row.templateId,jdbcType=BIGINT}");
+            sql.SET("`template_id` = #{row.templateId,jdbcType=INTEGER}");
         }
         
         if (row.getName() != null) {
@@ -164,11 +164,11 @@ public class ProductPoSqlProvider {
         }
         
         if (row.getOriginalPrice() != null) {
-            sql.SET("`original_price` = #{row.originalPrice,jdbcType=BIGINT}");
+            sql.SET("`original_price` = #{row.originalPrice,jdbcType=INTEGER}");
         }
         
         if (row.getWeight() != null) {
-            sql.SET("`weight` = #{row.weight,jdbcType=BIGINT}");
+            sql.SET("`weight` = #{row.weight,jdbcType=INTEGER}");
         }
         
         if (row.getBarcode() != null) {
@@ -208,11 +208,11 @@ public class ProductPoSqlProvider {
         }
         
         if (row.getShopLogisticId() != null) {
-            sql.SET("`shop_logistic_id` = #{row.shopLogisticId,jdbcType=BIGINT}");
+            sql.SET("`shop_logistic_id` = #{row.shopLogisticId,jdbcType=INTEGER}");
         }
         
         if (row.getFreeThreshold() != null) {
-            sql.SET("`free_threshold` = #{row.freeThreshold,jdbcType=BIGINT}");
+            sql.SET("`free_threshold` = #{row.freeThreshold,jdbcType=INTEGER}");
         }
         
         applyWhere(sql, example, true);
@@ -229,13 +229,13 @@ public class ProductPoSqlProvider {
         SQL sql = new SQL();
         sql.UPDATE("goods_product");
         
-        sql.SET("`id` = #{row.id,jdbcType=BIGINT}");
-        sql.SET("`shop_id` = #{row.shopId,jdbcType=BIGINT}");
-        sql.SET("`category_id` = #{row.categoryId,jdbcType=BIGINT}");
-        sql.SET("`template_id` = #{row.templateId,jdbcType=BIGINT}");
+        sql.SET("`id` = #{row.id,jdbcType=INTEGER}");
+        sql.SET("`shop_id` = #{row.shopId,jdbcType=INTEGER}");
+        sql.SET("`category_id` = #{row.categoryId,jdbcType=INTEGER}");
+        sql.SET("`template_id` = #{row.templateId,jdbcType=INTEGER}");
         sql.SET("`name` = #{row.name,jdbcType=VARCHAR}");
-        sql.SET("`original_price` = #{row.originalPrice,jdbcType=BIGINT}");
-        sql.SET("`weight` = #{row.weight,jdbcType=BIGINT}");
+        sql.SET("`original_price` = #{row.originalPrice,jdbcType=INTEGER}");
+        sql.SET("`weight` = #{row.weight,jdbcType=INTEGER}");
         sql.SET("`barcode` = #{row.barcode,jdbcType=VARCHAR}");
         sql.SET("`unit` = #{row.unit,jdbcType=VARCHAR}");
         sql.SET("`origin_place` = #{row.originPlace,jdbcType=VARCHAR}");
@@ -245,8 +245,8 @@ public class ProductPoSqlProvider {
         sql.SET("`gmt_modified` = #{row.gmtModified,jdbcType=TIMESTAMP}");
         sql.SET("`status` = #{row.status,jdbcType=TINYINT}");
         sql.SET("`commission_ratio` = #{row.commissionRatio,jdbcType=INTEGER}");
-        sql.SET("`shop_logistic_id` = #{row.shopLogisticId,jdbcType=BIGINT}");
-        sql.SET("`free_threshold` = #{row.freeThreshold,jdbcType=BIGINT}");
+        sql.SET("`shop_logistic_id` = #{row.shopLogisticId,jdbcType=INTEGER}");
+        sql.SET("`free_threshold` = #{row.freeThreshold,jdbcType=INTEGER}");
         
         ProductPoExample example = (ProductPoExample) parameter.get("example");
         applyWhere(sql, example, true);
@@ -264,15 +264,15 @@ public class ProductPoSqlProvider {
         sql.UPDATE("goods_product");
         
         if (row.getShopId() != null) {
-            sql.SET("`shop_id` = #{shopId,jdbcType=BIGINT}");
+            sql.SET("`shop_id` = #{shopId,jdbcType=INTEGER}");
         }
         
         if (row.getCategoryId() != null) {
-            sql.SET("`category_id` = #{categoryId,jdbcType=BIGINT}");
+            sql.SET("`category_id` = #{categoryId,jdbcType=INTEGER}");
         }
         
         if (row.getTemplateId() != null) {
-            sql.SET("`template_id` = #{templateId,jdbcType=BIGINT}");
+            sql.SET("`template_id` = #{templateId,jdbcType=INTEGER}");
         }
         
         if (row.getName() != null) {
@@ -280,11 +280,11 @@ public class ProductPoSqlProvider {
         }
         
         if (row.getOriginalPrice() != null) {
-            sql.SET("`original_price` = #{originalPrice,jdbcType=BIGINT}");
+            sql.SET("`original_price` = #{originalPrice,jdbcType=INTEGER}");
         }
         
         if (row.getWeight() != null) {
-            sql.SET("`weight` = #{weight,jdbcType=BIGINT}");
+            sql.SET("`weight` = #{weight,jdbcType=INTEGER}");
         }
         
         if (row.getBarcode() != null) {
@@ -324,14 +324,14 @@ public class ProductPoSqlProvider {
         }
         
         if (row.getShopLogisticId() != null) {
-            sql.SET("`shop_logistic_id` = #{shopLogisticId,jdbcType=BIGINT}");
+            sql.SET("`shop_logistic_id` = #{shopLogisticId,jdbcType=INTEGER}");
         }
         
         if (row.getFreeThreshold() != null) {
-            sql.SET("`free_threshold` = #{freeThreshold,jdbcType=BIGINT}");
+            sql.SET("`free_threshold` = #{freeThreshold,jdbcType=INTEGER}");
         }
         
-        sql.WHERE("`id` = #{id,jdbcType=BIGINT}");
+        sql.WHERE("`id` = #{id,jdbcType=INTEGER}");
         
         return sql.toString();
     }

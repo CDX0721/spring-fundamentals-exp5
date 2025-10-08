@@ -20,9 +20,9 @@ public class ProductDto {
     @NotBlank(message = "产品名称不能为空", groups = {NewGroup.class})
     private String name;
 
-    private Long originalPrice;
+    private Integer originalPrice;
 
-    private Long weight;
+    private Integer weight;
 
     private String barcode;
 

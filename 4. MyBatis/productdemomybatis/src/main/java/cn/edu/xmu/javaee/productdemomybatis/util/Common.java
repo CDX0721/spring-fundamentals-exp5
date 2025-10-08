@@ -77,7 +77,7 @@ public class Common {
      * @param name 名称
      * @return Example对象
      */
-    public static ProductPoExample createExampleByShopIdAndName(Long shopId, String name){
+    public static ProductPoExample createExampleByShopIdAndName(Integer shopId, String name){
         ProductPoExample example = new ProductPoExample();
         ProductPoExample.Criteria criteria = example.createCriteria();
         criteria.andNameEqualTo(name);

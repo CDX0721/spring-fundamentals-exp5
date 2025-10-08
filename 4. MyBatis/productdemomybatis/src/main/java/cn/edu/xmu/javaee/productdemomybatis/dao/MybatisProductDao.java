@@ -37,7 +37,7 @@ public class MybatisProductDao implements FindProduct{
      * @throws BusinessException
      */
     @Override
-    public Product findById(Long shopId, Long productId) throws BusinessException {
+    public Product findById(Integer shopId, Integer productId) throws BusinessException {
         Product product = null;
         log.debug("findById: shopId = {}, productId = {}", shopId, productId);
         try {
@@ -72,7 +72,7 @@ public class MybatisProductDao implements FindProduct{
      * @throws BusinessException
      */
     @Override
-    public List<Product> retrieveByName(Long shopId, String name) throws BusinessException {
+    public List<Product> retrieveByName(Integer shopId, String name) throws BusinessException {
         List<Product> productList;
         try {
             List<ProductAllPo> productPoList;

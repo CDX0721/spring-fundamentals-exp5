@@ -8,7 +8,9 @@ import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
 import cn.edu.xmu.javaee.productdemomybatis.dao.bo.Product;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.GoodsPoMapper;
 import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.ProductPoMapper;
+import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.GoodsPoExample;
 import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPo;
 import cn.edu.xmu.javaee.productdemomybatis.mapper.generator.po.ProductPoExample;
 import cn.edu.xmu.javaee.productdemomybatis.util.CloneFactory;
@@ -22,6 +24,7 @@ import org.springframework.context.MessageSource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +41,7 @@ import static cn.edu.xmu.javaee.core.model.Constants.PLATFORM;
 public class ProductDao implements FindProduct,InitializingBean {
 
     private final ProductPoMapper productPoMapper;
+    private final GoodsPoMapper goodsPoMapper;
     private final RequestVariables requestVariables;
     private final ApplicationConfig applicationConfig;
     private final ApplicationContext applicationContext;
@@ -50,7 +54,7 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param name 名称
      * @return Product对象列表，带关联的Product返回
      */
-    public List<Product> retrieveSimpleProductByName(Long shopId, String name) throws BusinessException {
+    public List<Product> retrieveSimpleProductByName(Integer shopId, String name) throws BusinessException {
         List<Product> productList = new ArrayList<>();
         ProductPoExample example = Common.createExampleByShopIdAndName(shopId, name);
         try {
@@ -77,7 +81,7 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param productId 产品id
      * @return Product对象，不关联的Product
      */
-    public Product findSimpleProductById(Long shopId, Long productId) throws BusinessException {
+    public Product findSimpleProductById(Integer shopId, Integer productId) throws BusinessException {
         Product product = null;
         try {
             ProductPo productPo = this.findPoById(shopId,productId);
@@ -139,11 +143,21 @@ public class ProductDao implements FindProduct,InitializingBean {
      * @param id 商品id
      * @return
      */
-    public void delete(Long id) throws BusinessException {
+    public void delete(Integer id) throws BusinessException {
         UserToken user = this.requestVariables.getUser();
         try {
             this.findPoById(user.getDepartId(), id);
+
+            GoodsPoExample productIdExample = new GoodsPoExample();
+            productIdExample.createCriteria().andProductIdEqualTo(id);
+            this.goodsPoMapper.deleteByExample(productIdExample);
+
+            GoodsPoExample relateProductIdExample = new GoodsPoExample();
+            relateProductIdExample.createCriteria().andRelateProductIdEqualTo(id);
+            this.goodsPoMapper.deleteByExample(relateProductIdExample);
+
             this.productPoMapper.deleteByPrimaryKey(id);
+
         } catch (DataAccessException e) {
             log.error(e.getMessage());
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
@@ -157,16 +171,16 @@ public class ProductDao implements FindProduct,InitializingBean {
     }
 
     @Override
-    public Product findById(Long shopId, Long productId) throws BusinessException {
+    public Product findById(Integer shopId, Integer productId) throws BusinessException {
         return this.findProduct.findById(shopId, productId);
     }
 
     @Override
-    public List<Product> retrieveByName(Long shopId, String name) throws BusinessException {
+    public List<Product> retrieveByName(Integer shopId, String name) throws BusinessException {
         return this.findProduct.retrieveByName(shopId, name);
     }
 
-    private ProductPo findPoById(Long shopId, Long productId){
+    private ProductPo findPoById(Integer shopId, Integer productId){
         ProductPo productPo = this.productPoMapper.selectByPrimaryKey(productId);
         if (Objects.isNull(productPo)) {
             String[] objects = new String[] {"${product}", productId.toString()};

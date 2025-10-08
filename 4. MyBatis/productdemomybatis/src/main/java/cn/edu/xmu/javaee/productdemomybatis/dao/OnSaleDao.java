@@ -29,7 +29,7 @@ public class OnSaleDao {
      * @param productId 货品对象
      * @return 规格对象
      */
-    public List<OnSale> getLatestOnSale(Long productId) throws DataAccessException {
+    public List<OnSale> getLatestOnSale(Integer productId) throws DataAccessException {
         LocalDateTime now = LocalDateTime.now();
         List<OnSalePo> onsalePoList;
         try{
@@ -45,5 +45,16 @@ public class OnSaleDao {
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
         }
         return onsalePoList.stream().map(po-> CloneFactory.copy(new OnSale(), po)).collect(Collectors.toList());
+    }
+
+    public void deleteByProductId(Integer productId) throws DataAccessException {
+        try{
+            OnSalePoExample example = new OnSalePoExample();
+            example.createCriteria().andProductIdEqualTo(productId);
+            this.onSalePoMapper.deleteByExample(example);
+        } catch (DataAccessException e) {
+            log.error(e.getMessage());
+            throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, e.getMessage());
+        }
     }
 }

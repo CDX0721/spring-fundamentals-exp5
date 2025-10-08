@@ -29,17 +29,17 @@ public interface Constants {
     /**
      * 平台用户的shopId
      */
-    public static final Long PLATFORM = 0L;
+    public static final Integer PLATFORM = 0;
 
     /**
      * 无商铺的后台管理用户
      */
-    public static final Long NOSHOP = -1L;
+    public static final Integer NOSHOP = -1;
 
     /**
      * 更新时ID不存在
      */
-    public static final Long IDNOTEXIST = -1L;
+    public static final Integer IDNOTEXIST = -1;
 
 
 }

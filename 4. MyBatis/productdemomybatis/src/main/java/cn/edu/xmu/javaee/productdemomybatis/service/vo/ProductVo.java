@@ -20,17 +20,17 @@ import java.util.List;
 @ToString
 public class ProductVo {
 
-    private Long id;
+    private Integer id;
 
-    private Long shopId;
+    private Integer shopId;
 
     private String skuSn;
 
     private String name;
 
-    private Long originalPrice;
+    private Integer originalPrice;
 
-    private Long weight;
+    private Integer weight;
 
     private String barcode;
 

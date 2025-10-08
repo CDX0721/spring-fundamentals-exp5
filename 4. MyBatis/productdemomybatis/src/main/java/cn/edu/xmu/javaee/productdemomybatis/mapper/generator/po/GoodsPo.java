@@ -10,7 +10,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    private Long id;
+    private Integer id;
 
     /**
      *
@@ -19,7 +19,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    private Long productId;
+    private Integer productId;
 
     /**
      *
@@ -28,7 +28,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    private Long relateProductId;
+    private Integer relateProductId;
 
     /**
      *
@@ -74,7 +74,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
@@ -86,7 +86,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -98,7 +98,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    public Long getProductId() {
+    public Integer getProductId() {
         return productId;
     }
 
@@ -110,7 +110,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    public void setProductId(Long productId) {
+    public void setProductId(Integer productId) {
         this.productId = productId;
     }
 
@@ -122,7 +122,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    public Long getRelateProductId() {
+    public Integer getRelateProductId() {
         return relateProductId;
     }
 
@@ -134,7 +134,7 @@ public class GoodsPo {
      *
      * @mbg.generated
      */
-    public void setRelateProductId(Long relateProductId) {
+    public void setRelateProductId(Integer relateProductId) {
         this.relateProductId = relateProductId;
     }
 

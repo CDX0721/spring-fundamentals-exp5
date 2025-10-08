@@ -4,6 +4,7 @@ package cn.edu.xmu.javaee.productdemomybatis.service.vo;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -18,19 +19,19 @@ import java.util.List;
 @ToString
 public class CustomerProductVo {
 
-    private Long id;
+    private Integer id;
 
-    private Long shopId;
+    private Integer shopId;
 
     private String skuSn;
 
     private String name;
 
-    private Long originalPrice;
+    private Integer originalPrice;
 
-    private Long weight;
+    private Integer weight;
 
-    private Long price;
+    private Integer price;
 
     private String barcode;
 

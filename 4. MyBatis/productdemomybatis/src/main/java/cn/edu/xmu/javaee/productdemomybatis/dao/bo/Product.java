@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,9 +25,9 @@ public class Product {
     /**
      * 代理对象
      */
-    private Long id;
+    private Integer id;
 
-    private Long shopId;
+    private Integer shopId;
 
     private List<Product> otherProduct;
 
@@ -34,9 +35,9 @@ public class Product {
 
     private String name;
 
-    private Long originalPrice;
+    private Integer originalPrice;
 
-    private Long weight;
+    private Integer weight;
 
     private String barcode;
 
@@ -46,7 +47,7 @@ public class Product {
 
     private Integer commissionRatio;
 
-    private Long freeThreshold;
+    private Integer freeThreshold;
 
     private Byte status;
 

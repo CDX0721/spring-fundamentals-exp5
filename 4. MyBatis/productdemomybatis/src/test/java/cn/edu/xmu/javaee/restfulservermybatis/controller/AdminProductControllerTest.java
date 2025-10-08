@@ -33,7 +33,7 @@ public class AdminProductControllerTest {
 
     @Test
     public void getProduct() throws Exception {
-        UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
+        UserToken user = UserToken.builder().id(2).name("admin2").departId(PLATFORM).build();
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCTID, 10,1550)
                         .header("Authorization", JacksonUtil.toJson(user)))
                 .andExpect(MockMvcResultMatchers.status().isOk())
@@ -46,7 +46,7 @@ public class AdminProductControllerTest {
 
     @Test
     public void searchProductByName() throws Exception {
-        UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
+        UserToken user = UserToken.builder().id(2).name("admin2").departId(PLATFORM).build();
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT,6).contentType("application/json;charset=UTF-8")
                         .param("name", "奥利奥缤纷双果味")
                         .header("Authorization", JacksonUtil.toJson(user)))
@@ -60,7 +60,7 @@ public class AdminProductControllerTest {
 
     @Test
     public void searchProductByNameGivenWrongShopId() throws Exception {
-        UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
+        UserToken user = UserToken.builder().id(2).name("admin2").departId(PLATFORM).build();
 
         this.mockMvc.perform(MockMvcRequestBuilders.get(PRODUCT,2).contentType("application/json;charset=UTF-8")
                         .param("name", "奥")
@@ -74,7 +74,7 @@ public class AdminProductControllerTest {
 
     @Test
     public void createProduct() throws Exception {
-        UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
+        UserToken user = UserToken.builder().id(2).name("admin2").departId(PLATFORM).build();
 
         String body = "{\"name\":\"水果糖\",\"originalPrice\":100,\"weight\":807,\"barcode\":\"1234455\",\"unit\":\"盒\",\"originPlace\":\"长沙\"}";
         this.mockMvc.perform(MockMvcRequestBuilders.post(PRODUCT,2)
@@ -89,7 +89,7 @@ public class AdminProductControllerTest {
 
     @Test
     public void modiProduct() throws Exception {
-        UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
+        UserToken user = UserToken.builder().id(2).name("admin2").departId(PLATFORM).build();
 
         String body = "{\"name\":\"奶糖\",\"originalPrice\":200}";
         this.mockMvc.perform(MockMvcRequestBuilders.put(PRODUCTID,1, 1580)
@@ -113,7 +113,7 @@ public class AdminProductControllerTest {
 
     @Test
     public void modiProductGivenNonExistId() throws Exception {
-        UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
+        UserToken user = UserToken.builder().id(2).name("admin2").departId(PLATFORM).build();
 
         String body = "{\"name\":\"奶糖\",\"originalPrice\":200}";
         this.mockMvc.perform(MockMvcRequestBuilders.put(PRODUCTID, 2,158011)
@@ -126,7 +126,7 @@ public class AdminProductControllerTest {
 
     @Test
     public void delProduct() throws Exception {
-        UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
+        UserToken user = UserToken.builder().id(2).name("admin2").departId(PLATFORM).build();
 
         this.mockMvc.perform(MockMvcRequestBuilders.delete(PRODUCTID, 2,1580)
                         .header("Authorization", JacksonUtil.toJson(user)))
@@ -143,7 +143,7 @@ public class AdminProductControllerTest {
 
     @Test
     public void delProductGivenNonExistId() throws Exception {
-        UserToken user = UserToken.builder().id(2L).name("admin2").departId(PLATFORM).build();
+        UserToken user = UserToken.builder().id(2).name("admin2").departId(PLATFORM).build();
 
         this.mockMvc.perform(MockMvcRequestBuilders.delete(PRODUCTID, 2,1580112)
                         .header("Authorization", JacksonUtil.toJson(user)))

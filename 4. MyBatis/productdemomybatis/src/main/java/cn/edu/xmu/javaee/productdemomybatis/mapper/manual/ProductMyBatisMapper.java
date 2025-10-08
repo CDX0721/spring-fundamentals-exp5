@@ -16,28 +16,26 @@ public interface ProductMyBatisMapper extends ProductMapper{
     @Select({
             "select",
             "`id`, `shop_id`, `category_id`, `template_id`, `name`, `original_price`, ",
-            "`weight`, `barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
-            "`modifier_name`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
+            "`weight`, `barcode`, `unit`, `origin_place`, `creator`, ",
+            "`modifier`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
             "`shop_logistic_id`, `free_threshold`",
             "from goods_product",
             "where `name` = #{name,jdbcType=VARCHAR}"
     })
     @Results(id="FullProductMap", value = {
-            @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
-            @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
+            @Result(column="id", property="id", jdbcType=JdbcType.INTEGER, id=true),
+            @Result(column="shop_id", property="shopId", jdbcType=JdbcType.INTEGER),
             @Result(column="name", property="name", jdbcType=JdbcType.VARCHAR),
-            @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.BIGINT),
-            @Result(column="weight", property="weight", jdbcType=JdbcType.BIGINT),
+            @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.INTEGER),
+            @Result(column="weight", property="weight", jdbcType=JdbcType.INTEGER),
             @Result(column="barcode", property="barcode", jdbcType=JdbcType.VARCHAR),
             @Result(column="unit", property="unit", jdbcType=JdbcType.VARCHAR),
             @Result(column="origin_place", property="originPlace", jdbcType=JdbcType.VARCHAR),
             @Result(column="commission_ratio", property="commissionRatio", jdbcType=JdbcType.INTEGER),
-            @Result(column="free_threshold", property="freeThreshold", jdbcType=JdbcType.BIGINT),
+            @Result(column="free_threshold", property="freeThreshold", jdbcType=JdbcType.INTEGER),
             @Result(column="status", property="status", jdbcType=JdbcType.SMALLINT),
-            @Result(column="creator_id", property="creatorId", jdbcType=JdbcType.BIGINT),
-            @Result(column="creator_name", property="creatorName", jdbcType=JdbcType.VARCHAR),
-            @Result(column="modifier_id", property="modifierId", jdbcType=JdbcType.BIGINT),
-            @Result(column="modifier_name", property="modifierName", jdbcType=JdbcType.VARCHAR),
+            @Result(column="creator", property="creator", jdbcType=JdbcType.VARCHAR),
+            @Result(column="modifier", property="modifier", jdbcType=JdbcType.VARCHAR),
             @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP),
             @Result(property =  "onSaleList", javaType = List.class, many =@Many(select="selectLastOnSaleByProductId"), column = "id"),
@@ -48,67 +46,62 @@ public interface ProductMyBatisMapper extends ProductMapper{
     @Select({
             "select",
             "`id`, `shop_id`, `category_id`, `template_id`, `name`, `original_price`, ",
-            "`weight`, `barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
-            "`modifier_name`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
+            "`weight`, `barcode`, `unit`, `origin_place`, `creator`, ",
+            "`modifier`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
             "`shop_logistic_id`, `free_threshold`",
             "from goods_product",
             "where `name` = #{name,jdbcType=VARCHAR} and `shop_id` = #{shopId}"
     })
     @ResultMap("FullProductMap")
-    List<ProductAllPo> getProductByShopIdAndName(Long shopId, String name);
+    List<ProductAllPo> getProductByShopIdAndName(Integer shopId, String name);
 
     @Select({
             "select",
             "`id`, `shop_id`, `category_id`, `template_id`, `name`, `original_price`, ",
-            "`weight`, `barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
-            "`modifier_name`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
+            "`weight`, `barcode`, `unit`, `origin_place`, `creator`, ",
+            "`modifier`, `gmt_create`, `gmt_modified`, `status`, `commission_ratio`, ",
             "`shop_logistic_id`, `free_threshold`",
             "from goods_product",
             "where `id` = #{id,jdbcType=BIGINT}"
     })
     @Results({
-            @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
-            @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
+            @Result(column="id", property="id", jdbcType=JdbcType.INTEGER, id=true),
+            @Result(column="shop_id", property="shopId", jdbcType=JdbcType.INTEGER),
             @Result(column="name", property="name", jdbcType=JdbcType.VARCHAR),
-            @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.BIGINT),
-            @Result(column="weight", property="weight", jdbcType=JdbcType.BIGINT),
+            @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.INTEGER),
+            @Result(column="weight", property="weight", jdbcType=JdbcType.INTEGER),
             @Result(column="barcode", property="barcode", jdbcType=JdbcType.VARCHAR),
             @Result(column="unit", property="unit", jdbcType=JdbcType.VARCHAR),
             @Result(column="origin_place", property="originPlace", jdbcType=JdbcType.VARCHAR),
             @Result(column="commission_ratio", property="commissionRatio", jdbcType=JdbcType.INTEGER),
-            @Result(column="free_threshold", property="freeThreshold", jdbcType=JdbcType.BIGINT),
+            @Result(column="free_threshold", property="freeThreshold", jdbcType=JdbcType.INTEGER),
             @Result(column="status", property="status", jdbcType=JdbcType.SMALLINT),
-            @Result(column="creator_id", property="creatorId", jdbcType=JdbcType.BIGINT),
-            @Result(column="creator_name", property="creatorName", jdbcType=JdbcType.VARCHAR),
-            @Result(column="modifier_id", property="modifierId", jdbcType=JdbcType.BIGINT),
-            @Result(column="modifier_name", property="modifierName", jdbcType=JdbcType.VARCHAR),
+            @Result(column="creator", property="creator", jdbcType=JdbcType.VARCHAR),
+            @Result(column="modifier", property="modifier", jdbcType=JdbcType.VARCHAR),
             @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP),
             @Result(property =  "onSaleList", javaType = List.class, many =@Many(select="selectLastOnSaleByProductId"), column = "id"),
             @Result(property =  "otherProduct", javaType = List.class, many =@Many(select="selectOtherProduct"), column = "id")
     })
-    ProductAllPo getProductById(Long id);
+    ProductAllPo getProductById(Integer id);
 
     @Select({
             "select",
-            "`id`, `product_id`, `price`, `begin_time`, `end_time`, `quantity`, `max_quantity`,`sku_sn`, `creator_id`, ",
-            "`creator_name`, `modifier_id`, `modifier_name`, `gmt_create`, `gmt_modified`",
+            "`id`, `product_id`, `price`, `begin_time`, `end_time`, `quantity`, `max_quantity`,`creator`, ",
+            "`modifier`, `gmt_create`, `gmt_modified`",
             "from goods_onsale",
             "where `product_id` = #{productId,jdbcType=BIGINT} and `begin_time` <= NOW() and `end_time` > NOW()"
     })
     @Results(id = "OnSaleMap", value = {
-            @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
-            @Result(column="product_id", property="productId", jdbcType=JdbcType.BIGINT),
-            @Result(column="price", property="price", jdbcType=JdbcType.BIGINT),
+            @Result(column="id", property="id", jdbcType=JdbcType.INTEGER, id=true),
+            @Result(column="product_id", property="productId", jdbcType=JdbcType.INTEGER),
+            @Result(column="price", property="price", jdbcType=JdbcType.INTEGER),
             @Result(column="begin_time", property="beginTime", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="end_time", property="endTime", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="quantity", property="quantity", jdbcType=JdbcType.INTEGER),
             @Result(column="max_quantity", property="maxQuantity", jdbcType=JdbcType.INTEGER),
-            @Result(column="sku_sn", property="skuSn", jdbcType=JdbcType.VARCHAR),
-            @Result(column="creator_id", property="creatorId", jdbcType=JdbcType.BIGINT),
-            @Result(column="creator_name", property="creatorName", jdbcType=JdbcType.VARCHAR),
-            @Result(column="modifier_id", property="modifierId", jdbcType=JdbcType.BIGINT),
-            @Result(column="modifier_name", property="modifierName", jdbcType=JdbcType.VARCHAR),
+            @Result(column="creator", property="creator", jdbcType=JdbcType.VARCHAR),
+            @Result(column="modifier", property="modifier", jdbcType=JdbcType.VARCHAR),
             @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP)
     })
@@ -117,27 +110,25 @@ public interface ProductMyBatisMapper extends ProductMapper{
     @Select({
             "select",
             "A.id as id,`shop_id`, `name`, `original_price`, `weight`, ",
-            "`barcode`, `unit`, `origin_place`, `creator_id`, `creator_name`, `modifier_id`, ",
-            "`modifier_name`, `gmt_create`, `gmt_modified`",
+            "`barcode`, `unit`, `origin_place`, A.creator as `creator`, A.modifier as `modifier`, ",
+            "A.gmt_create as `gmt_create`, A.gmt_modified as `gmt_modified`",
             "from goods_product A",
             "inner join goods_goods B on A.id = B.relate_product_id",
-            "where B.product_id= #{productId,jdbcType=BIGINT}"
+            "where B.product_id= #{productId,jdbcType=INTEGER}"
     })
     @Results(id = "ProductMap", value = {
-            @Result(column="id", property="id", jdbcType=JdbcType.BIGINT, id=true),
-            @Result(column="shop_id", property="shopId", jdbcType=JdbcType.BIGINT),
+            @Result(column="id", property="id", jdbcType=JdbcType.INTEGER, id=true),
+            @Result(column="shop_id", property="shopId", jdbcType=JdbcType.INTEGER),
             @Result(column="name", property="name", jdbcType=JdbcType.VARCHAR),
-            @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.BIGINT),
-            @Result(column="weight", property="weight", jdbcType=JdbcType.BIGINT),
+            @Result(column="original_price", property="originalPrice", jdbcType=JdbcType.INTEGER),
+            @Result(column="weight", property="weight", jdbcType=JdbcType.INTEGER),
             @Result(column="barcode", property="barcode", jdbcType=JdbcType.VARCHAR),
             @Result(column="unit", property="unit", jdbcType=JdbcType.VARCHAR),
             @Result(column="origin_place", property="originPlace", jdbcType=JdbcType.VARCHAR),
-            @Result(column="creator_id", property="creatorId", jdbcType=JdbcType.BIGINT),
-            @Result(column="creator_name", property="creatorName", jdbcType=JdbcType.VARCHAR),
-            @Result(column="modifier_id", property="modifierId", jdbcType=JdbcType.BIGINT),
-            @Result(column="modifier_name", property="modifierName", jdbcType=JdbcType.VARCHAR),
+            @Result(column="creator", property="creator", jdbcType=JdbcType.VARCHAR),
+            @Result(column="modifier", property="modifier", jdbcType=JdbcType.VARCHAR),
             @Result(column="gmt_create", property="gmtCreate", jdbcType=JdbcType.TIMESTAMP),
             @Result(column="gmt_modified", property="gmtModified", jdbcType=JdbcType.TIMESTAMP)
     })
-    ProductPo selectOtherProduct(Long productId);
+    ProductPo selectOtherProduct(Integer productId);
 }

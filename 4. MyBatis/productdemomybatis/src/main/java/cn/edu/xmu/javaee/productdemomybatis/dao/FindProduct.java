@@ -14,7 +14,7 @@ public interface FindProduct {
      * @param productId 产品id
      * @return Product对象，带关联的Product返回
      */
-    Product findById(Long shopId, Long productId) throws BusinessException;
+    Product findById(Integer shopId, Integer productId) throws BusinessException;
 
     /**
      * 用名称寻找Product对象
@@ -22,6 +22,6 @@ public interface FindProduct {
      * @param name 名称
      * @return Product对象列表，带关联的Product返回
      */
-    List<Product> retrieveByName(Long shopId, String name) throws BusinessException;
+    List<Product> retrieveByName(Integer shopId, String name) throws BusinessException;
 
 }

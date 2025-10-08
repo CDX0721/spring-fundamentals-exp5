@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -23,9 +24,9 @@ public class ProductAllPo {
     /**
      * 代理对象
      */
-    private Long id;
+    private Integer id;
 
-    private Long shopId;
+    private Integer shopId;
 
     private List<ProductPo> otherProduct;
 
@@ -33,9 +34,9 @@ public class ProductAllPo {
 
     private String name;
 
-    private Long originalPrice;
+    private Integer originalPrice;
 
-    private Long weight;
+    private Integer weight;
 
     private String barcode;
 
@@ -53,7 +54,7 @@ public class ProductAllPo {
 
     private Integer commissionRatio;
 
-    private Long freeThreshold;
+    private Integer freeThreshold;
 
     private Byte status;
 

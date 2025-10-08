@@ -43,7 +43,7 @@ public class SeparateProductDao implements FindProduct{
      * @param productId 产品id
      * @return Product对象，带关联的Product返回
      */
-    public Product findById(Long shopId, Long productId) throws BusinessException {
+    public Product findById(Integer shopId, Integer productId) throws BusinessException {
         Product product = null;
         try {
             ProductPo productPo = this.findPoById(shopId,productId);
@@ -62,7 +62,7 @@ public class SeparateProductDao implements FindProduct{
      * @param name 名称
      * @return Product对象列表，带关联的Product返回
      */
-    public List<Product> retrieveByName(Long shopId, String name) throws BusinessException {
+    public List<Product> retrieveByName(Integer shopId, String name) throws BusinessException {
         List<Product> productList = new ArrayList<>();
         ProductPoExample example = Common.createExampleByShopIdAndName(shopId, name);
         try {
@@ -82,7 +82,7 @@ public class SeparateProductDao implements FindProduct{
         return productList;
     }
 
-    private ProductPo findPoById(Long shopId, Long productId){
+    private ProductPo findPoById(Integer shopId, Integer productId){
         ProductPo productPo = this.productPoMapper.selectByPrimaryKey(productId);
         if (Objects.isNull(productPo)) {
             String[] objects = new String[] {"${product}", productId.toString()};
@@ -127,7 +127,7 @@ public class SeparateProductDao implements FindProduct{
         GoodsPoExample.Criteria criteria = example.createCriteria();
         criteria.andProductIdEqualTo(productPo.getId());
         List<GoodsPo> goodsPos = this.goodsPoMapper.selectByExample(example);
-        List<Long> productIds = goodsPos.stream().map(GoodsPo::getRelateProductId).collect(Collectors.toList());
+        List<Integer> productIds = goodsPos.stream().map(GoodsPo::getRelateProductId).collect(Collectors.toList());
         ProductPoExample productPoExample = new ProductPoExample();
         ProductPoExample.Criteria criteria2 = productPoExample.createCriteria();
         criteria2.andIdIn(productIds);
