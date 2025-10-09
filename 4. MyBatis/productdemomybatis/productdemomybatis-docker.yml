@@ -30,6 +30,10 @@ services:
     image: swr.cn-north-4.myhuaweicloud.com/oomall-javaee/productdemomybatis:0.0.1-SNAPSHOT
     networks:
       - javaee-proxy
+    ports:
+      - target: 8080 # Container port (Traefik web entry point)
+        published: 8080 # Host port exposed on the nodes
+        protocol: tcp
     volumes:
       - /root/logs:/app/logs
     environment:
