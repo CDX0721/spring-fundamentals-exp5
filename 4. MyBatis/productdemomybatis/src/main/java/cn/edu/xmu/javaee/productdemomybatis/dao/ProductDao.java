@@ -167,6 +167,7 @@ public class ProductDao implements FindProduct,InitializingBean {
     @Override
     public void afterPropertiesSet() throws Exception {
         String daoBean = this.applicationConfig.getMybatis();
+        log.info("the application initialized with {}", daoBean);
         this.findProduct = this.applicationContext.getBean(daoBean, FindProduct.class);
     }
 

@@ -38,6 +38,7 @@ services:
       - /root/logs:/app/logs
     environment:
       - productdemomybatis.mybatis=mybatis
+      - spring.datasource.password=123456
     deploy:
       mode: replicated
       replicas: 1
