@@ -178,20 +178,42 @@
         </plugins>
     </build>
 
-    <!--    maven的仓库-->
+    <!--    maven的仓库 - 优化顺序，阿里云优先 -->
     <repositories>
+        <!-- 阿里云公共仓库 - 速度快，资源全 -->
         <repository>
-            <id>kunpengmaven</id>
-            <name>kunpeng maven</name>
-            <url>https://mirrors.huaweicloud.com/kunpeng/maven/</url>
+            <id>aliyunpublic</id>
+            <name>aliyun public</name>
+            <url>https://maven.aliyun.com/repository/public</url>
             <releases>
                 <enabled>true</enabled>
             </releases>
             <snapshots>
-                <enabled>true</enabled>
+                <enabled>false</enabled>
             </snapshots>
         </repository>
-        <!-- 其他 repository，配置其他Maven中央仓库，以华为云 Maven为例 -->
+
+        <!-- 阿里云中央仓库 -->
+        <repository>
+            <id>alimaven</id>
+            <name>aliyun maven central</name>
+            <url>https://maven.aliyun.com/repository/central</url>
+        </repository>
+
+        <!-- Spring相关依赖 -->
+        <repository>
+            <id>spring</id>
+            <name>aliyun spring</name>
+            <url>https://maven.aliyun.com/repository/spring</url>
+        </repository>
+
+        <repository>
+            <id>spring-plugin</id>
+            <name>aliyun spring plugin</name>
+            <url>https://maven.aliyun.com/repository/spring-plugin</url>
+        </repository>
+
+        <!-- 华为云作为备用 -->
         <repository>
             <id>huaweicloud</id>
             <name>huaweicloud maven</name>
@@ -202,24 +224,15 @@
         </repository>
 
         <repository>
-            <id>alimaven</id>
-            <name>aliyun maven</name>
-            <url>https://maven.aliyun.com/repository/central</url>
-        </repository>
-
-        <repository>
-            <id>aliyunpublic</id>
-            <url>https://maven.aliyun.com/repository/public</url>
-        </repository>
-
-        <repository>
-            <id>spring</id>
-            <url>https://maven.aliyun.com/repository/spring</url>
-        </repository>
-
-        <repository>
-            <id>spring-plugin</id>
-            <url>https://maven.aliyun.com/repository/spring-plugin</url>
+            <id>kunpengmaven</id>
+            <name>kunpeng maven</name>
+            <url>https://mirrors.huaweicloud.com/kunpeng/maven/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
         </repository>
 
     </repositories>
