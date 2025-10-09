@@ -37,3 +37,9 @@ services:
     deploy:
       mode: replicated
       replicas: 1
+
+networks:
+  javaee-proxy:
+    driver: overlay
+    attachable: true
+    external: true

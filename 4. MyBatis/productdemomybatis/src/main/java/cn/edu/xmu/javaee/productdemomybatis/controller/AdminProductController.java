@@ -54,13 +54,16 @@ public class AdminProductController {
                                     @RequestBody @Validated(value = NewGroup.class) ProductDto dto, HttpServletRequest request, HttpServletResponse response) {
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         log.debug("createDraft: dto = {}",dto);
-
-        String authorization = request.getHeader("Authorization");
-        UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
-        this.requestVariables.setUser(user);
-
         ReturnObject retObj = null;
         try{
+            String authorization = request.getHeader("Authorization");
+            if (Objects.nonNull(authorization)) {
+                UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
+                this.requestVariables.setUser(user);
+            }else{
+                throw new BusinessException(ReturnNo.AUTH_NEED_LOGIN);
+            }
+
             Product product = CloneFactory.copy(new Product(), dto);
             product.setShopId(shopId);
             ProductVo retProduct = this.productService.createProduct(product);
@@ -78,10 +81,15 @@ public class AdminProductController {
 
         log.debug("getProductById: shopId = {}, id = {}",shopId, id);
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
-        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
-        this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try {
+            String authorization = request.getHeader("Authorization");
+            if (Objects.nonNull(authorization)) {
+                UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
+                this.requestVariables.setUser(user);
+            }else{
+                throw new BusinessException(ReturnNo.AUTH_NEED_LOGIN);
+            }
 
             Product product = productService.retrieveSimpleProductByID(shopId, id);
             ProductVo productVo = CloneFactory.copy(new ProductVo(), product);
@@ -99,10 +107,16 @@ public class AdminProductController {
     @GetMapping("/products")
     public ReturnObject searchProductByName(@PathVariable Integer shopId, @RequestParam String name, HttpServletRequest request, HttpServletResponse response) {
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
-        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
-        this.requestVariables.setUser(user);
         ReturnObject retObj = null;
         try{
+            String authorization = request.getHeader("Authorization");
+            if (Objects.nonNull(authorization)) {
+                UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
+                this.requestVariables.setUser(user);
+            }else{
+                throw new BusinessException(ReturnNo.AUTH_NEED_LOGIN);
+            }
+
             List<ProductVo> data = this.productService.CustomerProductVo(shopId, name);
             retObj = new ReturnObject(ReturnNo.OK, messageSourceAccessor.getMessage(ReturnNo.OK.getMessage()), data);
         }
@@ -117,9 +131,15 @@ public class AdminProductController {
     public ReturnObject modiProduct(@PathVariable Integer id, @RequestBody @Validated(UpdateGroup.class) ProductDto productDto, HttpServletRequest request, HttpServletResponse response){
         ReturnObject retObj = null;
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
-        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
-        this.requestVariables.setUser(user);
         try{
+            String authorization = request.getHeader("Authorization");
+            if (Objects.nonNull(authorization)) {
+                UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
+                this.requestVariables.setUser(user);
+            }else{
+                throw new BusinessException(ReturnNo.AUTH_NEED_LOGIN);
+            }
+
             Product product = CloneFactory.copy(new Product(), productDto);;
             product.setId(id);
             productService.modifyProduct(product);
@@ -137,9 +157,14 @@ public class AdminProductController {
     public ReturnObject delProduct(@PathVariable("id") Integer id, HttpServletRequest request, HttpServletResponse response) {
         ReturnObject retObj = null;
         MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
-        UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
-        this.requestVariables.setUser(user);
         try{
+            String authorization = request.getHeader("Authorization");
+            if (Objects.nonNull(authorization)) {
+                UserToken user = JacksonUtil.toObj(authorization, UserToken.class);
+                this.requestVariables.setUser(user);
+            }else{
+                throw new BusinessException(ReturnNo.AUTH_NEED_LOGIN);
+            }
             productService.deleteProduct(id);
             retObj = new ReturnObject(ReturnNo.OK, messageSourceAccessor.getMessage(ReturnNo.OK.getMessage()));
         }
