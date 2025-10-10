@@ -39,9 +39,9 @@ services:
     deploy:
       mode: replicated
       replicas: 1
-    labels:
-      - "productdemomybatis.mybatis=mybatis"
-      - "spring.datasource.password=123456"
+    command:
+      - productdemomybatis.mybatis=mybatis
+      - spring.datasource.password=123456
 
 
 networks:
