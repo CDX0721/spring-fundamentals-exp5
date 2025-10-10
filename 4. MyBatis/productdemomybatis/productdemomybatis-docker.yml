@@ -40,8 +40,8 @@ services:
       mode: replicated
       replicas: 1
     command:
-      - productdemomybatis.mybatis=mybatis
-      - spring.datasource.password=123456
+      - "--productdemomybatis.mybatis=mybatis"
+      - "--spring.datasource.password=123456"
 
 
 networks:
