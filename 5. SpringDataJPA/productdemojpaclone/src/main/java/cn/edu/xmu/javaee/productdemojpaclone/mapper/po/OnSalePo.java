@@ -64,7 +64,4 @@ public class OnSalePo {
     private Integer maxQuantity;
 
     private Byte invalid;
-
-    private String skuSn;
-
 }
