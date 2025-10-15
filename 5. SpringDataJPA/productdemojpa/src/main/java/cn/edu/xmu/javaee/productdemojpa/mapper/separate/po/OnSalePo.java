@@ -65,6 +65,4 @@ public class OnSalePo {
 
     private Byte invalid;
 
-    private String skuSn;
-
 }

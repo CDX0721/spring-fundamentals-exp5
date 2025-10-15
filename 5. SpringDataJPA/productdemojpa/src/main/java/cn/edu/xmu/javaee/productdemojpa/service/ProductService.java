@@ -41,6 +41,7 @@ public class ProductService {
         assert shopId != null && id != null;
         log.debug("retrieveSimpleProductByID: shopId = {}, id = {}",shopId, id);
         Product product = this.productDao.findSimpleProductById(shopId, id);
+        log.debug("retrieveSimpleProductByID: product = {}",product);
         return CloneFactory.copy(new ProductVo(), product);
     }
 

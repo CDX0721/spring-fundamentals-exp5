@@ -87,8 +87,6 @@ public class CloneFactory {
     }
 
     public static ProductVo copy(ProductVo target, Product source){
-        UserToken creator = JacksonUtil.toObj(source.getCreator(), UserToken.class);
-
         target = ProductVo.builder().id(source.getId()).name(source.getName()).unit(source.getUnit()).originalPrice(source.getOriginalPrice()).barcode(source.getBarcode())
                 .weight(source.getWeight()).originPlace(source.getOriginPlace()).creator(source.getCreator()).modifier(source.getModifier())
                 .gmtCreate(source.getGmtCreate()).gmtModified(source.getGmtModified()).shopId(source.getShopId()).build();
