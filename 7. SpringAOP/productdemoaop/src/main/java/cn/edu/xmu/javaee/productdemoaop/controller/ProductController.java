@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,18 +33,16 @@ public class ProductController {
 
     @GetMapping("{id}")
     public ReturnObject getProductById(@PathVariable("id") Long id, HttpServletRequest request, HttpServletResponse response) {
-        Locale locale = request.getLocale();
         log.debug("getProductById: id = {} " ,id);
         CustomerProductVo product = this.productService.retrieveProductByID(PLATFORM, id);
-        ReturnObject retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), product);
+        ReturnObject retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, LocaleContextHolder.getLocale()), product);
         return  retObj;
     }
 
     @GetMapping("")
     public ReturnObject searchProductByName(@RequestParam String name, HttpServletRequest request, HttpServletResponse response) {
-        Locale locale = request.getLocale();
         List<CustomerProductVo> data = this.productService.retrieveCustomerProductByName(PLATFORM, name);
-        ReturnObject retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
+        ReturnObject retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, LocaleContextHolder.getLocale()), data);
         return  retObj;
     }
 }

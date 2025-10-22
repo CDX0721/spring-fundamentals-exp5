@@ -17,8 +17,11 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -26,9 +29,13 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static cn.edu.xmu.javaee.core.model.Constants.BEGIN_TIME;
 import static cn.edu.xmu.javaee.core.model.Constants.END_TIME;
+import static cn.edu.xmu.javaee.core.util.Common.getI18nMessage;
 
 /**
  * 用于控制器方面的Aspect
@@ -62,8 +69,7 @@ public class ControllerAspect {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
         HttpServletResponse response = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getResponse();
 
-        Locale locale = request.getLocale();
-        this.requestVariables.setLocale(locale);
+        MessageSourceAccessor messageSourceAccessor = new MessageSourceAccessor(this.messageSource, LocaleContextHolder.getLocale());
         String Authorization = request.getHeader("Authorization");
         if (Objects.nonNull(Authorization) && !Authorization.isEmpty() && !Authorization.isBlank()) {
             UserToken user = JacksonUtil.toObj(request.getHeader("Authorization"), UserToken.class);
@@ -78,7 +84,7 @@ public class ControllerAspect {
             retVal = (ReturnObject) jp.proceed(newArgs);
         } catch (BusinessException exception) {
             log.info("doAround: BusinessException， errno = {}", exception.getErrno());
-            retVal = new ReturnObject(exception.getErrno(), this.getI18nMessage(exception,locale));
+            retVal = new ReturnObject(exception.getErrno(), this.getI18nMessage(exception,messageSourceAccessor));
         }
 
         ReturnNo code = retVal.getCode();
@@ -124,6 +130,7 @@ public class ControllerAspect {
             case FIELD_NOTVALID:
             case IMG_FORMAT_ERROR:
             case IMG_SIZE_EXCEED:
+            case PARAMETER_MISSED:
             case INCONSISTENT_DATA:
                 // 400
                 response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
@@ -140,6 +147,33 @@ public class ControllerAspect {
         response.setContentType("application/json;charset=UTF-8");
     }
 
+    /**
+     * 获得国际化的message
+     * @param e 错误Exception
+     * @return 国际化的信息
+     */
+    private String getI18nMessage(BusinessException e, MessageSourceAccessor messageSourceAccessor) {
+        String message = e.getMessage();
+        String errMsg = e.getErrno().getMessage();
+        if (Objects.isNull(message)) {
+            message = messageSourceAccessor.getMessage(errMsg);
+        }else{
+            if (StringUtils.startsWithIgnoreCase(message, "[") && StringUtils.endsWithIgnoreCase(message, "]")) {
+                //Array
+                Pattern pattern = Pattern.compile("\\$\\{(.*?)\\}");
+                List<String> args = JacksonUtil.parseObjectList(message, String.class).stream().map(arg -> {
+                    Matcher matcher = pattern.matcher(arg);
+                    String parsedArg = arg;
+                    if (matcher.find()) {
+                        parsedArg =  messageSourceAccessor.getMessage(matcher.group(1));
+                    }
+                    return parsedArg;
+                }).collect(Collectors.toList());
+                message = messageSourceAccessor.getMessage(errMsg, args.toArray());
+            }
+        }
+        return message;
+    }
     /**
      * 设置默认的page = 1和pageSize = 10
      * 防止客户端发过来pagesize过大的请求
@@ -216,25 +250,4 @@ public class ControllerAspect {
         }
         return args;
     }
-
-    /**
-     * 获得国际化的message
-     * @param e 错误Exception
-     * @return 国际化的信息
-     */
-    private String getI18nMessage(BusinessException e, Locale locale) {
-        String message = e.getMessage();
-        String errMsg = e.getErrno().getMessage();
-        if (Objects.isNull(message)) {
-            message = messageSource.getMessage(errMsg, null, locale);
-        }else{
-            log.debug("getI18nMessage: message = {}", message);
-            List<String> obj = JacksonUtil.parseObjectList(message, String.class);
-            if (Objects.nonNull(obj)) {
-                message = messageSource.getMessage(errMsg, obj.toArray(), locale);
-            }
-        }
-        return message;
-    }
-
 }

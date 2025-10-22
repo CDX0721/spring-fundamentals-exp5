@@ -39,7 +39,6 @@ public class ProductDao{
     private final ProductPoMapper productPoMapper;
     private final OnSaleDao onSaleDao;
     private final GoodsPoMapper goodsPoMapper;
-    private final MessageSource messageSource;
     private final RequestVariables requestVariables;
 
     /**
@@ -209,10 +208,10 @@ public class ProductDao{
         Locale locale = this.requestVariables.getLocale();
         Optional<ProductPo> ret = this.productPoMapper.findById(productId);
         ProductPo productPo = ret.orElseThrow(() ->
-                new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {messageSource.getMessage("product", null, locale), productId.toString()})));
+                new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {"${product}", productId.toString()})));
         log.debug("findPoById: shopId = {}, productPo = {}", shopId, productPo);
         if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
-            String[] objects = new String[] {messageSource.getMessage("product", null, locale), productId.toString(), shopId.toString()};
+            String[] objects = new String[] {"${product}", productId.toString(), shopId.toString()};
             throw new BusinessException(ReturnNo.RESOURCE_ID_OUTSCOPE, JacksonUtil.toJson(objects));
         }
         return productPo;

@@ -13,6 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,20 +37,18 @@ public class AdminProductController {
     @PostMapping("/products")
     public ReturnObject createDraft(@PathVariable Long shopId,
                                     @RequestBody @Validated(value = NewGroup.class) ProductDto dto, HttpServletRequest request) {
-        Locale locale = request.getLocale();
-        log.debug("createDraft: dto = {}, locale = {}",dto, locale);
+        log.debug("createDraft: dto = {}",dto);
         Product product = CloneFactory.copy(new Product(), dto);
         product.setShopId(shopId);
         ProductVo retProduct = this.productService.createProduct(product);
-        ReturnObject retObj  = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, locale), retProduct);
+        ReturnObject retObj  = new ReturnObject(ReturnNo.CREATED, messageSource.getMessage(ReturnNo.CREATED.getMessage(), null, LocaleContextHolder.getLocale()), retProduct);
         return  retObj;
     }
 
     @GetMapping("/products/{id}")
     public ReturnObject getProductById(@PathVariable Long shopId, @PathVariable("id") Long id,HttpServletRequest request) {
-        Locale locale = request.getLocale();
         ProductVo productVo = this.productService.retrieveSimpleProductByID(shopId, id);
-        ReturnObject retObj  = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), productVo);
+        ReturnObject retObj  = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, LocaleContextHolder.getLocale()), productVo);
         return  retObj;
     }
 
@@ -57,28 +56,25 @@ public class AdminProductController {
 
     @GetMapping("/products")
     public ReturnObject searchProductByName(@PathVariable Long shopId, @RequestParam String name, HttpServletRequest request) {
-        Locale locale = request.getLocale();
         List<ProductVo> data = this.productService.retrieveProductByName(shopId, name);
-        ReturnObject retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale), data);
+        ReturnObject retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, LocaleContextHolder.getLocale()), data);
         return  retObj;
     }
 
     @PutMapping("/products/{id}")
     public ReturnObject modiProduct(@PathVariable Long id, @RequestBody @Validated(UpdateGroup.class) ProductDto productDto, HttpServletRequest request){
-        Locale locale = request.getLocale();
         Product product = CloneFactory.copy(new Product(), productDto);;
         product.setId(id);
         this.productService.modifyProduct(product);
-        ReturnObject retObj  = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale));
+        ReturnObject retObj  = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, LocaleContextHolder.getLocale()));
         return  retObj;
 
     }
 
     @DeleteMapping("/products/{id}")
     public ReturnObject delProduct(@PathVariable("id") Long id, HttpServletRequest request) {
-        Locale locale = request.getLocale();
         this.productService.deleteProduct(id);
-        ReturnObject retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, locale));
+        ReturnObject retObj = new ReturnObject(ReturnNo.OK, this.messageSource.getMessage(ReturnNo.OK.getMessage(), null, LocaleContextHolder.getLocale()));
         return  retObj;
     }
 }
