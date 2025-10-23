@@ -4,6 +4,7 @@ package cn.edu.xmu.javaee.core.aop;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
+import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -13,10 +14,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Aspect
-@Component
+@Slf4j
 public class DaoAspect {
-
-    private final Logger logger = LoggerFactory.getLogger(DaoAspect.class);
 
     @Around("cn.edu.xmu.javaee.core.aop.CommonPointCuts.daos()")
     public Object doAround(ProceedingJoinPoint jp) throws Throwable {
@@ -27,12 +26,12 @@ public class DaoAspect {
 
         try {
             obj = jp.proceed();
-            logger.debug("doAround: obj = {}, method = {}", target, ms.getName());
+            log.debug("doAround: obj = {}, method = {}", target, ms.getName());
         } catch(BusinessException e){
             throw e;
         }
         catch (Exception exception) {
-            logger.error("doAround: obj = {}, method = {}, e = {}", target, ms.getName(), exception);
+            log.error("doAround: obj = {}, method = {}, e = {}", target, ms.getName(), exception);
             throw new BusinessException(ReturnNo.INTERNAL_SERVER_ERR, exception.getMessage());
         }
         return obj;

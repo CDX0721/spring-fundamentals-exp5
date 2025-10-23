@@ -4,7 +4,6 @@ package cn.edu.xmu.javaee.core.aop;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 
-@Aspect
 public class CommonPointCuts {
 
     @Pointcut("execution(public cn.edu.xmu.javaee.core.model.ReturnObject cn.edu.xmu..controller..*.*(..))")

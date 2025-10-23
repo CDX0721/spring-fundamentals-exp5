@@ -41,7 +41,6 @@ import static cn.edu.xmu.javaee.core.util.Common.getI18nMessage;
  * 用于控制器方面的Aspect
  */
 @Aspect
-@Component
 @Order(10)
 @Slf4j
 @RequiredArgsConstructor
