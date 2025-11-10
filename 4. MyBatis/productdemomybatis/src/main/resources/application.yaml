@@ -7,7 +7,11 @@ management:
 server:
   #服务端口号
   port: 8080
-
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 10
+      
 spring:
   datasource:
     #JDBC驱动
