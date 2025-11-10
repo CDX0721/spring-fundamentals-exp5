@@ -142,18 +142,20 @@ public class SortWordFirstTest {
                     int penalty = w.contains("s")?7:0;
                     return base + bonus - penalty;
                 };
-        Function<Integer, List<String>> highScoreFunc = SortWordFirst.highScoreWordsCurry(this.words).apply(scoreFunction);
+        Function<Function<String, Integer>, Function<Integer, List<String>>> wordFunc = SortWordFirst.highScoreWordsCurry(this.words);
+        Function<Integer, List<String>> highScoreFunc = wordFunc.apply(scoreFunction);
         List<String> highWords = highScoreFunc.apply(1);
         assertEquals("java",highWords.get(0));
         assertEquals(1, highWords.size());
 
+        highScoreFunc = wordFunc.apply(scoreFunction);
         highWords = highScoreFunc.apply(0);
         assertEquals("ada",highWords.get(0));
         assertEquals("scala",highWords.get(1));
         assertEquals("java",highWords.get(2));
         assertEquals(3, highWords.size());
 
-        highWords = highScoreFunc.apply(5);
+        highWords = SortWordFirst.highScoreWordsCurry(this.words).apply(scoreFunction).apply(5);
         assertEquals(0, highWords.size());
     }
 
