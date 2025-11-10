@@ -107,6 +107,7 @@ public class SortWordFirstTest {
         assertEquals(0, highWords.size());
     }
 
+
     @Test
     public void scoreWords(){
         Function<String, Integer> scoreFunction =
@@ -116,7 +117,7 @@ public class SortWordFirstTest {
                     int penalty = w.contains("s")?7:0;
                     return base + bonus - penalty;
                 };
-        FiltWord filtWordFunc = SortWordFirst.scoreWords(this.words, scoreFunction);
+        FiltWord filtWordFunc = SortWordFirst.highScoreWords(this.words, scoreFunction);
         List<String> highWords = filtWordFunc.filter(1);
 
         assertEquals("java",highWords.get(0));
@@ -130,6 +131,30 @@ public class SortWordFirstTest {
 
         highWords = filtWordFunc.filter(5);
         assertEquals(0, highWords.size());
-
     }
+
+    @Test
+    public void highScoreWordsCurry(){
+        Function<String, Integer> scoreFunction =
+                w -> {
+                    int base = w.replaceAll("a", "").length();
+                    int bonus = w.contains("c")?5:0;
+                    int penalty = w.contains("s")?7:0;
+                    return base + bonus - penalty;
+                };
+        Function<Integer, List<String>> highScoreFunc = SortWordFirst.highScoreWordsCurry(this.words).apply(scoreFunction);
+        List<String> highWords = highScoreFunc.apply(1);
+        assertEquals("java",highWords.get(0));
+        assertEquals(1, highWords.size());
+
+        highWords = highScoreFunc.apply(0);
+        assertEquals("ada",highWords.get(0));
+        assertEquals("scala",highWords.get(1));
+        assertEquals("java",highWords.get(2));
+        assertEquals(3, highWords.size());
+
+        highWords = highScoreFunc.apply(5);
+        assertEquals(0, highWords.size());
+    }
+
 }

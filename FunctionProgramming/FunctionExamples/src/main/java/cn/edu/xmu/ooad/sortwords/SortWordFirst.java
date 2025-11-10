@@ -78,17 +78,17 @@ public class SortWordFirst {
      * @param scoreFunction 计分函数
      * @return 函数
      */
-    public static FiltWord scoreWords(List<String> words, Function<String, Integer> scoreFunction){
+    public static FiltWord highScoreWords(List<String> words, Function<String, Integer> scoreFunction){
         return score ->
                 words.stream().filter(w -> scoreFunction.apply(w) > score).collect(Collectors.toUnmodifiableList());
     }
 
-    public static FiltWord words(List<String> words){
-        return score ->
-            scoreFunc ->
-                    words.stream().filter(w -> scoreFunc.apply(w) > score).collect(Collectors.toUnmodifiableList());
-
-
+    public static Function<Function<String, Integer>, Function<Integer, List<String>>> highScoreWordsCurry(List<String> words) {
+        return scoreFunction ->
+                score ->
+                        words.stream()
+                                .filter(w -> scoreFunction.apply(w) > score)
+                                .collect(Collectors.toUnmodifiableList());
     }
 
 }
