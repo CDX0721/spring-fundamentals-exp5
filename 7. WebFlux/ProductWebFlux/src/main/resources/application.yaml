@@ -1,0 +1,29 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+spring:
+  application:
+    name: ProductDemo
+  messages:
+    basename: "i18n/messages"
+    fallback-to-system-locale: false
+    encoding: UTF-8
+
+
+server:
+  port: 8080
+  tomcat:
+    threads:
+      #最大工作线程数
+      max: 1000
+      #最小工作线程数
+      min-spare: 10
+
+logging:
+  charset:
+    console: UTF-8
+  level:
+    cn.edu.xmu.core: debug
+    cn.edu.xmu.javaee: debug
