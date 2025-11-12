@@ -55,6 +55,7 @@ public class SortWordFirstTest {
 
     @Test
     public void rankWithLambdaScoreFunction(){
+        //非a字母数计分
         Function<String, Integer> scoreFunction =
                 w -> w.replaceAll("a", "").length();
         List<String> ranked = SortWordFirst.rankWithScoreFunc(this.words, scoreFunction);
@@ -68,6 +69,7 @@ public class SortWordFirstTest {
 
     @Test
     public void rankWithLambdaScoreFunctionGivenNewScoreFunc(){
+        //非a字母数计分，包含c+5,包含s-7
         Function<String, Integer> scoreFunction =
                 w -> {
                     int base = w.replaceAll("a", "").length();
@@ -148,12 +150,16 @@ public class SortWordFirstTest {
         assertEquals("java",highWords.get(0));
         assertEquals(1, highWords.size());
 
-        highScoreFunc = wordFunc.apply(scoreFunction);
+        Function<String, Integer> oldScoreFunction = w -> w.replaceAll("a", "").length();
+        highScoreFunc = wordFunc.apply(oldScoreFunction);
         highWords = highScoreFunc.apply(0);
-        assertEquals("java",highWords.get(0));
-        assertEquals("ada",highWords.get(1));
+        assertEquals("haskell",highWords.get(0));
+        assertEquals("rust",highWords.get(1));
         assertEquals("scala",highWords.get(2));
-        assertEquals(3, highWords.size());
+        assertEquals("java",highWords.get(3));
+        assertEquals("ada",highWords.get(4));
+
+        assertEquals(5, highWords.size());
 
         highWords = SortWordFirst.highScoreWordsCurry(this.words).apply(scoreFunction).apply(5);
         assertEquals(0, highWords.size());
