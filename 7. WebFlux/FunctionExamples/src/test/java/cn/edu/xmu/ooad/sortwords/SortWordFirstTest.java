@@ -98,9 +98,9 @@ public class SortWordFirstTest {
         assertEquals(1, highWords.size());
 
         highWords = SortWordFirst.highScoreWords(this.words, scoreFunction, 0);
-        assertEquals("ada",highWords.get(0));
-        assertEquals("scala",highWords.get(1));
-        assertEquals("java",highWords.get(2));
+        assertEquals("java",highWords.get(0));
+        assertEquals("ada",highWords.get(1));
+        assertEquals("scala",highWords.get(2));
         assertEquals(3, highWords.size());
 
         highWords = SortWordFirst.highScoreWords(this.words, scoreFunction, 5);
@@ -124,9 +124,9 @@ public class SortWordFirstTest {
         assertEquals(1, highWords.size());
 
         highWords = filtWordFunc.filter(0);
-        assertEquals("ada",highWords.get(0));
-        assertEquals("scala",highWords.get(1));
-        assertEquals("java",highWords.get(2));
+        assertEquals("java",highWords.get(0));
+        assertEquals("ada",highWords.get(1));
+        assertEquals("scala",highWords.get(2));
         assertEquals(3, highWords.size());
 
         highWords = filtWordFunc.filter(5);
@@ -150,9 +150,9 @@ public class SortWordFirstTest {
 
         highScoreFunc = wordFunc.apply(scoreFunction);
         highWords = highScoreFunc.apply(0);
-        assertEquals("ada",highWords.get(0));
-        assertEquals("scala",highWords.get(1));
-        assertEquals("java",highWords.get(2));
+        assertEquals("java",highWords.get(0));
+        assertEquals("ada",highWords.get(1));
+        assertEquals("scala",highWords.get(2));
         assertEquals(3, highWords.size());
 
         highWords = SortWordFirst.highScoreWordsCurry(this.words).apply(scoreFunction).apply(5);

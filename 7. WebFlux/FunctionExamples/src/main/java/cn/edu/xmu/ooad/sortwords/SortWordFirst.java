@@ -69,7 +69,9 @@ public class SortWordFirst {
      * @return 排序的单词列表
      */
     public static List<String> highScoreWords(List<String> words, Function<String, Integer> scoreFunction, int score){
-        return words.stream().filter(w -> scoreFunction.apply(w) > score).collect(Collectors.toUnmodifiableList());
+        return words.stream().filter(w -> scoreFunction.apply(w) > score)
+                .sorted( (w1, w2)-> Integer.compare(scoreFunction.apply(w2), scoreFunction.apply(w1)))
+                .collect(Collectors.toUnmodifiableList());
     }
 
     /**

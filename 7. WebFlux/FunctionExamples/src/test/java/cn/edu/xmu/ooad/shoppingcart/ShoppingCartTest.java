@@ -21,7 +21,7 @@ public class ShoppingCartTest {
     public void getDiscountPercentageGiven1(){
         this.cart.addItem("BOOK");
         int discount = this.cart.getDiscountPercentage();
-        assertEquals(discount, 0);
+        assertEquals(0, discount);
     }
 
     @Test
@@ -32,7 +32,7 @@ public class ShoppingCartTest {
         this.cart.addItem("BOOK4");
         this.cart.addItem("BOOK5");
         int discount = this.cart.getDiscountPercentage();
-        assertEquals(discount, 5);
+        assertEquals(5, discount);
     }
 
     @Test
@@ -44,7 +44,7 @@ public class ShoppingCartTest {
         this.cart.addItem("BOOK5");
         this.cart.getItems().remove(0);
         int discount = this.cart.getDiscountPercentage();
-        assertEquals(discount, 5);
+        assertEquals(5, discount);
     }
 
     @Test
