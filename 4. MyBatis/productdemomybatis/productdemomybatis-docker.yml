@@ -42,7 +42,8 @@ services:
     command:
       - "--productdemomybatis.mybatis=mybatis"
       - "--spring.datasource.password=123456"
-
+      - "--spring.server.tomcat.max=300"
+      - "--spring.datasource.druid.max-active=300"
 
 networks:
   javaee-proxy:

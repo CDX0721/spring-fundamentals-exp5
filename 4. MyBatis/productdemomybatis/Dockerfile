@@ -8,4 +8,4 @@ ARG JAR_FILE
 ADD ${JAR_FILE} /app/app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
-CMD ["--spring.datasource.url=jdbc:mysql://mysql:3306/oomall_demo?serverTimezone=Asia/Shanghai","--spring.datasource.username=demouser", "--spring.datasource.password=123456", "--productdemomybatis.mybatis=separate"]
+CMD ["--spring.datasource.url=jdbc:mysql://mysql:3306/oomall_demo?serverTimezone=Asia/Shanghai","--spring.datasource.username=demouser", "--spring.datasource.password=123456", "--productdemomybatis.mybatis=separate", "--spring.server.tomcat.max=300","--spring.datasource.druid.max-active=300"]
