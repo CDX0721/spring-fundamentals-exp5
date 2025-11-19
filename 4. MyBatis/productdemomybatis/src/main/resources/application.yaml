@@ -3,6 +3,9 @@ management:
     web:
       exposure:
         include: "*"
+  endpoint:
+    env:
+      show-values: always
 
 server:
   #服务端口号
@@ -11,7 +14,7 @@ server:
     threads:
       max: 200
       min-spare: 10
-      
+    accept-count: 100
 spring:
   datasource:
     #JDBC驱动
