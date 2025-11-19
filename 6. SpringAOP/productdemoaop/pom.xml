@@ -10,7 +10,7 @@
     <groupId>cn.edu.xmu.javaee</groupId>
     <artifactId>productdemoaop</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ProductDemoAOP</name>
+    <name>productdemoaop</name>
     <description>ProductDemo JPA Version with AOP</description>
 
     <dependencies>
