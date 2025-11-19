@@ -3,27 +3,21 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.5</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <groupId>cn.edu.xmu.javaee</groupId>
+        <artifactId>springaop</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
     </parent>
     <groupId>cn.edu.xmu.javaee</groupId>
     <artifactId>productdemoaop</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>ProductDemoAOP</name>
     <description>ProductDemo JPA Version with AOP</description>
-    <properties>
-        <java.version>17</java.version>
-        <fasterxml.version>2.18.0</fasterxml.version>
-    </properties>
 
     <dependencies>
 
         <dependency>
             <groupId>cn.edu.xmu.javaee</groupId>
             <artifactId>core</artifactId>
-            <version>0.0.5-SNAPSHOT</version>
         </dependency>
 
         <dependency>
@@ -56,19 +50,16 @@
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
-            <version>${fasterxml.version}</version>
         </dependency>
 
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jdk8</artifactId>
-            <version>${fasterxml.version}</version>
         </dependency>
 
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>druid-spring-boot-starter</artifactId>
-            <version>1.2.23</version>
         </dependency>
 
         <dependency>
@@ -79,7 +70,6 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-            <version>9.0.0</version>
         </dependency>
     </dependencies>
 
@@ -179,20 +169,5 @@
             </plugin>
         </plugins>
     </build>
-
-    <!--    maven的仓库-->
-    <repositories>
-        <repository>
-            <id>huaweicloud</id>
-            <name>huawei maven mirror</name>
-            <url>https://mirrors.huaweicloud.com/repository/maven/</url>
-        </repository>
-
-        <repository>
-            <id>alimaven</id>
-            <name>aliyun maven</name>
-            <url>http://maven.aliyun.com/nexus/content/groups/public/</url>
-        </repository>
-    </repositories>
 
 </project>

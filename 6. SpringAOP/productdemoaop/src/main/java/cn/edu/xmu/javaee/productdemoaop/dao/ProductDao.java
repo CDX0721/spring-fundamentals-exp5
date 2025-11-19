@@ -205,9 +205,7 @@ public class ProductDao{
      */
 
     private ProductPo findPoById(Long shopId, Long productId){
-        Locale locale = this.requestVariables.getLocale();
-        Optional<ProductPo> ret = this.productPoMapper.findById(productId);
-        ProductPo productPo = ret.orElseThrow(() ->
+        ProductPo productPo = this.productPoMapper.findById(productId).orElseThrow(() ->
                 new BusinessException(ReturnNo.RESOURCE_ID_NOTEXIST, JacksonUtil.toJson(new String[] {"${product}", productId.toString()})));
         log.debug("findPoById: shopId = {}, productPo = {}", shopId, productPo);
         if (!Objects.equals(shopId, productPo.getShopId()) && !PLATFORM.equals(shopId)){
