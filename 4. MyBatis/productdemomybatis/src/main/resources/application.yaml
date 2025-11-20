@@ -41,7 +41,6 @@ spring:
         login-password: 123456
         enabled: true
         url-pattern: /druid/*
-
       filter:
         stat:
           #是否开启慢sql查询监控
