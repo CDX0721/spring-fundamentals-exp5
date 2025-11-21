@@ -35,7 +35,7 @@ services:
         published: 6379 # Host port exposed on the nodes
         protocol: tcp
     volumes:
-      - /root/redis/conf:/etc/redis:ro
+      - /root/redis:/etc/redis:ro
     environment:
       - CONFFILE=/etc/redis/redis.conf
     deploy:
