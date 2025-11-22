@@ -12,5 +12,5 @@ scrape_configs:
       - targets: ['productdemomybatis:8080']
   - job_name: 'node'
     static_configs:
-      - targets: ['course-manager:9100', 'course-node1:9100','course-node2:9100','course-node3:9100','course-node4:9100']
+      - targets: ['192.168.0.4:9100', '192.168.0.240:9100','192.168.0.206:9100','192.168.0.18:9100','192.168.0.122:9100']
 
