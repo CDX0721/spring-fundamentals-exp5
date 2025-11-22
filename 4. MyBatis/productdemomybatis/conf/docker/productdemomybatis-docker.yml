@@ -55,6 +55,18 @@ services:
         constraints:
           - node.labels.prometheus==yes
 
+  node-exporter:
+    image: swr.cn-north-4.myhuaweicloud.com/oomall-javaee/prom/node-exporter:latest
+    deploy:
+      mode: global
+    ports:
+      - target: 9100
+        published: 9100
+        protocol: tcp
+        mode: host
+    networks:
+      - javaee-proxy
+
   productdemomybatis:
     image: swr.cn-north-4.myhuaweicloud.com/oomall-javaee/productdemomybatis:0.0.1-SNAPSHOT
     networks:
