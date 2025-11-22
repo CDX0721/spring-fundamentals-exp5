@@ -37,6 +37,8 @@ services:
       placement:
         constraints:
           - node.labels.grafana==yes
+    depends_on:
+      - prometheus
 
   prometheus:
     image: swr.cn-north-4.myhuaweicloud.com/oomall-javaee/prom/prometheus:latest
