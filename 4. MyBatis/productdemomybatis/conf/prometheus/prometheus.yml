@@ -10,16 +10,7 @@ scrape_configs:
     metrics_path: '/actuator/prometheus'
     static_configs:
       - targets: ['productdemomybatis:8080']
-  - job_name: 'course-manager'
+  - job_name: 'node-exporter'
     static_configs:
-      - targets: ['192.168.0.4:9100']
-  - job_name: 'course-node1'
-    static_configs:
-      - targets: ['192.168.0.240:9100']
-  - job_name: 'course-node3'
-    static_configs:
-      - targets: ['192.168.0.18:9100']
-  - job_name: 'course-node4'
-    static_configs:
-      - targets: ['192.168.0.16:9100']
+      - targets: ['course-manager:9100', 'course-node1:9100','course-node2:9100','course-node3:9100','course-node4:9100']
 
