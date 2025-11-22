@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s # 默认抓取间隔
+  evaluation_interval: 15s # 默认评估间隔
+
+scrape_configs:
+  - job_name: 'productdemomybatis'
+    static_configs:
+      - targets: ['http://productdemomybatis:8080']
