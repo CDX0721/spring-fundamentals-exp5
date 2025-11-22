@@ -25,6 +25,8 @@ services:
 
   prometheus:
     image: swr.cn-north-4.myhuaweicloud.com/oomall-javaee/prom/prometheus
+    networks:
+      - javaee-proxy
     ports:
       - "9090:9090"
     volumes:
