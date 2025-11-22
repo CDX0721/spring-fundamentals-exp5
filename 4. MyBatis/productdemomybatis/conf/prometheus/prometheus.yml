@@ -5,4 +5,5 @@ global:
 scrape_configs:
   - job_name: 'productdemomybatis'
     static_configs:
-      - targets: ['http://productdemomybatis:8080']
+      - targets: ['productdemomybatis:8080']
+
