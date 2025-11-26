@@ -6,6 +6,12 @@ management:
   endpoint:
     env:
       show-values: always
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
 
 server:
   #服务端口号
