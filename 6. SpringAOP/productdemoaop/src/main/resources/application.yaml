@@ -3,6 +3,15 @@ management:
     web:
       exposure:
         include: "*"
+  endpoint:
+    env:
+      show-values: always
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
 
 spring:
   datasource:
