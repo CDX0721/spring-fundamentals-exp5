@@ -30,7 +30,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - /root/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - /root/prometheus:/etc/prometheus:ro
     deploy:
       mode: replicated
       replicas: 1
