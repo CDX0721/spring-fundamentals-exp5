@@ -8,10 +8,10 @@
         <version>3.4.5</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>xmu.edu.cn.ooad</groupId>
+    <groupId>cn.edu.xmu.ooad</groupId>
     <artifactId>FunctionExamples</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ShoppingCart</name>
+    <name>FunctionExamples</name>
     <description>Demo project for Functional Programming</description>
 
     <properties>
