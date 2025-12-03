@@ -9,10 +9,11 @@ public class SubscriberExamples {
 
 
     public static void main(String[] args){
-        Flux<Integer> ints = Flux.range(1, 4);
-        BaseSubscriber<Integer> subscriber = new BaseSubscriber<Integer>() {
+        Flux<String> ints = Flux.just("袜子", "裤子", "帽子", "手套", "裙子");
+
+        BaseSubscriber<String> subscriber = new BaseSubscriber<String>() {
             @Override
-            protected void hookOnNext(Integer value) {
+            protected void hookOnNext(String value) {
                 System.out.println(value);
                 request(1);
             }
@@ -23,6 +24,7 @@ public class SubscriberExamples {
                 request(1);
             }
         };
+
         ints.subscribe(subscriber);
     }
 }
