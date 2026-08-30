@@ -5,21 +5,15 @@ management:
         include: "*"
 spring:
   application:
-    name: ProductDemo
+    name: ProductWebFluxDemo
   messages:
     basename: "i18n/messages"
     fallback-to-system-locale: false
     encoding: UTF-8
-
+  r2
 
 server:
   port: 8080
-  tomcat:
-    threads:
-      #最大工作线程数
-      max: 1000
-      #最小工作线程数
-      min-spare: 10
 
 logging:
   charset:
