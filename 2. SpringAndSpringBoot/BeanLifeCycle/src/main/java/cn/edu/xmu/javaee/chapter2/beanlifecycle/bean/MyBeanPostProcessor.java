@@ -3,8 +3,6 @@ package cn.edu.xmu.javaee.chapter2.beanlifecycle.bean;
 import cn.edu.xmu.javaee.chapter2.beanlifecycle.config.ApplicationConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.context.MessageSource;
