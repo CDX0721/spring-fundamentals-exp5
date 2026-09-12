@@ -1,29 +1,53 @@
-//School of Informatics Xiamen University, GPL-3.0 license
-
 package cn.edu.xmu.javaee.productwebflux.dao.bo;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.List;
 
+/**
+ * 商品规格
+ * @author Ming Qiu
+ **/
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Data
-@ToString(callSuper = true)
-public class Product implements Serializable {
+public class Product {
 
+    /**
+     * 代理对象
+     */
     private Long id;
+
+    private Long shopId;
 
     private String name;
 
     private Long originalPrice;
 
+    private Long weight;
+
+    private String barcode;
+
+    private String unit;
+
     private String originPlace;
 
-    private Long categoryId;
+    private Integer commissionRatio;
 
-    private Long productId;
+    private Long freeThreshold;
 
-    private Long shopId;
+    private Byte status;
+
+    private String creator;
+
+    private String modifier;
+
+    private LocalDateTime gmtCreate;
+
+    private LocalDateTime gmtModified;
 }

@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.5</version>
+        <version>4.1.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>cn.edu.xmu.javaee</groupId>
@@ -14,17 +14,11 @@
     <name>productwebflux</name>
     <description>ProductDemo product for webflux</description>
     <properties>
-        <java.version>17</java.version>
+        <java.version>21</java.version>
         <fasterxml.version>2.18.0</fasterxml.version>
     </properties>
 
     <dependencies>
-
-        <dependency>
-            <groupId>cn.edu.xmu.javaee</groupId>
-            <artifactId>core</artifactId>
-            <version>0.0.5-SNAPSHOT</version>
-        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -34,6 +28,17 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.data</groupId>
+            <artifactId>spring-data-r2dbc</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>io.asyncer</groupId>
+            <artifactId>r2dbc-mysql</artifactId>
+            <version>1.4.3</version>
         </dependency>
 
         <dependency>
@@ -148,6 +153,12 @@
 
     <!--    maven的仓库-->
     <repositories>
+        <repository>
+            <id>spring-milestone</id>
+            <name>Spring Maven MILESTONE Repository</name>
+            <url>https://repo.spring.io/milestone</url>
+        </repository>
+
         <repository>
             <id>huaweicloud</id>
             <name>huawei maven mirror</name>

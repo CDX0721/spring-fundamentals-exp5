@@ -23,8 +23,27 @@ public class SubscriberExamples {
                 System.out.println("subscribed");
                 request(1);
             }
+
+            @Override
+            protected void hookOnError(Throwable throwable){
+                System.out.println("error = "+ throwable);
+            }
+
+            @Override
+            protected void hookOnComplete(){
+                System.out.println("completed");
+            }
         };
 
-        ints.subscribe(subscriber);
+        Flux<String> flux = ints.log().map(value -> {
+            if ("帽子".equals(value)){
+                int i = 1 / 0;
+            }
+            return value + 1;
+        }).log();
+
+        flux.subscribe(subscriber);
+        System.out.println("===================");
+        flux.subscribe(value -> System.out.println("第二个订阅者 = "+value));
     }
 }

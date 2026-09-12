@@ -1,0 +1,1 @@
+insert goods_goods( product_id,relate_product_id)  select  b.id, a.id from goods_product a, goods_product b where a.goods_id = b.goods_id and a.id <> b.id
