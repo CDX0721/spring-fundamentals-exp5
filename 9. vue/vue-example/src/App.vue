@@ -11,11 +11,11 @@ function increment() {
 </script>
 
 <template>
-  <button CLASS="greeting" @click="increment">Count is: {{ count }}</button>
+  <button CLASS="count" @click="increment">Count is: {{ count }}</button>
 </template>
 
 <style scoped>
-.greeting {
+.count {
   color: red;
   font-weight: bold;
 }
