@@ -11,7 +11,7 @@
     <groupId>cn.edu.xmu.javaee</groupId>
     <artifactId>productdemojpa</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ProductDemoJPA</name>
+    <name>productdemojpa</name>
     <description>ProductDemo JPA Version</description>
     <properties>
         <fasterxml.version>2.22.2</fasterxml.version>

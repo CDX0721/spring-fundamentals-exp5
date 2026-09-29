@@ -8,6 +8,13 @@ const count = ref(0)
 function increment() {
   count.value++
 }
+
+import { onMounted } from 'vue'
+
+onMounted(() => {
+  console.log(`the component is now mounted.`)
+})
+
 </script>
 
 <template>
