@@ -15,7 +15,7 @@ services:
       - /root/mysql/log:/var/log/mysql
       - /root/mysql/data:/var/lib/mysql
     environment:
-      - MYSQL_ROOT_PASSWORD=JavaEE2025-10-09
+      - MYSQL_ROOT_PASSWORD=JavaEE2026
     deploy:
       mode: replicated
       replicas: 1
@@ -67,7 +67,7 @@ services:
     networks:
       - javaee-proxy
 
-  productdemomybatis:
+  productdemojpa:
     image: swr.cn-north-4.myhuaweicloud.com/oomall-javaee/productdemojpa:0.0.1-SNAPSHOT
     networks:
       - javaee-proxy
@@ -81,7 +81,7 @@ services:
       mode: replicated
       replicas: 1
     command:
-      - "--productdemomybatis.mybatis=mybatis"
+      - "--productdemojpa.jpa=separate"
       - "--spring.datasource.password=123456"
       - "--server.tomcat.threads.max=300"
       - "--spring.datasource.druid.max-active=300"
