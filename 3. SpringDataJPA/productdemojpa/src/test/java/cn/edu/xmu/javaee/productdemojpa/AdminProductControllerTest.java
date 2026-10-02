@@ -4,7 +4,6 @@ package cn.edu.xmu.javaee.productdemojpa;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
 import cn.edu.xmu.javaee.core.model.UserToken;
 import cn.edu.xmu.javaee.core.util.JacksonUtil;
-import cn.edu.xmu.javaee.productdemojpa.service.vo.CustomerProductVo;
 import cn.edu.xmu.javaee.productdemojpa.service.vo.ProductVo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
