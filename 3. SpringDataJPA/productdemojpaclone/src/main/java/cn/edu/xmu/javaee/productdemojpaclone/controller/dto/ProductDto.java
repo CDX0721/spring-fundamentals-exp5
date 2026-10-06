@@ -2,7 +2,7 @@
 package cn.edu.xmu.javaee.productdemojpaclone.controller.dto;
 
 
-import cn.edu.xmu.javaee.core.clonefactory.CopyTo;
+import cn.edu.xmu.clonefactory.CopyTo;
 import cn.edu.xmu.javaee.core.validation.NewGroup;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.Product;
 import com.fasterxml.jackson.annotation.JsonInclude;

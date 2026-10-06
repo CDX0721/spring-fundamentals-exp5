@@ -3,7 +3,7 @@ package cn.edu.xmu.javaee.productdemojpaclone.dao;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
-import cn.edu.xmu.javaee.core.util.CloneFactory;
+import cn.edu.xmu.clonefactory.util.CloneFactory;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.OnSale;
 import cn.edu.xmu.javaee.productdemojpaclone.mapper.OnSalePoMapper;
 import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.OnSalePo;

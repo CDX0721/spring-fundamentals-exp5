@@ -1,7 +1,7 @@
 //School of Informatics Xiamen University, GPL-3.0 license
 package cn.edu.xmu.javaee.productdemojpaclone.service.vo;
 
-import cn.edu.xmu.javaee.core.clonefactory.CopyFrom;
+import cn.edu.xmu.clonefactory.CopyFrom;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.OnSale;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.Product;
 import com.fasterxml.jackson.annotation.JsonInclude;

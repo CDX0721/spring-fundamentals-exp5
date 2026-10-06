@@ -12,7 +12,7 @@ import cn.edu.xmu.javaee.productdemojpaclone.controller.dto.ProductDto;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.Product;
 import cn.edu.xmu.javaee.productdemojpaclone.service.ProductService;
 import cn.edu.xmu.javaee.productdemojpaclone.service.vo.ProductVo;
-import cn.edu.xmu.javaee.core.util.CloneFactory;
+import cn.edu.xmu.clonefactory.util.CloneFactory;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;

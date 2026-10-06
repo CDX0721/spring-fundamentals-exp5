@@ -1,8 +1,9 @@
 package cn.edu.xmu.javaee.productdemojpaclone.dao.bo;
 
-import cn.edu.xmu.javaee.core.clonefactory.CopyFrom;
-import cn.edu.xmu.javaee.core.clonefactory.CopyNotNullTo;
-import cn.edu.xmu.javaee.core.clonefactory.CopyTo;
+
+import cn.edu.xmu.clonefactory.CopyFrom;
+import cn.edu.xmu.clonefactory.CopyNotNullTo;
+import cn.edu.xmu.clonefactory.CopyTo;
 import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.ProductPo;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,8 +1,9 @@
 //School of Informatics Xiamen University, GPL-3.0 license
 package cn.edu.xmu.javaee.productdemojpaclone.dao.bo;
 
-import cn.edu.xmu.javaee.core.clonefactory.CopyFrom;
-import cn.edu.xmu.javaee.core.clonefactory.CopyNotNullTo;
+
+import cn.edu.xmu.clonefactory.CopyFrom;
+import cn.edu.xmu.clonefactory.CopyNotNullTo;
 import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.OnSalePo;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

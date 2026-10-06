@@ -6,7 +6,7 @@ import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.OnSale;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.Product;
 import cn.edu.xmu.javaee.productdemojpaclone.service.vo.CustomerProductVo;
 import cn.edu.xmu.javaee.productdemojpaclone.service.vo.ProductVo;
-import cn.edu.xmu.javaee.core.util.CloneFactory;
+import cn.edu.xmu.clonefactory.util.CloneFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
