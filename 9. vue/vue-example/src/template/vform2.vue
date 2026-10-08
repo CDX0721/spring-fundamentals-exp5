@@ -12,6 +12,7 @@ const form = reactive<UserForm>({
   email: '',
   active: false
 })
+form.name = "hello"
 </script>
 
 <template>

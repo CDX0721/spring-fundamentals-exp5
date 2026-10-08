@@ -4,7 +4,7 @@ package cn.edu.xmu.javaee.productdemojpaclone.dao.bo;
 
 import cn.edu.xmu.clonefactory.CopyFrom;
 import cn.edu.xmu.clonefactory.CopyNotNullTo;
-import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemojpaclone.mapper.separate.po.OnSalePo;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

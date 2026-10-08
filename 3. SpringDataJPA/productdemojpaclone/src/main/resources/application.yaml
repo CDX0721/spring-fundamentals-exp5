@@ -63,4 +63,13 @@ server:
       #最小工作线程数
       min-spare: 100
 
+productdemojpa:
+  # separate 用分开的po对象，dao层把对象关联起来
+  # jpa  用Jpa直接查询关联的po对象
+  jpa: separate
+
+logging:
+  level:
+    cn.edu.xmu.javaee.productdemojpaclone: debug
+
 

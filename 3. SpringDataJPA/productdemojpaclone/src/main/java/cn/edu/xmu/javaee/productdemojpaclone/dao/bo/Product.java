@@ -4,7 +4,8 @@ package cn.edu.xmu.javaee.productdemojpaclone.dao.bo;
 import cn.edu.xmu.clonefactory.CopyFrom;
 import cn.edu.xmu.clonefactory.CopyNotNullTo;
 import cn.edu.xmu.clonefactory.CopyTo;
-import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.ProductPo;
+import cn.edu.xmu.javaee.productdemojpaclone.mapper.join.po.JoinProductPo;
+import cn.edu.xmu.javaee.productdemojpaclone.mapper.separate.po.ProductPo;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,9 +22,9 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@CopyFrom({ProductPo.class})
-@CopyNotNullTo({ProductPo.class})
-@CopyTo({ProductPo.class})
+@CopyFrom({ProductPo.class, JoinProductPo.class})
+@CopyNotNullTo({ProductPo.class, JoinProductPo.class})
+@CopyTo({ProductPo.class, JoinProductPo.class})
 public class Product {
 
     /**

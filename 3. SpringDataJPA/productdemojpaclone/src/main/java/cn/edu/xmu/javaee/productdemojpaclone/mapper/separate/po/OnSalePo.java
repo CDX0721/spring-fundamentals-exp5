@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.productdemojpaclone.mapper.po;
+package cn.edu.xmu.javaee.productdemojpaclone.mapper.separate.po;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -64,4 +64,5 @@ public class OnSalePo {
     private Integer maxQuantity;
 
     private Byte invalid;
+
 }

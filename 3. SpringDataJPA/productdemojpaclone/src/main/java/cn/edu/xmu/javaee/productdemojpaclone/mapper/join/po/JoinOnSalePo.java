@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.productdemojpaclone.mapper.po;
+package cn.edu.xmu.javaee.productdemojpaclone.mapper.join.po;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -18,16 +18,30 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @ToString
 @Entity
-@Table(name = "goods_goods", schema = "oomall_demo")
+@Table(name="goods_onsale")
 @EntityListeners(AuditingEntityListener.class)
-public class GoodsPo {
+public class JoinOnSalePo {
+
+    @ManyToOne
+    @JoinColumn(name= "productId", referencedColumnName = "id", nullable = false, updatable = false)
+    @ToString.Exclude
+    private JoinProductPo product;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long productId;
+    private Long shopId;
 
-    private Long relateProductId;
+    private Long price;
+
+    private LocalDateTime beginTime;
+
+    private LocalDateTime endTime;
+
+    private Integer quantity;
+
+    private Byte type;
 
     @CreatedBy
     @Column(updatable = false)
@@ -44,5 +58,10 @@ public class GoodsPo {
     @LastModifiedDate
     @Column(insertable = false)
     private LocalDateTime gmtModified;
+
+
+    private Integer maxQuantity;
+
+    private Byte invalid;
 
 }

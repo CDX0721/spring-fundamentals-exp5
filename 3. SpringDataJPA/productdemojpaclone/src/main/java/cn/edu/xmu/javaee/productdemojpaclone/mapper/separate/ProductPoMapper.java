@@ -1,9 +1,8 @@
-package cn.edu.xmu.javaee.productdemojpaclone.mapper;
+package cn.edu.xmu.javaee.productdemojpaclone.mapper.separate;
 
-import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.ProductPo;
+import cn.edu.xmu.javaee.productdemojpaclone.mapper.separate.po.ProductPo;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
@@ -11,5 +10,4 @@ public interface ProductPoMapper extends JpaRepository<ProductPo, Long> {
     List<ProductPo> findByName(String name, Pageable pageable);
     List<ProductPo> findByShopIdAndName(Long shopId, String name, Pageable pageable);
     List<ProductPo> findByIdIn(List<Long> ids);
-
 }

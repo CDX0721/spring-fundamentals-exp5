@@ -1,4 +1,4 @@
-package cn.edu.xmu.javaee.productdemojpaclone.mapper.po;
+package cn.edu.xmu.javaee.productdemojpaclone.mapper.separate.po;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

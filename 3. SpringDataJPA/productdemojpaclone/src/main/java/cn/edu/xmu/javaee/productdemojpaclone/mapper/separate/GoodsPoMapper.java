@@ -1,12 +1,10 @@
-package cn.edu.xmu.javaee.productdemojpaclone.mapper;
+package cn.edu.xmu.javaee.productdemojpaclone.mapper.separate;
 
-import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.GoodsPo;
+import cn.edu.xmu.javaee.productdemojpaclone.mapper.separate.po.GoodsPo;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 public interface GoodsPoMapper extends JpaRepository<GoodsPo, Long> {
     List<GoodsPo> findByProductId(Long productId);
-
 }

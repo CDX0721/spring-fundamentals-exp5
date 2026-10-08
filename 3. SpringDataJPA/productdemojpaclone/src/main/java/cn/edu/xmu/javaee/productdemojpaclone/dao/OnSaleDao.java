@@ -3,10 +3,11 @@ package cn.edu.xmu.javaee.productdemojpaclone.dao;
 
 import cn.edu.xmu.javaee.core.exception.BusinessException;
 import cn.edu.xmu.javaee.core.model.ReturnNo;
+
 import cn.edu.xmu.clonefactory.util.CloneFactory;
 import cn.edu.xmu.javaee.productdemojpaclone.dao.bo.OnSale;
-import cn.edu.xmu.javaee.productdemojpaclone.mapper.OnSalePoMapper;
-import cn.edu.xmu.javaee.productdemojpaclone.mapper.po.OnSalePo;
+import cn.edu.xmu.javaee.productdemojpaclone.mapper.separate.OnSalePoMapper;
+import cn.edu.xmu.javaee.productdemojpaclone.mapper.separate.po.OnSalePo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
