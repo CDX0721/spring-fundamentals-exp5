@@ -5,10 +5,10 @@ import UserTable from './UserTable.vue'
 
 // 当前登录用户
 const currentUser = ref<User>({
-  id: 1,
-  name: '张三',
-  email: 'zhangsan@example.com',
-  role: 'admin',
+  id: 2,
+  name: '李四',
+  email: 'lisi@example.com',
+  role: "member"
 })
 
 // 用户列表

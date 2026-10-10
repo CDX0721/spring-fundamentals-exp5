@@ -5,7 +5,7 @@ import { userKey, type User } from '@/types/User'
 const props = defineProps<{ user: User }>()
 
 // 直接注入上下文，类型自动推导为 UserContext
-const { canManage, removeUser } = inject(userKey)!
+const { currentUser, canManage, removeUser } = inject(userKey)!
 
 // 若不放心祖先一定 provide，可以给默认值：
 // const ctx = inject(userKey, {

@@ -19,6 +19,7 @@ function formatPrice(price: number): string {
 }
 
 function handleAdd(): void {
+  props.product.stock--
   emit('add', props.product)
 }
 </script>

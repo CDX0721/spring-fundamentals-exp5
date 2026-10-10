@@ -54,11 +54,13 @@ const filteredUsers = computed<User[]>(() => {
         placeholder="搜索姓名或邮箱(defineModel)"
     />
 
+<!--
     <SearchBox
         :model-value="keyword"
         placeholder="搜索姓名或邮箱"
         @update:model-value="keyword = $event"
     />
+-->
 
     <p>搜索内容：{{ keyword }}</p>
 
