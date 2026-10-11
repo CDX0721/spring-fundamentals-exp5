@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {provide, reactive, ref} from 'vue'
-import {shortUserKey, type User} from "@/types/User.ts";
-import UserAction from "@/components/slot/emits/UserAction.vue";
+import { reactive, ref } from 'vue'
+import UserTable from '@/components/slot/emits/UserTable.vue'
+import type {User} from "@/types/User.ts";
 
-// 当前登录用户
-const currentUser = ref<User>({
-  id: 2,
-  name: '李四',
-  email: 'lisi@example.com',
-  role: "member"
-})
 
 const users = ref<User[]>([
   {
@@ -39,12 +32,6 @@ const editForm = reactive<User>({
   name: '',
   email: '',
   role: 'member'
-})
-
-// 状态 + 动作一起提供下去
-provide(shortUserKey, {
-  currentUser,
-  canManage,
 })
 
 function startEdit(user: User): void {
@@ -108,32 +95,18 @@ function removeUser(user: User): void {
     cancelEdit()
   }
 }
-
-// 权限判断：管理员可以管理“别人”，但不能删自己
-function canManage(user: User): boolean {
-  return currentUser.value.role === 'admin' && user.id !== currentUser.value.id
-}
 </script>
 
 <template>
   <section>
     <h2>用户列表</h2>
 
-    <tr
-        v-for="user in users"
-        :key="user.id"
-    >
-      <td>{{ user.name }}</td>
-      <td>{{ user.email }}</td>
-      <td>{{ user.role }}</td>
-      <td>
-        <UserAction
-            :user="user"
-            @edit="startEdit"
-            @delete="removeUser"
-        />
-      </td>
-    </tr>
+    <!-- 子组件把事件抛上来，父组件只负责处理 -->
+    <UserTable
+        :users="users"
+        @edit="startEdit"
+        @delete="removeUser"
+    />
 
     <form
         v-if="editingUser"
@@ -185,16 +158,6 @@ function canManage(user: User): boolean {
 </template>
 
 <style scoped>
-button {
-  padding: 6px 12px;
-  cursor: pointer;
-}
-
-.delete-button {
-  margin-left: 8px;
-  color: #d32f2f;
-}
-
 .edit-form {
   width: 360px;
   margin-top: 24px;
