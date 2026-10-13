@@ -50,25 +50,6 @@ services:
     networks:
       - javaee-proxy
 
-  redis:
-    image: swr.cn-north-4.myhuaweicloud.com/oomall-javaee/redis/redis-stack-server:latest
-    networks:
-      - javaee-proxy
-    ports:
-      - target: 6379 # Container port (Traefik web entry point)
-        published: 6379 # Host port exposed on the nodes
-        protocol: tcp
-    volumes:
-      - /root/redis:/etc/redis:ro
-    environment:
-      - CONFFILE=/etc/redis/redis.conf
-    deploy:
-      mode: replicated
-      replicas: 1
-      placement:
-        constraints:
-          - node.labels.redis==yes
-
   productdemoaop:
     image: swr.cn-north-4.myhuaweicloud.com/oomall-javaee/productdemoaop:0.0.1-SNAPSHOT
     networks:
