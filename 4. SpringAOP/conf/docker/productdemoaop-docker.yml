@@ -63,6 +63,9 @@ services:
     deploy:
       mode: replicated
       replicas: 1
+      placement:
+        constraints:
+          - node.labels.app==yes
     command:
       - "--spring.datasource.password=123456"
       - "--server.tomcat.threads.max=300"
