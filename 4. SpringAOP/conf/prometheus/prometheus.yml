@@ -1,6 +1,6 @@
 global:
   scrape_interval: 2s # 默认抓取间隔
-  evaluation_interval: 10s # 默认评估间隔
+  evaluation_interval: 5s # 默认评估间隔
   scrape_timeout: 1s # 默认抓取超时时间
 
 # 规则文件配置
