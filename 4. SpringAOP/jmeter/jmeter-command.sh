@@ -1,5 +1,5 @@
 #!/bin/bash
-export JVM_ARGS="-Xms1g -Xmx4g -Xss512k -XX:MaxMetaspaceSize=1g"
+export JVM_ARGS="-Xms256m -Xmx512m -Xss512k -XX:MaxMetaspaceSize=1g"
 name=$1-$2-$3-$4
 echo "testing ${name} ....."
 mkdir ${name}
