@@ -66,7 +66,7 @@ public class OperatorExamples {
          * concatMap 同样把元素映射成 Publisher，
          * 但它会等待前一个内部 Publisher 完成后再订阅下一个，因此保持源顺序。
          */
-        System.out.println("concatMap: 保持源顺序");
+      System.out.println("concatMap: 保持源顺序");
         Flux.just("A", "B", "C")
                 .concatMap(name -> Mono.just(name + "-done")
                         .delayElement(Duration.ofMillis(switch (name) {
@@ -81,9 +81,11 @@ public class OperatorExamples {
          * zip 会等待多个 Publisher 都产生对应位置的元素，
          * 然后把它们组合成一个 Tuple。
          */
+
         System.out.println("zip: 组合两个结果");
         Flux.zip(Flux.just("product-1", "product-2", "product-3"), Flux.just(99L, 100L, 101L))
                 .subscribe(tuple -> System.out.println("  " + tuple.getT1() + "=" + tuple.getT2()));
+
 
         /*
          * merge 不等待各数据源按相同顺序对齐，
@@ -104,5 +106,6 @@ public class OperatorExamples {
         Mono.<String>empty()
                 .switchIfEmpty(Mono.just("fallback"))
                 .subscribe(value -> System.out.println("  " + value));
+
     }
 }

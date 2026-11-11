@@ -20,8 +20,8 @@ public class SinksExamples {
 
     public static void main(String[] args) {
         multicast();
-        replay();
-        one();
+        //replay();
+        //one();
     }
 
     /**
@@ -38,8 +38,14 @@ public class SinksExamples {
          * Sink 本身不是 Publisher。
          * asFlux() 会把 Sink 暴露成 Flux，Subscriber 才能订阅。
          */
-        sink.asFlux().subscribe(value -> System.out.println("subscriber-1: " + value));
-        sink.asFlux().subscribe(value -> System.out.println("subscriber-2: " + value));
+        sink.asFlux().doOnNext(value -> System.out.println("emit: " + value))
+                // 数据流正常结束时触发，相当于观察 onComplete 信号
+                .doOnComplete(() -> System.out.println("completed"))
+                .subscribe(value -> System.out.println("subscriber-1: " + value));
+        sink.asFlux().doOnNext(value -> System.out.println("emit: " + value))
+                // 数据流正常结束时触发，相当于观察 onComplete 信号
+                .doOnComplete(() -> System.out.println("completed"))
+                .subscribe(value -> System.out.println("subscriber-2: " + value));
 
         /*
          * tryEmitNext 对应 Reactive Streams 的 onNext。
@@ -47,7 +53,10 @@ public class SinksExamples {
          */
         sink.tryEmitNext("event-1");
         //热流
-        sink.asFlux().subscribe(value -> System.out.println("subscriber-3: " + value));
+        sink.asFlux().doOnNext(value -> System.out.println("emit: " + value))
+                // 数据流正常结束时触发，相当于观察 onComplete 信号
+                .doOnComplete(() -> System.out.println("completed"))
+                .subscribe(value -> System.out.println("subscriber-3: " + value));
         sink.tryEmitNext("event-2");
 
         // tryEmitComplete 对应 onComplete，通知订阅者数据流正常结束

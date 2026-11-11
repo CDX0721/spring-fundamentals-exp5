@@ -1,5 +1,6 @@
 package cn.edu.xmu.javaee.reactorexamples;
 
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.util.retry.Retry;
 
@@ -22,7 +23,7 @@ public class ErrorHandlingExamples {
          * map 中的 Integer.parseInt 抛出 NumberFormatException，
          * onErrorReturn 会把任何异常替换成一个静态默认值。
          */
-        Mono.just("bad-value")
+        Flux.just("1","bad-value","2")
                 .map(value -> Integer.parseInt(value))
                 .onErrorReturn(-1)
                 .subscribe(value -> System.out.println("onErrorReturn: " + value));
@@ -31,8 +32,9 @@ public class ErrorHandlingExamples {
          * onErrorResume 可以根据异常类型动态选择一个备用 Publisher。
          * 与 onErrorReturn 相比，备用逻辑可以是异步的。
          */
-        Mono.<Integer>error(new IllegalStateException("database unavailable"))
-                .onErrorResume(error -> Mono.just(0))
+        Flux.just("1","bad-value","2")
+                .map(value -> Integer.parseInt(value))
+                .onErrorResume(error -> Flux.just(2,3,4))
                 .subscribe(value -> System.out.println("onErrorResume: " + value));
 
         /*

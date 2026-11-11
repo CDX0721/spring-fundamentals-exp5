@@ -16,9 +16,9 @@ import reactor.core.publisher.Flux;
 public class BackpressureExamples {
 
     public static void main(String[] args) {
-        manualRequest();
+      //  manualRequest();
         limitRate();
-        cancellation();
+       cancellation();
     }
 
     /**
@@ -67,7 +67,7 @@ public class BackpressureExamples {
          * 避免上游一次预取过多元素。
          */
         Flux.range(1, 6)
-                .limitRate(2)
+                .limitRate(1)
                 .subscribe(value -> System.out.println("  received: " + value));
     }
 
@@ -86,12 +86,16 @@ public class BackpressureExamples {
 
             @Override
             protected void hookOnNext(Integer value) {
-                System.out.println("  received before cancel: " + value);
+                System.out.println("  received: " + value);
                 /*
                  * cancel() 会通知上游停止发送数据并释放相关资源。
                  * 取消后不会再有 onNext、onError 或 onComplete。
                  */
-                cancel();
+                if (2==value) {
+                    System.out.println("  received before cancel: " + value);
+                    cancel();
+                }
+                request(1);
             }
         });
     }
