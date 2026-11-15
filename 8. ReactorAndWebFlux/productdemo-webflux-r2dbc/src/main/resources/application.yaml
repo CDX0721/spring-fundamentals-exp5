@@ -37,6 +37,9 @@ management:
       show-details: always
 
 logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
   level:
     cn.edu.xmu.javaee.productdemo: info
     org.springframework.r2dbc: info

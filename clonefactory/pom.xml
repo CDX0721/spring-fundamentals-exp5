@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>cn.edu.xmu</groupId>
     <artifactId>clonefactory</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2</version>
     <name>clonefactory</name>
     <description>Clone Factory for copying objects</description>
     <packaging>jar</packaging>

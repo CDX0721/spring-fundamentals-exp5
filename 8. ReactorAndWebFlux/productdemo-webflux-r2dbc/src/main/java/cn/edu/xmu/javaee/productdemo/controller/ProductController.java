@@ -4,8 +4,9 @@ import cn.edu.xmu.javaee.productdemo.common.ApiMessages;
 import cn.edu.xmu.javaee.productdemo.common.ApiResponse;
 import cn.edu.xmu.javaee.productdemo.common.ApiResponses;
 import cn.edu.xmu.javaee.productdemo.common.ReturnNo;
+import cn.edu.xmu.javaee.productdemo.config.RequestLocaleResolver;
 import cn.edu.xmu.javaee.productdemo.service.ProductService;
-import cn.edu.xmu.javaee.productdemo.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemo.service.vo.CustomerProductVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -15,10 +16,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
+import java.util.Locale;
 
 @RestController
 @RequestMapping(value = "/products", produces = "application/json;charset=UTF-8")
@@ -27,18 +30,23 @@ public class ProductController {
 
     private final ProductService productService;
     private final ApiMessages messages;
+    private final RequestLocaleResolver localeResolver;
 
     @GetMapping("/{id}")
-    public Mono<ResponseEntity<ApiResponse>> getProductById(@PathVariable Long id) {
+    public Mono<ResponseEntity<ApiResponse>> getProductById(@PathVariable Long id,
+                                                            ServerWebExchange exchange) {
+        Locale locale = localeResolver.resolve(exchange);
         return productService.retrieveCustomerProduct(id)
-                .map(product -> ApiResponses.of(ReturnNo.OK, messages.get(ReturnNo.OK), product));
+                .map(product -> ApiResponses.of(ReturnNo.OK, messages.get(ReturnNo.OK, locale), product));
     }
 
     @GetMapping
-    public Mono<ResponseEntity<ApiResponse>> searchProductByName(@RequestParam String name) {
+    public Mono<ResponseEntity<ApiResponse>> searchProductByName(@RequestParam String name,
+                                                                 ServerWebExchange exchange) {
+        Locale locale = localeResolver.resolve(exchange);
         return productService.retrieveCustomerProductsByName(name)
                 .collectList()
-                .map(products -> ApiResponses.of(ReturnNo.OK, messages.get(ReturnNo.OK), products));
+                .map(products -> ApiResponses.of(ReturnNo.OK, messages.get(ReturnNo.OK, locale), products));
     }
 
     /**
