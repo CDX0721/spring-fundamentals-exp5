@@ -12,7 +12,7 @@ public interface ProductRepository extends R2dbcRepository<ProductEntity, Long> 
 
     @Query("""
             SELECT * FROM goods_product
-            WHERE name = :name
+            WHERE name LIKE CONCAT('%', :name, '%')
             ORDER BY id
             LIMIT 100
             """)
@@ -20,7 +20,7 @@ public interface ProductRepository extends R2dbcRepository<ProductEntity, Long> 
 
     @Query("""
             SELECT * FROM goods_product
-            WHERE shop_id = :shopId AND name = :name
+            WHERE shop_id = :shopId AND name LIKE CONCAT('%', :name, '%')
             ORDER BY id
             LIMIT 100
             """)

@@ -107,7 +107,7 @@ class ProductControllersTest {
     @Test
     void publicSearchReadsExistingProduct() {
         client.get().uri(uriBuilder -> uriBuilder.path("/products")
-                        .queryParam("name", existingProduct.name()).build())
+                        .queryParam("name", existingNameKeyword()).build())
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
@@ -118,7 +118,7 @@ class ProductControllersTest {
     @Test
     void publicStreamReadsExistingProduct() {
         client.get().uri(uriBuilder -> uriBuilder.path("/products/stream")
-                        .queryParam("name", existingProduct.name()).build())
+                        .queryParam("name", existingNameKeyword()).build())
                 .accept(MediaType.TEXT_EVENT_STREAM)
                 .exchange()
                 .expectStatus().isOk()
@@ -145,7 +145,7 @@ class ProductControllersTest {
     void adminSearchReadsExistingProduct() {
         client.get().uri(uriBuilder -> uriBuilder
                         .path("/shops/{shopId}/products")
-                        .queryParam("name", existingProduct.name()).build(existingProduct.shopId()))
+                        .queryParam("name", existingNameKeyword()).build(existingProduct.shopId()))
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
@@ -155,7 +155,7 @@ class ProductControllersTest {
     @Test
     void functionalSearchReadsExistingProduct() {
         client.get().uri(uriBuilder -> uriBuilder.path("/functional/products")
-                        .queryParam("name", existingProduct.name()).build())
+                        .queryParam("name", existingNameKeyword()).build())
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
@@ -236,6 +236,10 @@ class ProductControllersTest {
                 .expectBody().jsonPath("$.errno").isEqualTo(0);
 
         StepVerifier.create(productRepository.findById(temporary.id())).verifyComplete();
+    }
+    private String existingNameKeyword() {
+        String name = existingProduct.name();
+        return name.length() <= 1 ? name : name.substring(0, name.length() - 1);
     }
     private ProductEntity product(Long shopId, String name) {
         return new ProductEntity(
