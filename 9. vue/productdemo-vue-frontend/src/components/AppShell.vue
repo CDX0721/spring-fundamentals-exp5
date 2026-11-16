@@ -43,6 +43,7 @@ const isCatalog = computed(() => route.path === '/')
           <button
             v-for="option in localeOptions"
             :key="option.value"
+            :data-testid="`locale-${option.value}`"
             type="button"
             class="px-2.5 py-1.5 text-xs font-bold transition-colors"
             :class="locale === option.value ? 'bg-signal text-white' : 'text-muted hover:text-ink'"

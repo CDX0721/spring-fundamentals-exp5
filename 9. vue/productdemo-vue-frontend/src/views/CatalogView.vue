@@ -97,6 +97,7 @@ onScopeDispose(stopStream)
             <div class="mt-2 flex border border-paper/25 bg-paper/10">
               <input
                 v-model="query"
+                data-testid="catalog-search"
                 type="search"
                 placeholder="输入名称，留空浏览全部"
                 class="min-w-0 flex-1 bg-transparent px-4 py-4 text-lg text-paper placeholder:text-paper/35 focus:outline-none"
@@ -114,6 +115,7 @@ onScopeDispose(stopStream)
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <button
               type="button"
+              data-testid="stream-toggle"
               class="border px-3 py-2 text-xs font-bold transition-colors"
               :class="streaming ? 'border-signal bg-signal text-white' : 'border-lime/60 text-lime hover:bg-lime hover:text-ink'"
               @click="toggleStream"
@@ -128,7 +130,7 @@ onScopeDispose(stopStream)
       {{ streamError }}
     </p>
 
-    <section v-if="hasStreamResults" class="border border-ink/15 bg-white/65 p-4">
+    <section v-if="hasStreamResults" data-testid="stream-results" class="border border-ink/15 bg-white/65 p-4">
       <div class="mb-3 flex items-center justify-between">
         <h2 class="font-display text-lg font-bold">实时流预览</h2>
         <span class="text-xs text-muted">{{ streamed.length }} 条</span>
@@ -171,7 +173,7 @@ onScopeDispose(stopStream)
         />
       </section>
 
-      <aside v-if="selected" class="rise-in h-fit border border-ink/20 bg-white shadow-[6px_6px_0_0_#10231d] xl:sticky xl:top-24">
+      <aside v-if="selected" data-testid="product-detail" class="rise-in h-fit border border-ink/20 bg-white shadow-[6px_6px_0_0_#10231d] xl:sticky xl:top-24">
         <header class="flex items-start justify-between gap-3 border-b border-ink/15 bg-lime px-5 py-4">
           <div>
             <p class="text-[10px] font-bold tracking-[0.16em] text-ink/60">PRODUCT DETAIL</p>

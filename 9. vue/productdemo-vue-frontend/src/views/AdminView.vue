@@ -113,6 +113,7 @@ async function removeProduct(product: AdminProduct) {
             <span class="text-xs font-bold text-muted">店铺 ID</span>
             <input
               v-model.number="shopId"
+              data-testid="admin-shop-id"
               type="number"
               min="0"
               class="mt-1 w-full border border-ink/20 bg-white px-3 py-3 font-display text-xl font-bold outline-none focus:border-cobalt"
@@ -122,6 +123,7 @@ async function removeProduct(product: AdminProduct) {
             <span class="text-xs font-bold text-muted">操作者</span>
             <input
               :value="operator"
+              data-testid="admin-operator"
               type="text"
               class="mt-1 w-full border border-ink/20 bg-white px-3 py-3 text-sm outline-none focus:border-cobalt"
               @input="setOperator(($event.target as HTMLInputElement).value)"
@@ -129,6 +131,7 @@ async function removeProduct(product: AdminProduct) {
           </label>
           <button
             type="button"
+            data-testid="admin-create-product"
             class="border border-ink bg-cobalt px-4 py-3 font-display text-lg font-bold text-white hover:bg-ink"
             @click="startCreate"
           >
@@ -148,6 +151,7 @@ async function removeProduct(product: AdminProduct) {
       <div class="grid gap-3 p-4 sm:grid-cols-[1fr_auto]">
         <input
           v-model="query"
+          data-testid="admin-search"
           type="search"
           placeholder="按商品名称模糊搜索，留空读取全部"
           class="w-full border border-ink/20 bg-white px-4 py-3 outline-none focus:border-cobalt"
@@ -160,7 +164,7 @@ async function removeProduct(product: AdminProduct) {
       </div>
     </section>
 
-    <p v-if="actionMessage" role="status" class="border-l-4 border-cobalt bg-cobalt/10 px-4 py-3 text-sm text-ink">
+    <p v-if="actionMessage" data-testid="admin-action-message" role="status" class="border-l-4 border-cobalt bg-cobalt/10 px-4 py-3 text-sm text-ink">
       {{ actionMessage }}
     </p>
     <p v-if="error" role="alert" class="border-l-4 border-signal bg-signal/10 px-4 py-3 text-sm text-signal-dark">
@@ -176,7 +180,7 @@ async function removeProduct(product: AdminProduct) {
 
         <div v-if="loading && items.length === 0" class="p-6 text-sm text-muted">正在读取商品…</div>
         <div v-else-if="items.length" class="divide-y divide-ink/10">
-          <article v-for="product in items" :key="product.id" class="grid gap-4 px-5 py-4 hover:bg-paper/65 md:grid-cols-[minmax(0,1fr)_auto]">
+          <article v-for="product in items" :key="product.id" data-testid="admin-product-row" class="grid gap-4 px-5 py-4 hover:bg-paper/65 md:grid-cols-[minmax(0,1fr)_auto]">
             <button type="button" class="min-w-0 text-left" @click="startEdit(product)">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="border border-ink/15 bg-paper px-2 py-1 text-[11px] font-bold text-muted">#{{ product.id }}</span>
@@ -195,8 +199,8 @@ async function removeProduct(product: AdminProduct) {
             </button>
 
             <div class="flex items-center gap-2">
-              <button type="button" class="border border-ink/20 px-3 py-2 text-xs font-bold hover:border-cobalt hover:text-cobalt" @click="startEdit(product)">编辑</button>
-              <button type="button" class="border border-signal/30 px-3 py-2 text-xs font-bold text-signal-dark hover:bg-signal hover:text-white" @click="removeProduct(product)">删除</button>
+              <button type="button" data-testid="admin-edit-product" class="border border-ink/20 px-3 py-2 text-xs font-bold hover:border-cobalt hover:text-cobalt" @click="startEdit(product)">编辑</button>
+              <button type="button" data-testid="admin-delete-product" class="border border-signal/30 px-3 py-2 text-xs font-bold text-signal-dark hover:bg-signal hover:text-white" @click="removeProduct(product)">删除</button>
             </div>
           </article>
         </div>

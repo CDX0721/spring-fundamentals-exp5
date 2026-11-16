@@ -80,6 +80,7 @@ function submit() {
         <span class="text-xs font-bold text-muted">商品名称</span>
         <input
           v-model="form.name"
+          data-testid="product-name"
           type="text"
           maxlength="128"
           placeholder="例如：夏日柠檬茶"
@@ -92,6 +93,7 @@ function submit() {
           <span class="text-xs font-bold text-muted">原价（分）</span>
           <input
             v-model.number="form.originalPrice"
+            data-testid="product-original-price"
             type="number"
             min="0"
             class="mt-1 w-full border border-ink/20 bg-paper/70 px-3 py-2.5 text-sm outline-none focus:border-ink"
@@ -101,6 +103,7 @@ function submit() {
           <span class="text-xs font-bold text-muted">重量</span>
           <input
             v-model.number="form.weight"
+            data-testid="product-weight"
             type="number"
             min="0"
             class="mt-1 w-full border border-ink/20 bg-paper/70 px-3 py-2.5 text-sm outline-none focus:border-ink"
@@ -113,6 +116,7 @@ function submit() {
           <span class="text-xs font-bold text-muted">单位</span>
           <input
             v-model="form.unit"
+            data-testid="product-unit"
             type="text"
             maxlength="64"
             placeholder="盒 / 件 / 瓶"
@@ -123,6 +127,7 @@ function submit() {
           <span class="text-xs font-bold text-muted">条码</span>
           <input
             v-model="form.barcode"
+            data-testid="product-barcode"
             type="text"
             maxlength="128"
             class="mt-1 w-full border border-ink/20 bg-paper/70 px-3 py-2.5 text-sm outline-none focus:border-ink"
@@ -134,6 +139,7 @@ function submit() {
         <span class="text-xs font-bold text-muted">产地</span>
         <input
           v-model="form.originPlace"
+          data-testid="product-origin-place"
           type="text"
           maxlength="128"
           placeholder="例如：福建厦门"
@@ -147,6 +153,7 @@ function submit() {
 
       <button
         type="submit"
+        data-testid="product-save"
         :disabled="saving"
         class="w-full border border-ink bg-signal px-4 py-3 font-display text-lg font-bold text-white transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-55"
       >

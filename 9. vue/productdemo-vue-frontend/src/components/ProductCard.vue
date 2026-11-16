@@ -15,6 +15,7 @@ const price = computed(() => props.product.price ?? props.product.originalPrice)
   <article class="group relative h-full">
     <button
       type="button"
+      data-testid="product-card"
       class="flex h-full w-full flex-col overflow-hidden border border-ink/20 bg-white text-left shadow-[5px_5px_0_0_rgba(16,35,29,0.12)] transition duration-200 hover:-translate-y-1 hover:border-ink hover:shadow-[8px_8px_0_0_#10231d]"
       @click="emit('select', product)"
     >
