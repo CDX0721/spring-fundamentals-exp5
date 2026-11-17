@@ -72,3 +72,43 @@ npm run preview
 - `DELETE /shops/{shopId}/products/{id}`
 
 管理端默认店铺 ID 为 `10`，操作者默认为 `admin2`，可在页面顶部修改。
+
+## 后端已经在 IDEA 中启动时
+
+如果 Spring Boot 已经运行在 `http://127.0.0.1:8080`，可以让 Playwright 只启动前端：
+
+```powershell
+$env:FULLSTACK_USE_EXISTING_BACKEND = "1"
+
+npm run test:e2e:fullstack
+```
+
+这样 Playwright 不会再次启动后端，只负责启动前端并执行真实全栈 E2E 测试。
+
+## 查看 Playwright 测试报告
+
+模拟 API 测试报告：
+
+```powershell
+npx playwright show-report
+```
+
+真实全栈测试报告：
+
+```powershell
+npx playwright show-report playwright-report-fullstack
+```
+
+报告目录：
+
+```text
+playwright-report
+playwright-report-fullstack
+```
+
+失败截图和 trace 目录：
+
+```text
+test-results
+test-results-fullstack
+```

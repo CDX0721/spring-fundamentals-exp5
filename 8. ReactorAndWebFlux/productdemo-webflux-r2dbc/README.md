@@ -56,71 +56,43 @@ id:1550
 data:{"id":1550,"name":"...","price":...}
 ```
 
-## Reactor / WebFlux 教学补充
+### IDEA Run Configuration：普通运行环境变量
 
-代码中对应的知识点：
-
-- `Mono`：单个商品、单次插入和空结果处理
-- `Flux`：搜索和 SSE 流式响应
-- `map`：实体到 VO 转换
-- `flatMap`：依赖前一个结果的异步流程
-- `concatMap`：按顺序 enrich 搜索结果
-- `Mono.zip`：并行获取活动价格和关联商品
-- `switchIfEmpty` / `defaultIfEmpty`：空结果和默认值
-- `timeout`：响应式查询超时
-- `limitRate`：SSE 输出的预取控制
-- `doOnSubscribe` / `doOnNext` / `doFinally`：生命周期日志
-- `@Transactional`：返回 `Mono`/`Flux` 的响应式事务
-- `StepVerifier`：数据、错误和超时测试
-- `WebTestClient`：普通接口、SSE 和函数式路由测试
-- `RouterFunction` / `ServerResponse`：函数式 WebFlux 编程模型
-
-## 数据库
-
-应用使用：
-
-- `goods_product`
-- `goods_onsale`
-- `goods_goods`
-
-启动本地 MySQL：
-
-```powershell
-docker compose up -d mysql
-```
-
-或导入原始 SQL：
-
-```powershell
-mysql -uroot -p oomall_demo < "../4. SpringAOP/conf/mysql/sql/product.sql"
-```
-
-默认连接：
+在 IDEA 中打开：
 
 ```text
-r2dbc:mysql://localhost:3306/oomall_demo?serverZoneId=Asia/Shanghai
-username: demouser
-password: 123456
+Run
+→ Edit Configurations
+→ ProductDemoApplication
+→ Environment variables
 ```
 
-可通过 `DB_HOST`、`DB_PORT`、`DB_NAME`、`DB_USERNAME`、`DB_PASSWORD` 和 `SERVER_PORT` 覆盖。
+添加：
 
-## 构建与运行
+| 变量 | 示例值 |
+| --- | --- |
+| `DB_HOST` | `mysql` |
+| `DB_PORT` | `3306` |
+| `DB_NAME` | `oomall_demo` |
+| `DB_USERNAME` | `demouser` |
+| `DB_PASSWORD` | 你的数据库密码 |
+| `SERVER_PORT` | `8080` |
 
-项目不再使用 Maven Wrapper。
+注意：
 
-推荐在 IntelliJ IDEA 中：
+- 如果 MySQL 服务名 `mysql` 在 Windows 上不能解析，应改成 `localhost`。
+- IDEA 运行在 Windows 上，而 MySQL 使用 Docker 映射到本机 `3306` 时，通常使用 `DB_HOST=localhost`、`DB_PORT=3306`。
+- 测试配置使用 `application-test.yaml` 中的 `TEST_DB_*` 环境变量，和普通运行使用的 `DB_*` 不同。
 
-1. 打开 `pom.xml` 并导入为 Maven 项目。
-2. 将 Project SDK 和 Maven Runner JRE 设置为 JDK 21。
-3. 在 Maven 工具窗口执行 `test` 或运行 `ProductDemoApplication`。
+### IDEA Console UTF-8 配置
 
-如系统已安装 Maven，也可以直接执行：
+在同一个 Run Configuration 中，把 VM options 设置为：
 
-```powershell
-mvn test
-mvn spring-boot:run
+```text
+-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
 ```
+
+这样可以避免 IDEA Console 中的中文日志乱码。
 
 当前自动化测试不依赖真实数据库，共覆盖：
 
