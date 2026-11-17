@@ -5,9 +5,9 @@ spring:
   application:
     name: productdemo-webflux-r2dbc
   r2dbc:
-    url: r2dbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:oomall_demo}?serverZoneId=Asia/Shanghai
+    url: r2dbc:mysql://${DB_HOST:mysql}:${DB_PORT:3306}/${DB_NAME:oomall_demo}?serverZoneId=Asia/Shanghai
     username: ${DB_USERNAME:demouser}
-    password: ${DB_PASSWORD:123456}
+    password: ${DB_PASSWORD}
     pool:
       enabled: true
       initial-size: 3
@@ -37,6 +37,9 @@ management:
       show-details: always
 
 logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
   level:
-    cn.edu.xmu.javaee.productdemo: info
+    cn.edu.xmu.javaee.productdemo: debug
     org.springframework.r2dbc: info

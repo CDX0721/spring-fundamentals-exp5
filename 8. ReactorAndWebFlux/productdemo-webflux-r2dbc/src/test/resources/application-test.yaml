@@ -1,0 +1,24 @@
+spring:
+  r2dbc:
+    url: r2dbc:mysql://${TEST_DB_HOST:mysql}:${TEST_DB_PORT:3306}/${TEST_DB_NAME:oomall_demo}?serverZoneId=Asia/Shanghai
+    username: ${TEST_DB_USERNAME:demouser}
+    password: ${TEST_DB_PASSWORD}
+    pool:
+      enabled: true
+      initial-size: 1
+      min-idle: 1
+      max-size: 10
+  sql:
+    init:
+      mode: never
+  messages:
+    basename: i18n/messages
+    fallback-to-system-locale: false
+    encoding: UTF-8
+
+logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
+  level:
+    cn.edu.xmu.javaee.productdemo: debug

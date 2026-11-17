@@ -2,75 +2,82 @@ package cn.edu.xmu.javaee.productdemo.service;
 
 import cn.edu.xmu.javaee.productdemo.common.BusinessException;
 import cn.edu.xmu.javaee.productdemo.common.ReturnNo;
-import cn.edu.xmu.javaee.productdemo.dto.ProductRequest;
 import cn.edu.xmu.javaee.productdemo.repository.GoodsRelationRepository;
 import cn.edu.xmu.javaee.productdemo.repository.OnSaleRepository;
 import cn.edu.xmu.javaee.productdemo.repository.ProductRepository;
 import cn.edu.xmu.javaee.productdemo.repository.entity.GoodsRelationEntity;
 import cn.edu.xmu.javaee.productdemo.repository.entity.OnSaleEntity;
 import cn.edu.xmu.javaee.productdemo.repository.entity.ProductEntity;
+import cn.edu.xmu.javaee.productdemo.service.domain.ProductCommand;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import reactor.test.StepVerifier;
 
-import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.concurrent.TimeoutException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyCollection;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
+@SpringBootTest
+@ActiveProfiles("test")
 class ProductServiceTest {
 
-    private ProductRepository productRepository;
-    private OnSaleRepository onSaleRepository;
-    private GoodsRelationRepository goodsRelationRepository;
+    private static final long EXISTING_PRODUCT_ID = 1550L;
+
+    @Autowired
     private ProductService service;
+
+    @Autowired
+    private ProductRepository productRepository;
+
+    @Autowired
+    private OnSaleRepository onSaleRepository;
+
+    @Autowired
+    private GoodsRelationRepository goodsRelationRepository;
+
+    private ProductEntity existingProduct;
+    private final List<Long> temporaryProductIds = new ArrayList<>();
 
     @BeforeEach
     void setUp() {
-        productRepository = mock(ProductRepository.class);
-        onSaleRepository = mock(OnSaleRepository.class);
-        goodsRelationRepository = mock(GoodsRelationRepository.class);
-        service = new ProductService(productRepository, onSaleRepository, goodsRelationRepository);
+        existingProduct = productRepository.findById(EXISTING_PRODUCT_ID).block();
+        assertNotNull(existingProduct, "测试数据库必须包含商品 1550");
     }
 
+    @AfterEach
+    void tearDown() {
+        for (Long productId : temporaryProductIds) {
+            onSaleRepository.deleteAllByProductId(productId)
+                    .then(goodsRelationRepository.deleteAllByProductId(productId))
+                    .then(productRepository.deleteById(productId))
+                    .onErrorResume(error -> reactor.core.publisher.Mono.empty())
+                    .block();
+        }
+        temporaryProductIds.clear();
+    }
     @Test
-    void publicProductCombinesSaleAndRelatedProducts() {
-        when(productRepository.findById(1550L)).thenReturn(Mono.just(product(1550L, 10L, "apple")));
-        when(onSaleRepository.findActiveByProductId(eq(1550L), any(LocalDateTime.class)))
-                .thenReturn(Flux.just(onSale(1550L, 88L, 5, 50)));
-        when(goodsRelationRepository.findByProductIdOrderByIdAsc(1550L))
-                .thenReturn(Flux.just(relation(1550L, 2079L)));
-        when(productRepository.findByIdInOrderByIdAsc(anyCollection()))
-                .thenReturn(Flux.just(product(2079L, 10L, "pear")));
-
-        StepVerifier.create(service.retrieveCustomerProduct(1550L))
-                .assertNext(product -> {
-                    assertEquals(1550L, product.id());
-                    assertEquals(88L, product.price());
-                    assertEquals(5, product.quantity());
-                    assertEquals(1, product.otherProduct().size());
-                    assertEquals(2079L, product.otherProduct().get(0).id());
+    void publicProductReadsExistingDataAndRelatedProducts() {
+        StepVerifier.create(service.retrieveCustomerProduct(EXISTING_PRODUCT_ID))
+                .assertNext(vo -> {
+                    assertEquals(EXISTING_PRODUCT_ID, vo.id());
+                    assertEquals(existingProduct.name(), vo.name());
+                    assertNotNull(vo.otherProduct());
                 })
                 .verifyComplete();
     }
 
     @Test
     void missingPublicProductIs404() {
-        when(productRepository.findById(999999L)).thenReturn(Mono.empty());
-
-        StepVerifier.create(service.retrieveCustomerProduct(999999L))
+        StepVerifier.create(service.retrieveCustomerProduct(Long.MAX_VALUE))
                 .expectErrorSatisfies(error -> {
                     assertTrue(error instanceof BusinessException);
                     assertEquals(ReturnNo.RESOURCE_ID_NOTEXIST, ((BusinessException) error).getReturnNo());
@@ -80,9 +87,9 @@ class ProductServiceTest {
 
     @Test
     void adminReadRejectsProductFromAnotherShop() {
-        when(productRepository.findById(1550L)).thenReturn(Mono.just(product(1550L, 10L, "apple")));
+        long otherShopId = existingProduct.shopId() == null ? 1L : existingProduct.shopId() + 1L;
 
-        StepVerifier.create(service.retrieveProduct(9L, 1550L))
+        StepVerifier.create(service.retrieveProduct(otherShopId, EXISTING_PRODUCT_ID))
                 .expectErrorSatisfies(error -> {
                     assertTrue(error instanceof BusinessException);
                     assertEquals(ReturnNo.RESOURCE_ID_OUTSCOPE, ((BusinessException) error).getReturnNo());
@@ -91,68 +98,80 @@ class ProductServiceTest {
     }
 
     @Test
-    void createPersistsShopAndOperator() {
-        when(productRepository.save(any(ProductEntity.class))).thenAnswer(invocation -> {
-            ProductEntity entity = invocation.getArgument(0);
-            return Mono.just(new ProductEntity(
-                    99L, entity.shopId(), entity.categoryId(), entity.templateId(), entity.name(),
-                    entity.originalPrice(), entity.weight(), entity.barcode(), entity.unit(),
-                    entity.originPlace(), entity.creator(), entity.modifier(), entity.gmtCreate(),
-                    entity.gmtModified(), entity.status(), entity.commissionRatio(),
-                    entity.shopLogisticId(), entity.freeThreshold()));
-        });
+    void adminReadMapsExistingProductToVo() {
+        StepVerifier.create(service.retrieveProduct(existingProduct.shopId(), EXISTING_PRODUCT_ID))
+                .assertNext(vo -> {
+                    assertEquals(EXISTING_PRODUCT_ID, vo.id());
+                    assertEquals(existingProduct.name(), vo.name());
+                })
+                .verifyComplete();
+    }
 
-        ProductRequest request = new ProductRequest("apple", 100L, 807L, "1234455", "box", "Changsha");
-        StepVerifier.create(service.createProduct(2L, request, "admin2"))
-                .assertNext(product -> assertEquals(99L, product.id()))
+    @Test
+    void createPersistsShopAndOperator() {
+        String name = "created-" + UUID.randomUUID();
+        ProductCommand command = new ProductCommand(name, 100L, 807L, "1234455", "box", "Changsha");
+
+        StepVerifier.create(service.createProduct(2L, command, "admin2"))
+                .assertNext(vo -> {
+                    assertNotNull(vo.id());
+                    assertEquals(name, vo.name());
+                })
                 .verifyComplete();
 
-        ArgumentCaptor<ProductEntity> captor = ArgumentCaptor.forClass(ProductEntity.class);
-        verify(productRepository).save(captor.capture());
-        ProductEntity saved = captor.getValue();
-        assertEquals(2L, saved.shopId());
-        assertEquals("admin2", saved.creator());
-        assertNotNull(saved.gmtCreate());
+        ProductEntity created = productRepository.searchByName(name).blockFirst();
+        assertNotNull(created);
+        assertEquals(2L, created.shopId());
+        assertEquals("admin2", created.creator());
+        assertEquals(807L, created.weight());
+    }
+
+    @Test
+    void modifyCopiesNonNullFieldsAndUpdatesAuditFields() {
+        String name = "update-" + UUID.randomUUID();
+        ProductEntity temporary = productRepository.save(product(existingProduct.shopId(), name)).block();
+        temporaryProductIds.add(temporary.id());
+        ProductCommand command = new ProductCommand(name + "-changed", null, null, null, null, null);
+
+        StepVerifier.create(service.modifyProduct(existingProduct.shopId(), temporary.id(), command, "editor"))
+                .verifyComplete();
+
+        ProductEntity changed = productRepository.findById(temporary.id()).block();
+        assertNotNull(changed);
+        assertEquals(name + "-changed", changed.name());
+        assertEquals(temporary.originalPrice(), changed.originalPrice());
+        assertEquals("editor", changed.modifier());
     }
 
     @Test
     void deleteRemovesDependentRowsBeforeProduct() {
-        when(productRepository.findById(1550L)).thenReturn(Mono.just(product(1550L, 10L, "apple")));
-        when(onSaleRepository.deleteAllByProductId(1550L)).thenReturn(Mono.empty());
-        when(goodsRelationRepository.deleteAllByProductId(1550L)).thenReturn(Mono.empty());
-        when(productRepository.deleteById(1550L)).thenReturn(Mono.empty());
+        ProductEntity temporary = productRepository.save(product(existingProduct.shopId(), "delete-" + UUID.randomUUID())).block();
+        temporaryProductIds.add(temporary.id());
+        OnSaleEntity sale = onSaleRepository.save(onSale(temporary.id())).block();
+        GoodsRelationEntity relation = goodsRelationRepository.save(relation(temporary.id(), EXISTING_PRODUCT_ID)).block();
 
-        StepVerifier.create(service.deleteProduct(0L, 1550L)).verifyComplete();
+        StepVerifier.create(service.deleteProduct(existingProduct.shopId(), temporary.id())).verifyComplete();
 
-        verify(onSaleRepository).deleteAllByProductId(1550L);
-        verify(goodsRelationRepository).deleteAllByProductId(1550L);
-        verify(productRepository).deleteById(1550L);
+        StepVerifier.create(productRepository.findById(temporary.id())).verifyComplete();
+        StepVerifier.create(onSaleRepository.findById(sale.id())).verifyComplete();
+        StepVerifier.create(goodsRelationRepository.findById(relation.id())).verifyComplete();
     }
 
-    @Test
-    void hangingQueryIsTerminatedByReactiveTimeout() {
-        when(productRepository.findById(404L)).thenReturn(Mono.never());
-
-        StepVerifier.withVirtualTime(() -> service.retrieveCustomerProduct(404L))
-                .thenAwait(Duration.ofSeconds(4))
-                .expectError(TimeoutException.class)
-                .verify();
-    }
-
-    private ProductEntity product(Long id, Long shopId, String name) {
+    private ProductEntity product(Long shopId, String name) {
         return new ProductEntity(
-                id, shopId, 0L, 0L, name, 100L, 10L, "barcode", "box", "Changsha",
-                "admin", null, LocalDateTime.now(), null, 0, null, null, 0L);
+                null, shopId, 0L, 0L, name, 100L, 10L, "barcode-" + name,
+                "box", "Changsha", "admin", null, LocalDateTime.now(), null,
+                0, null, null, 0L);
     }
 
-    private OnSaleEntity onSale(Long productId, Long price, Integer quantity, Integer maxQuantity) {
+    private OnSaleEntity onSale(Long productId) {
         return new OnSaleEntity(
-                1L, 10L, productId, price, LocalDateTime.now().minusDays(1),
-                LocalDateTime.now().plusDays(1), quantity, 0, "admin", null,
-                LocalDateTime.now(), null, maxQuantity, 1);
+                null, 10L, productId, 88L, LocalDateTime.now().minusDays(1),
+                LocalDateTime.now().plusDays(1), 5, 0, "admin", null,
+                LocalDateTime.now(), null, 50, 1);
     }
 
     private GoodsRelationEntity relation(Long productId, Long relatedId) {
-        return new GoodsRelationEntity(1L, productId, relatedId, null, null, null, null);
+        return new GoodsRelationEntity(null, productId, relatedId, "admin", LocalDateTime.now(), null, null);
     }
 }

@@ -188,3 +188,78 @@ public class ProductDraft extends OOMallObject implements Serializable {
 ```
 在这个例子中，ProductDraftVo的categoryId属性不会被copy到ProductDraft中。
 同时，ProductDraftVo的id属性也不会被copy到ProductDraft中
+
+## record 与 final 字段支持
+
+现在 `@CopyFrom`、`@CopyTo`、`@CopyNotNullFrom`、`@CopyNotNullTo` 均支持：
+
+- 普通可变类：通过 setter 或 public 字段赋值；
+- Java `record`：通过规范构造器创建新对象；
+- 含有 `final` 字段的类：通过 public 全参数构造器创建新对象；
+- Lombok `@AllArgsConstructor` / `@Value`：生成构造器调用；
+- `copyNotNull`：source 属性为 null 时保留 target 原值。
+
+### record 目标示例
+
+```java
+@CopyFrom({ProductPo.class})
+public record ProductVo(
+        Long id,
+        String name,
+        Integer price
+) {
+}
+```
+
+生成方法：
+
+```java
+public static ProductVo copy(ProductVo target, ProductPo source) {
+    return new ProductVo(
+            source.getId(),
+            source.getName(),
+            target.price()
+    );
+}
+```
+
+record 不可变，因此返回的是新对象，而不是修改传入的 target。
+
+### final 字段示例
+
+```java
+@CopyFrom({ProductPo.class})
+public final class ProductVo {
+    private final Long id;
+    private final String name;
+
+    public ProductVo(Long id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+}
+```
+
+生成方法会通过构造器创建新对象：
+
+```java
+public static ProductVo copy(ProductVo target, ProductPo source) {
+    return new ProductVo(source.getId(), source.getName());
+}
+```
+
+### 使用方式
+
+由于 copy 方法保留 `target` 参数，record 调用时需要提供一个模板对象：
+
+```java
+ProductVo copy = CloneFactory.copy(
+        new ProductVo(null, null),
+        productPo
+);
+```
+
+对于 record，target 的作用是为 source 中不存在的属性提供默认值。

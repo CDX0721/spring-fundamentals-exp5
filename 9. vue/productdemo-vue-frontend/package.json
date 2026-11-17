@@ -1,0 +1,33 @@
+{
+  "name": "productdemo-vue-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:fullstack": "playwright test --config=playwright.fullstack.config.ts",
+    "test:e2e:fullstack:ui": "playwright test --config=playwright.fullstack.config.ts --ui",
+    "test:e2e:fullstack:headed": "playwright test --config=playwright.fullstack.config.ts --headed"
+  },
+  "dependencies": {
+    "axios": "^1.21.1",
+    "vue": "^3.5.45",
+    "vue-router": "^5.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.10.1",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.14"
+  }
+}

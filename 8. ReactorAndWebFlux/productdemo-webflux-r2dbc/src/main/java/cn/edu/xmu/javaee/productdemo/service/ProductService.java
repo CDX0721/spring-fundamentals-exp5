@@ -1,19 +1,20 @@
 package cn.edu.xmu.javaee.productdemo.service;
 
+import cn.edu.xmu.clonefactory.util.CloneFactory;
 import cn.edu.xmu.javaee.productdemo.common.BusinessException;
 import cn.edu.xmu.javaee.productdemo.common.ReturnNo;
-import cn.edu.xmu.javaee.productdemo.dto.ProductRequest;
+import cn.edu.xmu.javaee.productdemo.service.domain.ProductAuditChange;
+import cn.edu.xmu.javaee.productdemo.service.domain.ProductCommand;
 import cn.edu.xmu.javaee.productdemo.repository.GoodsRelationRepository;
 import cn.edu.xmu.javaee.productdemo.repository.OnSaleRepository;
 import cn.edu.xmu.javaee.productdemo.repository.ProductRepository;
 import cn.edu.xmu.javaee.productdemo.repository.entity.GoodsRelationEntity;
 import cn.edu.xmu.javaee.productdemo.repository.entity.OnSaleEntity;
 import cn.edu.xmu.javaee.productdemo.repository.entity.ProductEntity;
-import cn.edu.xmu.javaee.productdemo.vo.CustomerProductVo;
-import cn.edu.xmu.javaee.productdemo.vo.ProductVo;
+import cn.edu.xmu.javaee.productdemo.service.vo.CustomerProductVo;
+import cn.edu.xmu.javaee.productdemo.service.vo.ProductVo;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Flux;
@@ -25,11 +26,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ProductService {
-
-    private static final Logger log = LoggerFactory.getLogger(ProductService.class);
     private static final long PLATFORM_SHOP_ID = 0L;
     private static final Duration QUERY_TIMEOUT = Duration.ofSeconds(3);
 
@@ -37,6 +37,10 @@ public class ProductService {
     private final OnSaleRepository onSaleRepository;
     private final GoodsRelationRepository goodsRelationRepository;
 
+    /**
+     * 商品详情需要同时读取活动价格和关联商品，使用只读事务保证多次查询处于同一事务上下文。
+     */
+    @Transactional(readOnly = true)
     public Mono<CustomerProductVo> retrieveCustomerProduct(Long id) {
         return productRepository.findById(id)
                 .switchIfEmpty(Mono.error(productNotFound(id)))
@@ -47,6 +51,10 @@ public class ProductService {
                 .doFinally(signal -> log.debug("customer-product id={} finished with {}", id, signal));
     }
 
+    /**
+     * 搜索结果会对每个商品继续查询价格和关联商品，使用只读事务保证整条读取链路一致。
+     */
+    @Transactional(readOnly = true)
     public Flux<CustomerProductVo> retrieveCustomerProductsByName(String name) {
         return productRepository.searchByName(name)
                 .concatMap(this::enrichCustomerProduct)
@@ -56,12 +64,14 @@ public class ProductService {
                 .doFinally(signal -> log.debug("customer-product search name={} finished with {}", name, signal));
     }
 
+    @Transactional(readOnly = true)
     public Mono<ProductVo> retrieveProduct(Long shopId, Long id) {
         return findProductInScope(shopId, id)
                 .map(this::toProductVo)
                 .timeout(QUERY_TIMEOUT);
     }
 
+    @Transactional(readOnly = true)
     public Flux<ProductVo> retrieveProductsByName(Long shopId, String name) {
         Flux<ProductEntity> products = Objects.equals(shopId, PLATFORM_SHOP_ID)
                 ? productRepository.searchByName(name)
@@ -70,54 +80,18 @@ public class ProductService {
     }
 
     @Transactional
-    public Mono<ProductVo> createProduct(Long shopId, ProductRequest request, String operator) {
-        ProductEntity product = new ProductEntity(
-                null,
-                shopId,
-                0L,
-                0L,
-                request.name(),
-                request.originalPrice(),
-                request.weight() == null ? 1L : request.weight(),
-                request.barcode(),
-                request.unit(),
-                request.originPlace(),
-                operator,
-                null,
-                LocalDateTime.now(),
-                null,
-                0,
-                null,
-                null,
-                0L
-        );
+    public Mono<ProductVo> createProduct(Long shopId, ProductCommand command, String operator) {
+        ProductEntity product = CloneFactory.copyNotNull(ProductEntity.draft(shopId, operator), command);
         return productRepository.save(product).map(this::toProductVo);
     }
 
     @Transactional
-    public Mono<Void> modifyProduct(Long shopId, Long id, ProductRequest request, String operator) {
+    public Mono<Void> modifyProduct(Long shopId, Long id, ProductCommand command, String operator) {
         return findProductInScope(shopId, id)
                 .flatMap(original -> {
-                    ProductEntity changed = new ProductEntity(
-                            original.id(),
-                            original.shopId(),
-                            original.categoryId(),
-                            original.templateId(),
-                            request.name() == null ? original.name() : request.name(),
-                            request.originalPrice() == null ? original.originalPrice() : request.originalPrice(),
-                            request.weight() == null ? original.weight() : request.weight(),
-                            request.barcode() == null ? original.barcode() : request.barcode(),
-                            request.unit() == null ? original.unit() : request.unit(),
-                            request.originPlace() == null ? original.originPlace() : request.originPlace(),
-                            original.creator(),
-                            operator,
-                            original.gmtCreate(),
-                            LocalDateTime.now(),
-                            original.status(),
-                            original.commissionRatio(),
-                            original.shopLogisticId(),
-                            original.freeThreshold()
-                    );
+                    ProductEntity changed = CloneFactory.copyNotNull(original, command);
+                    changed = CloneFactory.copyNotNull(changed,
+                            new ProductAuditChange(operator, LocalDateTime.now()));
                     return productRepository.save(changed).then();
                 });
     }
@@ -156,41 +130,15 @@ public class ProductService {
     private CustomerProductVo toCustomerProductVo(ProductEntity product,
                                                     OnSaleEntity activeSale,
                                                     List<CustomerProductVo> otherProducts) {
-        return new CustomerProductVo(
-                product.id(),
-                product.shopId(),
-                null,
-                product.name(),
-                product.originalPrice(),
-                product.weight(),
-                activeSale == null ? null : activeSale.price(),
-                product.barcode(),
-                product.unit(),
-                product.originPlace(),
-                activeSale == null ? null : activeSale.quantity(),
-                activeSale == null ? null : activeSale.maxQuantity(),
-                otherProducts
-        );
+        CustomerProductVo vo = CloneFactory.copy(CustomerProductVo.empty(otherProducts), product);
+        if (activeSale != null) {
+            vo = CloneFactory.copy(vo, activeSale);
+        }
+        return vo;
     }
 
     private ProductVo toProductVo(ProductEntity product) {
-        return new ProductVo(
-                product.id(),
-                product.shopId(),
-                null,
-                product.name(),
-                product.originalPrice(),
-                product.weight(),
-                product.barcode(),
-                product.unit(),
-                product.originPlace(),
-                null,
-                null,
-                product.creator(),
-                product.modifier(),
-                product.gmtCreate(),
-                product.gmtModified()
-        );
+        return CloneFactory.copy(ProductVo.empty(), product);
     }
 
     private Mono<ProductEntity> findProductInScope(Long shopId, Long productId) {

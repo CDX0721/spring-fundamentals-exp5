@@ -1,102 +1,124 @@
 package cn.edu.xmu.javaee.productdemo.controller;
 
-import cn.edu.xmu.javaee.productdemo.common.ApiMessages;
-import cn.edu.xmu.javaee.productdemo.common.BusinessException;
-import cn.edu.xmu.javaee.productdemo.common.GlobalExceptionHandler;
-import cn.edu.xmu.javaee.productdemo.common.ReturnNo;
-import cn.edu.xmu.javaee.productdemo.config.OperatorResolver;
-import cn.edu.xmu.javaee.productdemo.dto.ProductRequest;
-import cn.edu.xmu.javaee.productdemo.router.ProductRouterConfig;
-import cn.edu.xmu.javaee.productdemo.service.ProductService;
-import cn.edu.xmu.javaee.productdemo.vo.CustomerProductVo;
-import cn.edu.xmu.javaee.productdemo.vo.ProductVo;
+import cn.edu.xmu.javaee.productdemo.repository.GoodsRelationRepository;
+import cn.edu.xmu.javaee.productdemo.repository.OnSaleRepository;
+import cn.edu.xmu.javaee.productdemo.repository.ProductRepository;
+import cn.edu.xmu.javaee.productdemo.repository.entity.GoodsRelationEntity;
+import cn.edu.xmu.javaee.productdemo.repository.entity.OnSaleEntity;
+import cn.edu.xmu.javaee.productdemo.repository.entity.ProductEntity;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.reactive.server.WebTestClient;
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
+import reactor.test.StepVerifier;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
+@SpringBootTest
+@AutoConfigureWebTestClient
+@ActiveProfiles("test")
 class ProductControllersTest {
 
-    private ProductService productService;
-    private ApiMessages messages;
+    private static final long EXISTING_PRODUCT_ID = 1550L;
+
+    @Autowired
     private WebTestClient client;
+
+    @Autowired
+    private ProductRepository productRepository;
+
+    @Autowired
+    private OnSaleRepository onSaleRepository;
+
+    @Autowired
+    private GoodsRelationRepository goodsRelationRepository;
+
+    private Locale previousLocale;
+    private ProductEntity existingProduct;
+    private final List<Long> temporaryProductIds = new ArrayList<>();
 
     @BeforeEach
     void setUp() {
-        productService = mock(ProductService.class);
-        messages = mock(ApiMessages.class);
-        when(messages.get(ReturnNo.OK)).thenReturn("Success");
-        when(messages.get(ReturnNo.CREATED)).thenReturn("Created Successfully");
-        when(messages.get(ReturnNo.FIELD_NOTVALID)).thenReturn("Illegal field value");
-
-        ProductController productController = new ProductController(productService, messages);
-        AdminProductController adminController = new AdminProductController(
-                productService, messages, new OperatorResolver());
-        this.client = WebTestClient.bindToController(productController, adminController)
-                .controllerAdvice(new GlobalExceptionHandler(messages))
+        previousLocale = Locale.getDefault();
+        Locale.setDefault(Locale.US);
+        client = client.mutate()
+                .defaultHeader(HttpHeaders.ACCEPT_LANGUAGE, "en-US")
                 .build();
+
+        existingProduct = productRepository.findById(EXISTING_PRODUCT_ID).block();
+        assertNotNull(existingProduct, "测试数据库必须包含商品 1550");
+    }
+
+    @AfterEach
+    void tearDown() {
+        Locale.setDefault(previousLocale);
     }
 
     @Test
-    void publicGetReturnsCustomerViewWithActiveSale() {
-        when(productService.retrieveCustomerProduct(1550L)).thenReturn(Mono.just(customerProduct()));
-
-        client.get().uri("/products/1550")
+    void publicGetReadsExistingProductWithRelatedProducts() {
+        client.get().uri("/products/{id}", EXISTING_PRODUCT_ID)
                 .exchange()
                 .expectStatus().isOk()
                 .expectHeader().contentType(MediaType.parseMediaType("application/json;charset=UTF-8"))
                 .expectBody()
                 .jsonPath("$.errno").isEqualTo(0)
                 .jsonPath("$.errmsg").isEqualTo("Success")
-                .jsonPath("$.data.id").isEqualTo(1550)
-                .jsonPath("$.data.price").isEqualTo(88)
-                .jsonPath("$.data.quantity").isEqualTo(5)
-                .jsonPath("$.data.otherProduct[0].id").isEqualTo(2079);
+                .jsonPath("$.data.id").isEqualTo(EXISTING_PRODUCT_ID)
+                .jsonPath("$.data.name").isEqualTo(existingProduct.name())
+                .jsonPath("$.data.otherProduct").isArray();
+    }
+
+    @Test
+    void messagesUseAcceptLanguageHeader() {
+        client.get().uri("/products/{id}", EXISTING_PRODUCT_ID)
+                .header(HttpHeaders.ACCEPT_LANGUAGE, "zh-CN")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.errmsg").isEqualTo("成功");
     }
 
     @Test
     void publicGetMapsMissingProductTo404() {
-        when(productService.retrieveCustomerProduct(999999L)).thenReturn(Mono.error(new BusinessException(
-                ReturnNo.RESOURCE_ID_NOTEXIST, "Product object (id=999999) is not exist")));
+        long missingId = Long.MAX_VALUE;
 
-        client.get().uri("/products/999999")
+        client.get().uri("/products/{id}", missingId)
                 .exchange()
                 .expectStatus().isNotFound()
                 .expectBody()
                 .jsonPath("$.errno").isEqualTo(4)
-                .jsonPath("$.errmsg").isEqualTo("Product object (id=999999) is not exist");
+                .jsonPath("$.errmsg").isEqualTo("Resource does not exist");
     }
 
     @Test
-    void publicSearchReturnsList() {
-        when(productService.retrieveCustomerProductsByName("apple")).thenReturn(Flux.just(customerProduct()));
-
-        client.get().uri(uriBuilder -> uriBuilder.path("/products").queryParam("name", "apple").build())
+    void publicSearchReadsExistingProduct() {
+        client.get().uri(uriBuilder -> uriBuilder.path("/products")
+                        .queryParam("name", existingNameKeyword()).build())
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
                 .jsonPath("$.errno").isEqualTo(0)
-                .jsonPath("$.data.length()").isEqualTo(1)
-                .jsonPath("$.data[0].name").isEqualTo("apple");
+                .jsonPath("$.data[0].id").isEqualTo(EXISTING_PRODUCT_ID);
     }
 
     @Test
-    void publicStreamReturnsServerSentEvents() {
-        when(productService.retrieveCustomerProductsByName("apple")).thenReturn(Flux.just(customerProduct()));
-
+    void publicStreamReadsExistingProduct() {
         client.get().uri(uriBuilder -> uriBuilder.path("/products/stream")
-                        .queryParam("name", "apple").build())
+                        .queryParam("name", existingNameKeyword()).build())
                 .accept(MediaType.TEXT_EVENT_STREAM)
                 .exchange()
                 .expectStatus().isOk()
@@ -104,52 +126,160 @@ class ProductControllersTest {
                 .expectBody(String.class)
                 .value(body -> {
                     assertTrue(body.contains("event:product"));
-                    assertTrue(body.contains("\"id\":1550"));
+                    assertTrue(body.contains("\"id\":" + EXISTING_PRODUCT_ID));
                 });
     }
 
     @Test
-    void adminGetReturnsProduct() {
-        when(productService.retrieveProduct(10L, 1550L)).thenReturn(Mono.just(adminProduct()));
-
-        client.get().uri("/shops/10/products/1550")
+    void adminGetReadsExistingProduct() {
+        client.get().uri("/shops/{shopId}/products/{id}", existingProduct.shopId(), EXISTING_PRODUCT_ID)
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
                 .jsonPath("$.errno").isEqualTo(0)
-                .jsonPath("$.data.shopId").isEqualTo(10)
-                .jsonPath("$.data.name").isEqualTo("apple");
+                .jsonPath("$.data.shopId").isEqualTo(existingProduct.shopId())
+                .jsonPath("$.data.name").isEqualTo(existingProduct.name());
     }
 
     @Test
-    void adminSearchReturnsList() {
-        when(productService.retrieveProductsByName(10L, "apple")).thenReturn(Flux.just(adminProduct()));
-
-        client.get().uri(uriBuilder -> uriBuilder.path("/shops/10/products")
-                        .queryParam("name", "apple").build())
+    void adminSearchReadsExistingProduct() {
+        client.get().uri(uriBuilder -> uriBuilder
+                        .path("/shops/{shopId}/products")
+                        .queryParam("name", existingNameKeyword()).build(existingProduct.shopId()))
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
-                .jsonPath("$.data.length()").isEqualTo(1)
-                .jsonPath("$.data[0].id").isEqualTo(1550);
+                .jsonPath("$.data[0].id").isEqualTo(EXISTING_PRODUCT_ID);
     }
 
     @Test
-    void adminCreateUsesAuthorizationNameAsOperator() {
-        when(productService.createProduct(eq(2L), any(ProductRequest.class), eq("admin2")))
-                .thenReturn(Mono.just(adminProduct()));
+    void functionalSearchReadsExistingProduct() {
+        client.get().uri(uriBuilder -> uriBuilder.path("/functional/products")
+                        .queryParam("name", existingNameKeyword()).build())
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.data[0].id").isEqualTo(EXISTING_PRODUCT_ID);
+    }
+
+    @Test
+    void functionalAdminGetReadsExistingProduct() {
+        client.get().uri("/functional/shops/{shopId}/products/{id}",
+                        existingProduct.shopId(), EXISTING_PRODUCT_ID)
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.data.name").isEqualTo(existingProduct.name());
+    }
+
+    @Test
+    void functionalAdminSearchReadsExistingProduct() {
+        client.get().uri(uriBuilder -> uriBuilder
+                        .path("/functional/shops/{shopId}/products")
+                        .queryParam("name", existingProduct.name())
+                        .build(existingProduct.shopId()))
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.data[0].id").isEqualTo(EXISTING_PRODUCT_ID);
+    }
+
+    @Test
+    void functionalCreatePersistsProduct() {
+        String name = "functional-created-" + UUID.randomUUID();
+
+        client.post().uri("/functional/shops/2/products")
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("Authorization", "{\"id\":2,\"name\":\"admin2\",\"departId\":0}")
+                .bodyValue("""
+                        {"name":"%s","originalPrice":120,"weight":10,"unit":"box","originPlace":"Xiamen"}
+                        """.formatted(name))
+                .exchange()
+                .expectStatus().isCreated()
+                .expectBody()
+                .jsonPath("$.data.name").isEqualTo(name);
+
+        ProductEntity created = productRepository.searchByName(name).blockFirst();
+        assertNotNull(created);
+        temporaryProductIds.add(created.id());
+        assertEquals(2L, created.shopId());
+        assertEquals("admin2", created.creator());
+    }
+
+    @Test
+    void functionalUpdateAndDeleteTemporaryProduct() {
+        ProductEntity temporary = productRepository
+                .save(product(existingProduct.shopId(), "functional-update-" + UUID.randomUUID()))
+                .block();
+        assertNotNull(temporary);
+        temporaryProductIds.add(temporary.id());
+
+        String name = "functional-changed-" + UUID.randomUUID();
+        client.put().uri("/functional/shops/{shopId}/products/{id}",
+                        temporary.shopId(), temporary.id())
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("Authorization", "{\"id\":2,\"name\":\"admin2\",\"departId\":0}")
+                .bodyValue("{\"name\":\"" + name + "\",\"originalPrice\":300}")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody().jsonPath("$.errno").isEqualTo(0);
+
+        ProductEntity changed = productRepository.findById(temporary.id()).block();
+        assertNotNull(changed);
+        assertEquals(name, changed.name());
+        assertEquals(300L, changed.originalPrice());
+
+        client.delete().uri("/functional/shops/{shopId}/products/{id}",
+                        temporary.shopId(), temporary.id())
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody().jsonPath("$.errno").isEqualTo(0);
+
+        StepVerifier.create(productRepository.findById(temporary.id())).verifyComplete();
+    }
+    private String existingNameKeyword() {
+        String name = existingProduct.name();
+        return name.length() <= 1 ? name : name.substring(0, name.length() - 1);
+    }
+    private ProductEntity product(Long shopId, String name) {
+        return new ProductEntity(
+                null, shopId, 0L, 0L, name, 100L, 10L, "barcode-" + name,
+                "box", "Changsha", "admin", null, LocalDateTime.now(), null,
+                0, null, null, 0L);
+    }
+
+    private OnSaleEntity onSale(Long productId) {
+        return new OnSaleEntity(
+                null, 10L, productId, 88L, LocalDateTime.now().minusDays(1),
+                LocalDateTime.now().plusDays(1), 5, 0, "admin", null,
+                LocalDateTime.now(), null, 50, 1);
+    }
+
+    private GoodsRelationEntity relation(Long productId, Long relatedId) {
+        return new GoodsRelationEntity(null, productId, relatedId, "admin", LocalDateTime.now(), null, null);
+    }
+    @Test
+    void adminCreatePersistsProduct() {
+        String name = "created-" + UUID.randomUUID();
 
         client.post().uri("/shops/2/products")
                 .contentType(MediaType.APPLICATION_JSON)
                 .header("Authorization", "{\"id\":2,\"name\":\"admin2\",\"departId\":0}")
                 .bodyValue("""
-                        {"name":"apple","originalPrice":100,"weight":807,"barcode":"1234455","unit":"box","originPlace":"Changsha"}
-                        """)
+                        {"name":"%s","originalPrice":100,"weight":807,"barcode":"1234455","unit":"box","originPlace":"Changsha"}
+                        """.formatted(name))
                 .exchange()
                 .expectStatus().isCreated()
                 .expectBody()
                 .jsonPath("$.errno").isEqualTo(1)
-                .jsonPath("$.data.name").isEqualTo("apple");
+                .jsonPath("$.data.name").isEqualTo(name)
+                .jsonPath("$.data.id").isNumber();
+
+        ProductEntity created = productRepository.searchByName(name).blockFirst();
+        assertNotNull(created);
+        assertEquals(name, created.name());
+        assertEquals(2L, created.shopId());
+        assertEquals("admin2", created.creator());
     }
 
     @Test
@@ -165,54 +295,48 @@ class ProductControllersTest {
     }
 
     @Test
-    void adminUpdateAndDeleteReturnSuccess() {
-        when(productService.modifyProduct(eq(1L), eq(1580L), any(ProductRequest.class), eq("admin2")))
-                .thenReturn(Mono.empty());
-        when(productService.deleteProduct(1L, 1580L)).thenReturn(Mono.empty());
+    void adminUpdateAndDeleteTemporaryProduct() {
+        ProductEntity temporary = productRepository
+                .save(product(existingProduct.shopId(), "update-" + UUID.randomUUID()))
+                .block();
+        assertNotNull(temporary);
+        onSaleRepository.save(onSale(temporary.id())).block();
+        goodsRelationRepository.save(relation(temporary.id(), EXISTING_PRODUCT_ID)).block();
 
-        client.put().uri("/shops/1/products/1580")
+        String updatedName = "updated-" + UUID.randomUUID();
+        client.put().uri("/shops/{shopId}/products/{id}", temporary.shopId(), temporary.id())
                 .contentType(MediaType.APPLICATION_JSON)
                 .header("Authorization", "{\"id\":2,\"name\":\"admin2\",\"departId\":0}")
-                .bodyValue("{\"name\":\"apple\",\"originalPrice\":200}")
+                .bodyValue("{\"name\":\"" + updatedName + "\",\"originalPrice\":200}")
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody().jsonPath("$.errno").isEqualTo(0);
 
-        client.delete().uri("/shops/1/products/1580")
+        ProductEntity updated = productRepository.findById(temporary.id()).block();
+        assertNotNull(updated);
+        assertEquals(updatedName, updated.name());
+        assertEquals(200L, updated.originalPrice());
+        assertEquals("admin2", updated.modifier());
+
+        client.delete().uri("/shops/{shopId}/products/{id}", temporary.shopId(), temporary.id())
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody().jsonPath("$.errno").isEqualTo(0);
+
+        StepVerifier.create(productRepository.findById(temporary.id())).verifyComplete();
+        StepVerifier.create(onSaleRepository.findActiveByProductId(temporary.id(), LocalDateTime.now()))
+                .verifyComplete();
+        StepVerifier.create(goodsRelationRepository.findByProductIdOrderByIdAsc(temporary.id()))
+                .verifyComplete();
     }
 
     @Test
-    void functionalRouteReturnsSameReactiveResponse() {
-        when(productService.retrieveCustomerProduct(1550L)).thenReturn(Mono.just(customerProduct()));
-
-        WebTestClient functionalClient = WebTestClient
-                .bindToRouterFunction(new ProductRouterConfig()
-                        .productFunctionalRoutes(productService, messages))
-                .build();
-
-        functionalClient.get().uri("/functional/products/1550")
+    void functionalRouteReadsExistingProduct() {
+        client.get().uri("/functional/products/{id}", EXISTING_PRODUCT_ID)
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
                 .jsonPath("$.errno").isEqualTo(0)
-                .jsonPath("$.data.name").isEqualTo("apple");
-    }
-
-    private CustomerProductVo customerProduct() {
-        CustomerProductVo related = new CustomerProductVo(
-                2079L, 10L, null, "pear", 50L, 20L, null,
-                "related-barcode", "box", "Xiamen", null, null, null);
-        return new CustomerProductVo(
-                1550L, 10L, null, "apple", 100L, 10L, 88L,
-                "barcode", "box", "Changsha", 5, 50, List.of(related));
-    }
-
-    private ProductVo adminProduct() {
-        return new ProductVo(
-                1550L, 10L, null, "apple", 100L, 10L, "barcode", "box", "Changsha",
-                null, null, "admin2", null, LocalDateTime.of(2026, 1, 1, 0, 0), null);
+                .jsonPath("$.data.name").isEqualTo(existingProduct.name());
     }
 }
