@@ -34,7 +34,7 @@ public class ErrorHandlingExamples {
          */
         Flux.just("1","bad-value","2")
                 .map(value -> Integer.parseInt(value))
-                .onErrorResume(error -> Flux.just(2,3,4))
+                .onErrorResume(error -> Flux.just(4,5,6))
                 .subscribe(value -> System.out.println("onErrorResume: " + value));
 
         /*
@@ -47,7 +47,7 @@ public class ErrorHandlingExamples {
         String value = Mono.defer(() -> {
                     int current = attempts.incrementAndGet();
                     System.out.println("尝试次数: " + current);
-                    return current < 3
+                    return current < 4
                             ? Mono.error(new IllegalStateException("temporary error"))
                             : Mono.just("success");
                 })

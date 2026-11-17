@@ -32,29 +32,29 @@ public class MonoExamples {
         /*
          * 第一次订阅开始执行 fromCallable。
          */
-        lazy.subscribe(value -> System.out.println("第一次: " + value));
+        lazy.subscribe(value -> System.out.println("第一个订阅者: " + value));
 
         /*
          * 第二次订阅会再次执行 fromCallable。
          * 这说明 Mono.fromCallable 创建的是冷流，每次订阅都有独立的执行过程。
          */
-        lazy.subscribe(value -> System.out.println("第二次: " + value));
+        lazy.subscribe(value -> System.out.println("第二个订阅者: " + value));
 
         /*
          * defaultIfEmpty：如果 Mono 没有任何元素，就提供一个默认元素。
          * 这里 Mono.empty() 表示没有元素，因此输出 default-value。
          */
-        Mono.<String>empty()
+        /*Mono.<String>empty()
                 .defaultIfEmpty("default-value")
                 .subscribe(value -> System.out.println("defaultIfEmpty: " + value));
-
+*/
         /*
          * switchIfEmpty：如果当前 Mono 为空，则切换到另一个 Publisher。
          * 与 defaultIfEmpty 不同，switchIfEmpty 可以切换到一个可能异步执行的数据源。
          */
-        Mono.<String>empty()
+/*        Mono.<String>empty()
                 .switchIfEmpty(Mono.just("fallback-value"))
-                .subscribe(value -> System.out.println("switchIfEmpty: " + value));
+                .subscribe(value -> System.out.println("switchIfEmpty: " + value));*/
 
         /*
          * Mono.defer 会等到订阅时才创建 Mono。

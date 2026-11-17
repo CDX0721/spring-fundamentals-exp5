@@ -21,7 +21,7 @@ spring:
     url: jdbc:mysql://mysql:3306/oomall_demo?serverTimezone=Asia/Shanghai
     #数据库服务器用户名和密码
     username: demouser
-    password: JavaEE_10_11
+    password: JavaEE_10_21
     #数据库连接池
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
