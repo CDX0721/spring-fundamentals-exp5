@@ -48,7 +48,6 @@ const filteredUsers = computed<User[]>(() => {
   <section>
     <h2>用户列表</h2>
 
-
     <SearchBox1
         v-model="keyword"
         placeholder="搜索姓名或邮箱(defineModel)"
@@ -61,6 +60,7 @@ const filteredUsers = computed<User[]>(() => {
         @update:model-value="keyword = $event"
     />
 -->
+
 
     <p>搜索内容：{{ keyword }}</p>
 

@@ -54,9 +54,9 @@ public class OperatorExamples {
         Flux.just("A", "B", "C")
                 .flatMap(name -> Mono.just(name + "-done")
                         .delayElement(Duration.ofMillis(switch (name) {
-                            case "A" -> 120;
-                            case "B" -> 30;
-                            default -> 80;
+                            case "A" -> 12;
+                            case "B" -> 3;
+                            default -> 8;
                         })))
                 .doOnNext(value -> System.out.println("  " + value))
                 // 仅用于 main 示例等待异步流结束
@@ -70,9 +70,9 @@ public class OperatorExamples {
         Flux.just("A", "B", "C")
                 .concatMap(name -> Mono.just(name + "-done")
                         .delayElement(Duration.ofMillis(switch (name) {
-                            case "A" -> 120;
-                            case "B" -> 30;
-                            default -> 80;
+                            case "A" -> 12;
+                            case "B" -> 3;
+                            default -> 8;
                         })))
                 .doOnNext(value -> System.out.println("  " + value))
                 .blockLast();
@@ -82,9 +82,11 @@ public class OperatorExamples {
          * 然后把它们组合成一个 Tuple。
          */
 
+
         System.out.println("zip: 组合两个结果");
         Flux.zip(Flux.just("product-1", "product-2", "product-3"), Flux.just(99L, 100L, 101L))
                 .subscribe(tuple -> System.out.println("  " + tuple.getT1() + "=" + tuple.getT2()));
+
 
 
         /*

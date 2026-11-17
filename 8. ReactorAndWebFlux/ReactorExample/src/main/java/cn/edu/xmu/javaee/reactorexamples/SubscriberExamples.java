@@ -58,7 +58,7 @@ public class SubscriberExamples {
                  * 每消费完一个元素，再请求 1 个。
                  * 这样形成“消费一个、请求一个”的背压节奏。
                  */
-                request(3);
+                request(1);
             }
 
             /**

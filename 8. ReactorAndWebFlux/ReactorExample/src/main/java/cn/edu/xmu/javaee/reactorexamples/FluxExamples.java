@@ -24,7 +24,7 @@ public class FluxExamples {
          * 2. map 对每个元素做同步转换；
          * 3. log 输出 Reactor 内部的 onSubscribe/onNext/onError 等信号，便于观察生命周期。
          */
-        Flux<String> messages = Flux.range(1, 4)
+        Flux<String> messages = Flux.range(1, 5)
                 .map(number -> {
                     /*
                      * map 是同步操作符：
@@ -38,9 +38,9 @@ public class FluxExamples {
                         throw new IllegalStateException("不能处理第 4 个元素");
                     }
                     return "Hello_" + number;
-                })
+                });
                 // log() 是调试操作符，不是业务转换逻辑
-                .log();
+
 
         /*
          * subscribe 的三个参数分别对应：
