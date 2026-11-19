@@ -31,7 +31,7 @@ groups:
     rules:
       # CPU 使用率百分比
       - record: node:cpu_usage_percent
-        expr: (1 - sum(rate(node_cpu_seconds_total{mode="idle"}[5m])) by (instance) / sum(rate(node_cpu_seconds_total[5m])) by (instance)) * 100
+        expr: (1 - sum(rate(node_cpu_seconds_total{mode="idle"}[2s])) by (instance) / sum(rate(node_cpu_seconds_total[2s])) by (instance)) * 100
 
       # 内存使用率百分比
       - record: node:memory_usage_percent
