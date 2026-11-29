@@ -55,7 +55,7 @@ public class ProductController {
     @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<ServerSentEvent<CustomerProductVo>> streamProducts(@RequestParam String name) {
         return productService.retrieveCustomerProductsByName(name)
-                .limitRate(8)
+                .limitRate(5)
                 .timeout(Duration.ofSeconds(10))
                 .map(product -> ServerSentEvent.<CustomerProductVo>builder(product)
                         .id(String.valueOf(product.id()))
