@@ -1,0 +1,68 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    env:
+      show-values: always
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+spring:
+  datasource:
+    #JDBC驱动
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    #数据库服务器url
+    url: "jdbc:mysql://mysql:3306/oomall_demo?serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&useServerPrepStmts=false"
+    #数据库服务器用户名和密码
+    username: demouser
+    password: ${DB_PASSWORD}
+    #Spring Boot 默认连接池 HikariCP
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jackson:
+    #JSON的时间数据的时区
+    time-zone: GMT+8
+  application:
+    name: ProductDemoAOP
+  messages:
+    basename: "i18n/messages"
+    fallback-to-system-locale: false
+    encoding: UTF-8
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database: mysql
+
+server:
+  port: 8080
+  tomcat:
+    threads:
+      #最大工作线程数
+      max: 2000
+      #最小工作线程数
+      min-spare: 100
+
+logging:
+  level:
+    cn.edu.xmu.javaee: debug
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:bDjfS7u+qgSHMRVUt8QNzRlzZG1oHRh6STexRZpfEHaBn3oGcCuLY6b4YCKIk0qK}
+    issuer: ${JWT_ISSUER:productsecurity}
+    expiration: ${JWT_EXPIRATION:1h}
+  user-data:
+    aes-key-base64: ${USER_DATA_AES_KEY:UAuGrzWpE6yYJTHnY/yzHhD9FFm9hq2y3Ir8kMOkN/c=}
+    hmac-key-base64: ${USER_DATA_HMAC_KEY:9JZ334NltjcMyizTk08ZmylRh6ZKRBPBXhozi0slQ8A=}
