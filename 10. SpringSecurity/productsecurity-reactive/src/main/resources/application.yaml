@@ -1,0 +1,57 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: productsecurity-reactive
+  r2dbc:
+    url: r2dbc:mysql://${DB_HOST:mysql}:${DB_PORT:3306}/${DB_NAME:oomall_demo}?serverZoneId=Asia/Shanghai
+    username: ${DB_USERNAME:demouser}
+    password: ${DB_PASSWORD}
+    pool:
+      enabled: true
+      initial-size: 3
+      min-idle: 3
+      max-size: 30
+      max-idle-time: 30m
+  codec:
+    max-in-memory-size: 2MB
+  messages:
+    basename: i18n/messages
+    fallback-to-system-locale: false
+    encoding: UTF-8
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
+  level:
+    cn.edu.xmu.javaee.productsecurity: debug
+    org.springframework.r2dbc: info
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:bDjfS7u+qgSHMRVUt8QNzRlzZG1oHRh6STexRZpfEHaBn3oGcCuLY6b4YCKIk0qK}
+    issuer: ${JWT_ISSUER:productsecurity-reactive}
+    expiration: ${JWT_EXPIRATION:1h}
+    depart-id: ${JWT_DEPART_ID:0}
+  user-data:
+    aes-key-base64: ${USER_DATA_AES_KEY:UAuGrzWpE6yYJTHnY/yzHhD9FFm9hq2y3Ir8kMOkN/c=}
+    hmac-key-base64: ${USER_DATA_HMAC_KEY:9JZ334NltjcMyizTk08ZmylRh6ZKRBPBXhozi0slQ8A=}
+
