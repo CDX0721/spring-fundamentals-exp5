@@ -61,7 +61,6 @@ public class AuthService {
                 .subject(user.getUsername())
                 .issuedAt(now)
                 .expiresAt(expiresAt)
-                .claim("name", user.getName())
                 .claim("departId", user.getDepartId())
                 .build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).type("JWT").build();

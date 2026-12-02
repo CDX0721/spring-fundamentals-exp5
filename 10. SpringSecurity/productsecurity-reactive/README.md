@@ -5,7 +5,7 @@
 ## 功能
 
 - 公开商品查询：`GET /products/{id}`、`GET /products?name=...`
-- JWT 登录：`POST /auth/login`
+- JWT 登录：`POST /auth/login`，密码校验由 `ReactiveAuthenticationManager`（`ReactiveUserDetailsService` + `PasswordEncoder`）完成
 - 管理端商品 CRUD：`/shops/{shopId}/products`
 - 管理端方法级权限：`@PreAuthorize("hasPermission(#shopId, '短码')")`
 - JWT 登录用户自动拥有 `PC/PR/PS/PU/PD` 全部权限
