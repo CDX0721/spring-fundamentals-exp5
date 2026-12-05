@@ -108,7 +108,7 @@
                             <artifactId>lombok</artifactId>
                         </exclude>
                     </excludes>
-                    <mainClass>cn.edu.xmu.javaee.productsecurity.ProductSecurityApplication</mainClass>
+                    <mainClass>cn.edu.xmu.javaee.productsecurity.ProductDemoAOPApplication</mainClass>
                 </configuration>
             </plugin>
 

@@ -117,7 +117,8 @@ public class ProductService {
      */
     private CustomerProductVo getCustomerProductVo(Product o) {
         CustomerProductVo vo = CloneFactory.copy(new CustomerProductVo(), o);
-        if (Objects.nonNull(o.getOnSaleList())){
+        // 商品无当前有效上架记录时 onSaleList 为空列表（非 null），此时不拷贝价格，与 WebFlux 版 activeSale == null 分支一致
+        if (Objects.nonNull(o.getOnSaleList()) && !o.getOnSaleList().isEmpty()){
             CloneFactory.copy(vo, o.getOnSaleList().get(0));
         }
 

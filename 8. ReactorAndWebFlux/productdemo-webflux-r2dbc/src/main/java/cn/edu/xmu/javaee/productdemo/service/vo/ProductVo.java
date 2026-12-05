@@ -1,6 +1,7 @@
 package cn.edu.xmu.javaee.productdemo.service.vo;
 
 import cn.edu.xmu.clonefactory.CopyFrom;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cn.edu.xmu.javaee.productdemo.repository.entity.ProductEntity;
 
 import java.time.LocalDateTime;
@@ -22,8 +23,8 @@ public record ProductVo(
         String originPlace,
         List<CustomerProductVo> otherProduct,
         List<OnSaleVo> onsaleList,
-        String creator,
-        String modifier,
+        @JsonIgnore String creator,
+        @JsonIgnore String modifier,
         LocalDateTime gmtCreate,
         LocalDateTime gmtModified
 ) {
