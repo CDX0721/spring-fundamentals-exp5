@@ -101,7 +101,7 @@ class ProductControllersTest {
                 .expectStatus().isNotFound()
                 .expectBody()
                 .jsonPath("$.errno").isEqualTo(4)
-                .jsonPath("$.errmsg").isEqualTo("Resource does not exist");
+                .jsonPath("$.errmsg").isEqualTo("\"Productobject (id=" + missingId + ") is not exist");
     }
 
     @Test

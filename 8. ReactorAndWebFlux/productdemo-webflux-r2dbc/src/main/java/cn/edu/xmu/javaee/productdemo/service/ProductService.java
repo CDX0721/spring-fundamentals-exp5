@@ -122,7 +122,7 @@ public class ProductService {
                 .distinct()
                 .collectList()
                 .flatMapMany(ids -> ids.isEmpty()
-                        ? Flux.empty()
+                        ? productRepository.findNone()      // 与 MVC 版一致：没有关联商品时第 4 条查询照常执行
                         : productRepository.findByIdInOrderByIdAsc(ids))
                 .map(product -> toCustomerProductVo(product, null, null));
     }
@@ -148,17 +148,13 @@ public class ProductService {
                     if (Objects.equals(shopId, PLATFORM_SHOP_ID) || Objects.equals(shopId, product.shopId())) {
                         return Mono.just(product);
                     }
-                    return Mono.error(new BusinessException(
-                            ReturnNo.RESOURCE_ID_OUTSCOPE,
-                            "Product object (id=" + productId + ") exceeds the range of shopid = " + shopId
+                    return Mono.error(BusinessException.of(
+                            ReturnNo.RESOURCE_ID_OUTSCOPE, "Product", productId.toString(), shopId.toString()
                     ));
                 });
     }
 
     private BusinessException productNotFound(Long productId) {
-        return new BusinessException(
-                ReturnNo.RESOURCE_ID_NOTEXIST,
-                "Product object (id=" + productId + ") is not exist"
-        );
+        return BusinessException.of(ReturnNo.RESOURCE_ID_NOTEXIST, "Product", productId.toString());
     }
 }

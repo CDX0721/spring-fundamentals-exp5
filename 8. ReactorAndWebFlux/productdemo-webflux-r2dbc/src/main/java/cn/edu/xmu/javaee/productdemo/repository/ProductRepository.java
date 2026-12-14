@@ -32,4 +32,15 @@ public interface ProductRepository extends R2dbcRepository<ProductEntity, Long> 
             ORDER BY id
             """)
     Flux<ProductEntity> findByIdInOrderByIdAsc(@Param("ids") Collection<Long> ids);
+
+    /**
+     * 关联商品列表为空时的第 4 条查询。Spring MVC 版（JPA）把空的 IN 列表改写成 1=0 之后照常发给数据库，
+     * 这里保持同样的做法，保证两版在每个业务分支上执行的 SQL 条数相同（结果恒为空）。
+     */
+    @Query("""
+            SELECT * FROM goods_product
+            WHERE 1 = 0
+            ORDER BY id
+            """)
+    Flux<ProductEntity> findNone();
 }

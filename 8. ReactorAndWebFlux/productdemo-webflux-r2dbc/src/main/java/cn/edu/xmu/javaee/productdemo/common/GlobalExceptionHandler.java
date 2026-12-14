@@ -33,7 +33,7 @@ public class GlobalExceptionHandler {
                                                        ServerWebExchange exchange) {
         ReturnNo code = exception.getReturnNo();
         Locale locale = localeResolver.resolve(exchange);
-        return ApiResponses.of(code.status(), code, messages.get(code, locale), null);
+        return ApiResponses.of(code.status(), code, messages.get(code, locale, exception.getArgs()), null);
     }
 
     @ExceptionHandler(WebExchangeBindException.class)
